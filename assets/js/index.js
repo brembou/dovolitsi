@@ -2,6 +2,7 @@ import aosJS from "./lib/aos";
 import { pagination } from "./lib/pagination";
 import { initKudrlinkyMista } from "./kudrlinky-mista";
 import { initOdberNavrat } from "./odber-navrat";
+import { initPortalTexty } from "./portal-texty";
 
 (() => {
 
@@ -24,6 +25,9 @@ import { initOdberNavrat } from "./odber-navrat";
 
     // Po potvrzení odběru odkaz z uvítací stránky zpět na článek, kde se čtenářka přihlásila
     initOdberNavrat();
+
+    // Přihlašovací a registrační okno Ghostu v našem tónu (Ghost ho má napůl anglicky)
+    try { initPortalTexty(); } catch (e) { console.warn('portal-texty:', e); }
 
 
     // =========================== Start of Header =========================== //
