@@ -1,8 +1,8 @@
 {{!-- JEDINÉ místo šablony, které ví, jaké je roční období. Dostane čtyři hodnoty a vypíše tu, která dnes platí:
          {{> "obdobi" jaro="lavicka/jaro-720.webp" leto="…" podzim="…" zima="…"}}   → adresa souboru z assets/
          {{> "obdobi" text=true jaro="Kvetoucí třešeň" leto="…" podzim="…" zima="…"}} → text tak, jak je
-     Vynechané období nevypíše nic. Hranice (1. 3., 1. 6., 1. 9., 1. 12.) se mění jen tady; vlastní výpočet mají ještě
-     assets/js/kudrlinky-mista.js (kresby) a záhlaví newsletteru mimo šablonu.
+     Vynechané období nevypíše nic. Hranice (1. 3., 1. 6., 1. 9., 1. 12.) se mění jen tady, skripty si je čtou z hotové stránky
+     (<html data-obdobi>, data-kd-src). Vlastní výpočet má jen záhlaví newsletteru, které vzniká mimo šablonu.
      {{#with @site}}: uvnitř stránky nebo článku by date bez data vzalo den vydání místo dneška, proto se hodnoty čtou přes ../
      Měsíc má vždy dvě číslice („MM“), jinak by leden „1“ seděl i na „10“ a „11“. Vlnovky ~ drží výpis bez mezer (jde do adres). --}}
 {{~#with @site~}}

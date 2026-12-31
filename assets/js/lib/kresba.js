@@ -141,6 +141,5 @@ function petalsStatic(season, W) {
   R = rng(5); const pos = [[.08, 8, 30], [.15, 14, -40], [.88, 10, 120]];
   return pos.map(([x, y, r]) => `<div style="position:absolute;left:${f(W * x)}px;top:${y}px">${shape(season, 16, r)}</div>`).join('');
 }
-function season(d) { const m = (d || new Date()).getMonth(); return m >= 2 && m <= 4 ? 'jaro' : m >= 5 && m <= 7 ? 'leto' : m >= 8 && m <= 10 ? 'podzim' : 'zima'; }
 
-export { twigBar, petals, petalsStatic, season };
+export { twigBar, petals, petalsStatic };

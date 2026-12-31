@@ -3,17 +3,13 @@
    Pravidla: místo na kresbu je rezervované v šabloně (aspect-ratio), kresba se stahuje až těsně před tím, než ji čtenářka
    uvidí, a vkládá se až po události load – nikdy nesoupeří s hlavní fotkou. Klidná verze: [data-anim] v index.css.
    Spouští se z assets/js/index.js (všechny stránky). */
-const m = new Date().getMonth();
-const season = m >= 2 && m <= 4 ? 'jaro' : m >= 5 && m <= 7 ? 'leto' : m >= 8 && m <= 10 ? 'podzim' : 'zima';
-
 function afterLoad(fn) {
     const idle = () => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200));
     document.readyState === 'complete' ? idle() : window.addEventListener('load', idle, { once: true });
 }
 
 function draw(box) {
-    // data-kd-src = {{asset "kudrlinky/<soubor>-jaro.svg"}} i s otiskem verze; jaro se nahradí aktuálním obdobím
-    const url = box.dataset.kdSrc.replace('-jaro.svg', '-' + season + '.svg');
+    const url = box.dataset.kdSrc; // kresbu pro dnešní období vybírá šablona (partials/obdobi.hbs)
     let svg = null;
     let seen = false;
     let done = false;
