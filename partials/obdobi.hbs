@@ -1,0 +1,18 @@
+{{!-- JEDINÉ místo šablony, které ví, jaké je roční období. Dostane čtyři hodnoty a vypíše tu, která dnes platí:
+         {{> "obdobi" jaro="lavicka/jaro-720.webp" leto="…" podzim="…" zima="…"}}   → adresa souboru z assets/
+         {{> "obdobi" text=true jaro="Kvetoucí třešeň" leto="…" podzim="…" zima="…"}} → text tak, jak je
+     Vynechané období nevypíše nic. Hranice (1. 3., 1. 6., 1. 9., 1. 12.) se mění jen tady; vlastní výpočet mají ještě
+     assets/js/kudrlinky-mista.js (kresby) a záhlaví newsletteru mimo šablonu.
+     {{#with @site}}: uvnitř stránky nebo článku by date bez data vzalo den vydání místo dneška, proto se hodnoty čtou přes ../
+     Měsíc má vždy dvě číslice („MM“), jinak by leden „1“ seděl i na „10“ a „11“. Vlnovky ~ drží výpis bez mezer (jde do adres). --}}
+{{~#with @site~}}
+{{~#match "03,04,05" "~" (date format="MM")~}}
+{{~#if ../text~}}{{../jaro}}{{~else if ../jaro~}}{{asset ../jaro}}{{~/if~}}
+{{~else match "06,07,08" "~" (date format="MM")~}}
+{{~#if ../text~}}{{../leto}}{{~else if ../leto~}}{{asset ../leto}}{{~/if~}}
+{{~else match "09,10,11" "~" (date format="MM")~}}
+{{~#if ../text~}}{{../podzim}}{{~else if ../podzim~}}{{asset ../podzim}}{{~/if~}}
+{{~else~}}
+{{~#if ../text~}}{{../zima}}{{~else if ../zima~}}{{asset ../zima}}{{~/if~}}
+{{~/match~}}
+{{~/with~}}

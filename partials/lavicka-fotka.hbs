@@ -1,6 +1,11 @@
-{{!-- Jedna fotka lavičky pod třešní; adresy a popisek předávají partials/lavicka-<období>.hbs.
+{{!-- Fotka lavičky pod třešní na /prisedni-si/ (custom-landing.hbs), mění se s ročním obdobím.
      <picture> potřebuje zvětšení po kliknutí (assets/js/post.js), aspect-ratio přebíjí obecné 3:2 z index.css, ať stránka neposkočí. --}}
 <picture>
-    <img srcset="{{asset mala}} 720w, {{asset stredni}} 1216w, {{asset velka}} 1824w"
-         sizes="(max-width: 639px) 100vw, (max-width: 1279px) 92vw, 1216px" src="{{asset stredni}}" alt="{{alt}}" width="1216" height="684" style="aspect-ratio: 16 / 9" class="w-full max-sm:rounded-none max-sm:w-full rounded-3xl" decoding="async" fetchpriority="high">
+    <img srcset="{{> "obdobi" jaro="lavicka/jaro-720.webp" leto="lavicka/leto-720.webp" podzim="lavicka/podzim-720.webp" zima="lavicka/zima-720.webp"}} 720w,
+                 {{> "obdobi" jaro="lavicka/jaro-1216.webp" leto="lavicka/leto-1216.webp" podzim="lavicka/podzim-1216.webp" zima="lavicka/zima-1216.webp"}} 1216w,
+                 {{> "obdobi" jaro="lavicka/jaro-1824.webp" leto="lavicka/leto-1824.webp" podzim="lavicka/podzim-1824.webp" zima="lavicka/zima-1824.webp"}} 1824w"
+         sizes="(max-width: 639px) 100vw, (max-width: 1279px) 92vw, 1216px"
+         src="{{> "obdobi" jaro="lavicka/jaro-1216.webp" leto="lavicka/leto-1216.webp" podzim="lavicka/podzim-1216.webp" zima="lavicka/zima-1216.webp"}}"
+         alt="{{> "obdobi" text=true jaro="Kvetoucí třešeň nad dřevěným stolem s džbánem vody a houpačkou" leto="Třešeň plná zralých třešní nad dřevěným stolem s džbánem vody s citronem a miskou třešní" podzim="Zbarvená podzimní třešeň nad dřevěným stolem s konvicí čaje, dvěma hrnky a červenou dekou na lavičce" zima="Zasněžená třešeň s krmítkem nad dřevěným stolem s konvicí čaje, dvěma hrnky a červenou dekou na lavičce"}}"
+         width="1216" height="684" style="aspect-ratio: 16 / 9" class="w-full max-sm:rounded-none max-sm:w-full rounded-3xl" decoding="async" fetchpriority="high">
 </picture>
