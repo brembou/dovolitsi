@@ -2012,7 +2012,7 @@ a[style*="font-weight: 600"] {
 .kd-cta-lavicka.kd-chyba { display: none; }
 
 /* 3 · oddělovače na úvodní stránce: statická třešeň podle období (jeden soubor na období, sdílený všemi kartami).
-   Výchozí ikona zůstává, když období neznáme (bez JS). Rozměr se nemění → stránka neposkočí. */
+   Období zapisuje šablona (index.hbs, partials/obdobi.hbs); ostatní výpisy bez data-kd-obdobi mají výchozí ikonu. Rozměr se nemění → stránka neposkočí. */
 [data-kd-obdobi] .divide-y > :not([hidden]) ~ :not([hidden])::after { width: 48px; height: 40px; background-size: contain; }
 [data-kd-obdobi="jaro"] .divide-y > :not([hidden]) ~ :not([hidden])::after { background-image: url("../kudrlinky/tresen-staticka-jaro.svg"); }
 [data-kd-obdobi="leto"] .divide-y > :not([hidden]) ~ :not([hidden])::after { background-image: url("../kudrlinky/tresen-staticka-leto.svg"); }

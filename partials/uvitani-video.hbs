@@ -1,11 +1,13 @@
-{{!-- Vymění video v obsahu uvítací stránky; adresy předává partials/uvitani-obdobi.hbs. Zůstává inline hned za {{content}}, aby se
-     stahování jarního videa utnulo hned na začátku. Mění jen přesně původní jarní soubor: jakékoli jiné video vložené v adminu nechá být. --}}
-<script data-video="{{asset video}}" data-foto="{{asset foto}}">
+{{!-- Video „přisedne si k ní“ na /vitej-pod-tresni/ (post.hbs) podle ročního období. Jarní je vložené přímo v obsahu stránky, proto tu jaro
+     chybí a skript nic nedělá; jindy vymění adresu. Zůstává inline hned za {{content}}, aby se stahování jarního videa utnulo hned na začátku.
+     Mění jen přesně původní jarní soubor: jakékoli jiné video vložené v adminu nechá být. --}}
+<script data-video="{{> "obdobi" leto="uvitani/leto.mp4" podzim="uvitani/podzim.mp4" zima="uvitani/zima.mp4"}}"
+        data-foto="{{> "obdobi" leto="uvitani/leto.webp" podzim="uvitani/podzim.webp" zima="uvitani/zima.webp"}}">
     (function () {
-        var s = document.currentScript;
+        var s = document.currentScript, video = s.getAttribute('data-video');
         var v = s.parentNode.querySelector('.kg-video-card video[src$="/content/media/2026/02/--eny_na_lavi--ce_pod_t--e--n--.mp4"]');
-        if (!v) return;
+        if (!video || !v) return;
         v.style.backgroundImage = 'url("' + s.getAttribute('data-foto') + '")';
-        v.src = s.getAttribute('data-video');
+        v.src = video;
     })();
 </script>

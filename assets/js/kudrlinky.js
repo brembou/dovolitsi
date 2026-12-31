@@ -3,12 +3,12 @@
    uvidí (třešeň, podpis) nebo až když jsou potřeba (lavička po přihlášení, poděkování za reakci); nic nemění výšku
    stránky po načtení (místo je rezervované předem, nebo prvek leží jako vrstva / plovoucí lišta).
    Omezené animace (prefers-reduced-motion) řeší CSS v assets/css/index.css: kresba se jen postupně prolne, bez pohybu. */
-import { twigBar, petals, petalsStatic, season as seasonFor } from './lib/kresba.js';
+import { twigBar, petals, petalsStatic } from './lib/kresba.js';
 
 const article = document.querySelector('.gh-article[data-kd-assets]');
 const content = document.querySelector('.gh-content');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const season = seasonFor(new Date());
+const season = document.documentElement.dataset.obdobi; // vybírá šablona (partials/obdobi.hbs)
 const svgCache = {};
 
 function assetUrl(name) {

@@ -12,7 +12,7 @@
             <div class="mb-6 w-full flex justify-center flex-col items-center">
                 <a class="text-2xl lg:text-4xl gh-head-logo" href="{{@site.url}}" aria-label="{{@site.title}}">
                     {{#if @site.logo}}
-                        <span class="kd-misto kd-paticka" data-kd-src="{{asset "kudrlinky/paticka-jaro.svg"}}" data-kd-near="300px 0px">
+                        <span class="kd-misto kd-paticka" data-kd-src="{{> "obdobi" jaro="kudrlinky/paticka-jaro.svg" leto="kudrlinky/paticka-leto.svg" podzim="kudrlinky/paticka-podzim.svg" zima="kudrlinky/paticka-zima.svg"}}" data-kd-near="300px 0px">
                             <img src="{{asset "img/dovolit-si-logo-white.webp"}}" alt="{{@site.title}}" width="150" height="150" loading="lazy" decoding="async">
                         </span>
                     {{else}}
