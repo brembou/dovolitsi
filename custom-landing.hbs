@@ -15,6 +15,10 @@
         {{!-- Feature image --}}
         {{#if feature_image}}
             <figure class="container mt-2 text-center md:mb-8 md:mt-10 gh-feature-image max-sm:p-0">
+                {{#match slug "prisedni-si"}}
+                {{!-- Lavička pod třešní se mění s ročním obdobím sama; hlavní obrázek z adminu tu slouží jen pro sdílení --}}
+                {{> "lavicka-obdobi"}}
+                {{else}}
                 <picture>
                     <img srcset="{{img_url feature_image size="post-full-s" format="webp"}} 412w,
                                  {{img_url feature_image size="card-720" format="webp"}} 720w,
@@ -25,6 +29,7 @@
                                  {{img_url feature_image size="post-full-x2" format="webp"}} 2432w"
                          sizes="(max-width: 639px) 100vw, (max-width: 1279px) 92vw, 1216px" src="{{img_url feature_image size="post-full"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" class="w-full max-sm:rounded-none max-sm:w-full rounded-3xl" decoding="async" fetchpriority="high" />
                 </picture>
+                {{/match}}
                 {{#if feature_image_caption}}
                     <figcaption>{{feature_image_caption}}</figcaption>
                 {{/if}}
