@@ -1,0 +1,10 @@
+{{!-- Vymění video v obsahu uvítací stránky; adresy předává partials/uvitani-obdobi.hbs. Musí zůstat inline hned za {{content}},
+     aby se jarní video nestihlo stáhnout ani ukázat. Mění jen původní jarní soubor: když Martina v adminu vloží jiné video, platí to její. --}}
+<script data-video="{{asset video}}" data-foto="{{asset foto}}">
+    (function () {
+        var s = document.currentScript, v = s.parentNode.querySelector('.kg-video-card video');
+        if (!v || (v.getAttribute('src') || '').indexOf('eny_na_lavi') === -1) return;
+        v.style.backgroundImage = 'url("' + s.getAttribute('data-foto') + '")';
+        v.src = s.getAttribute('data-video');
+    })();
+</script>
