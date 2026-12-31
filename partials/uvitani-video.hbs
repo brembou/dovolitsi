@@ -1,0 +1,11 @@
+{{!-- Vymění video v obsahu uvítací stránky; adresy předává partials/uvitani-obdobi.hbs. Zůstává inline hned za {{content}}, aby se
+     stahování jarního videa utnulo hned na začátku. Mění jen přesně původní jarní soubor: jakékoli jiné video vložené v adminu nechá být. --}}
+<script data-video="{{asset video}}" data-foto="{{asset foto}}">
+    (function () {
+        var s = document.currentScript;
+        var v = s.parentNode.querySelector('.kg-video-card video[src$="/content/media/2026/02/--eny_na_lavi--ce_pod_t--e--n--.mp4"]');
+        if (!v) return;
+        v.style.backgroundImage = 'url("' + s.getAttribute('data-foto') + '")';
+        v.src = s.getAttribute('data-video');
+    })();
+</script>
