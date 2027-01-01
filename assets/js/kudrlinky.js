@@ -197,11 +197,13 @@ function welcomeBack(saved) {
     }, 1200);
 }
 
-/* 4 · lavička po přihlášení k odběru – vrstva přes banner, výška stránky se nemění */
+/* 4 · lavička po přihlášení k odběru – vrstva přes banner, výška stránky se nemění. Výzva u zámku je vyšší než obrazovka
+   telefonu, proto tam vrstva leží jen přes část s formulářem (.kd-zamek), jinak by byl pokyn k potvrzení mimo obraz. */
 function initBench() {
-    const banner = content && content.querySelector(':scope > .grad-bg');
-    const form = banner && banner.querySelector('form[data-members-form]');
+    const card = content && content.querySelector(':scope > .grad-bg');
+    const form = card && card.querySelector('form[data-members-form]');
     if (!form) return;
+    const banner = form.closest('.kd-zamek') || card;
     const name = 'lavicka-' + season + '.svg';
     const email = form.querySelector('[data-members-email]');
     if (email) email.addEventListener('focus', () => loadSvg(name), { once: true });

@@ -889,7 +889,7 @@ opacity: 0.04;
     bottom: 0;
     left: 0;
     /* Pevná výška: 5 % délky ukázky vybělilo i pointu, na které příběh končí */
-    height: 4.5rem;
+    height: min(4.5rem, 100%);
     background: linear-gradient(rgba(255, 255, 255, 0), #fff 96%);
 }
 
@@ -2069,11 +2069,12 @@ a[style*="font-weight: 600"] {
     .gh-content .macaw-newsletter-form__fileds button[type="submit"] { position: absolute; top: 6px; right: 6px; width: auto; height: 46px; margin: 0; padding: 0 26px; border-radius: 23px; }
 }
 /* Výzva u zamčeného článku (content-cta.hbs) */
-.kd-zamek { padding: 30px 20px 26px; text-align: center; }
+.kd-zamek { position: relative; padding: 30px 20px 26px; text-align: center; }
 .kd-zamek__nadpis { margin: 0 0 10px; font-weight: 700; font-size: 26px; line-height: 1.2; color: #111827; text-wrap: balance; }
 .kd-zamek__text { max-width: 26rem; margin: 0 auto 18px; font-size: 17px; line-height: 1.6; color: #111827; text-wrap: balance; }
 .kd-zamek form { max-width: 460px; margin: 0 auto; }
 .kd-zamek__soukromi { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #4B5563; text-wrap: balance; }
+.kd-zamek .kd-lavicka { border-radius: 1.25rem; }
 @media (min-width: 1024px) { .kd-zamek { padding: 0 20px 40px; } .kd-zamek__nadpis { font-size: 32px; } }
 
 /* Ovládání videa v kartě Ghostu má 12,5 px – nejmenší písmo webu je 13 px (Google, čitelnost na mobilu) */
