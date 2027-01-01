@@ -2041,6 +2041,20 @@ a[style*="font-weight: 600"] {
 .kd-obsah .toc-link { color: #1F2937; text-decoration: underline; text-decoration-color: rgba(157, 34, 53, .3); text-underline-offset: 3px; }
 .kd-obsah .toc-link:hover { color: var(--ghost-accent-color); text-decoration-color: currentColor; }
 
+/* 9 · čtení článku na telefonu (schváleno 1. 1. 2027): větší písmo a víc vzduchu, mezititulek blíž k textu pod sebou než nad sebou,
+   citáty v teplé barvě jako rámeček s obsahem, v obsahu jen hlavní kapitoly. Jen přímé děti článku – HTML karty mají vlastní vzhled. */
+@media (max-width: 640px) {
+    .prose.prose-macaw > p,
+    .prose.prose-macaw > ul,
+    .prose.prose-macaw > ol { margin-bottom: 1.75rem; font-size: 1.125rem; line-height: 1.7; }
+    .prose.prose-macaw > .kg-toggle-card .kg-toggle-content { font-size: 1.125rem; line-height: 1.7; }
+    .prose.prose-macaw > .kg-toggle-card .kg-toggle-content p { font-size: inherit; line-height: inherit; }
+    .prose.prose-macaw > h2 { margin-top: 3.25rem; margin-bottom: 1.75rem; }
+    .prose.prose-macaw > h3 { margin-top: 1.75rem; margin-bottom: 1.125rem; }
+    .prose.prose-macaw > blockquote { padding: 1.875rem 1.5rem; font-size: 1.375rem; line-height: 1.4; background: #FCF8F5; border: 1px solid rgba(157, 34, 53, .10); }
+    .kd-obsah .toc-list .toc-list { display: none; }
+}
+
 /* Ovládání videa v kartě Ghostu má 12,5 px – nejmenší písmo webu je 13 px (Google, čitelnost na mobilu) */
 html body .kg-video-card .kg-video-current-time,
 html body .kg-video-card .kg-video-time,
