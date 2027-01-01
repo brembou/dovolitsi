@@ -4,6 +4,17 @@
 {{#if @site.members_enabled}}
     {{^if @member}}
         <aside class="relative px-2 py-4 overflow-hidden content-cta lg:px-14 lg:py-14 xl:pb-16 xl:pt-16 grad-bg rounded-3xl not-prose w-wide">
+            {{#has visibility="members"}}
+                {{!-- Pole pro e-mail hned pod ukázkou, kde se příběh usekne (dřív jen tlačítko o obrazovku níž a e-mail až v okně
+                     Portalu). Po potvrzení vede uvítací stránka odkazem zpátky na tenhle článek, jen když je to ve
+                     stejném prohlížeči (assets/js/odber-navrat.js). --}}
+                <div class="kd-zamek">
+                    <p class="kd-zamek__nadpis font-display">Chceš vědět, jak&nbsp;to&nbsp;bylo&nbsp;dál?</p>
+                    <p class="kd-zamek__text font-text">Zbytek příběhu ti otevřu hned, jak potvrdíš e-&#8288;mail. Nic&nbsp;to&nbsp;nestojí.</p>
+                    {{> "newsletter-form" label="zamek" source="zamek"}}
+                    <p class="kd-zamek__soukromi">Nový příběh pošlu jednou za měsíc. Odhlásit se můžeš jedním kliknutím. <a href="/ochrana-osobnich-udaju/" class="underline">Jak s&nbsp;tvým e-&#8288;mailem zacházím</a></p>
+                </div>
+            {{/has}}
             <div class="relative p-8 m-auto text-center rounded-3xl bg-white/50 max-w-content">
 
                 {{#has visibility="paid"}}
