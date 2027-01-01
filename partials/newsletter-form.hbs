@@ -19,12 +19,14 @@
         {{{t "Sorry, something went wrong. Please try again."}}}
     </div>
 
-    {{!-- Když je to footer, nic nezobrazuj; dopis pod článkem (post-newsletter.hbs) má rytmus a soukromí ve vlastním textu --}}
+    {{!-- Když je to footer, nic nezobrazuj; dopis pod článkem (post-newsletter.hbs) a výzva u zámku mají rytmus a soukromí ve vlastním textu --}}
     {{#match source "=" "footer"}}
         {{!-- Odkaz na zásady u formuláře vyžaduje Sklik (pravidla obsahu cílové stránky) --}}
         <p class="mt-3 text-xs text-white/75 text-center"><a href="/ochrana-osobnich-udaju/" class="underline">Jak s&nbsp;tvým e-&#8288;mailem zacházím</a></p>
         {{else match source "=" "dopis"}}
         {{!-- prázdné --}}
+        {{else match source "=" "zamek"}}
+        {{!-- prázdné, rytmus a odhlášení říká výzva u zamčeného článku (content-cta.hbs) --}}
         {{else}}
             <!-- Jemné doplnění důvěry a social proof -->
             {{!-- Každá věta vlastní blok – s <br> v jednom bloku Chromium druhou větu nevyvážilo (text-wrap: balance) a „dopřává.“ zůstalo samo na řádku --}}
