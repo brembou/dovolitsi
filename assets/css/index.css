@@ -2123,30 +2123,35 @@ html body .kg-video-card .kg-video-playback-rate {
 /* 13 · mezery: jedna stupnice 16 / 24 / 40 / 56 / 64 / 96 px. Co k sobě patří, je blíž, co ne, dál.
    Odstavce mají mezeru 2× písmo (tablet 36, počítač 40 px; telefon 28 px beze změny), fotka a citát 56 px nad i pod,
    podkapitola kolem 60 px nad sebou, kapitola 88 px (telefon) až 112 px – stejně po textu i po fotce. */
-:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) + :is(.kg-image-card, .kg-gallery-card, .kg-embed-card, .kg-video-card, blockquote) { margin-top: 1.75rem; }
-:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-image-card, .kg-gallery-card, .kg-embed-card, .kg-video-card, blockquote) + :is(.kg-image-card, .kg-gallery-card, .kg-embed-card, .kg-video-card, blockquote) { margin-top: 0; }
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) + :is(.kg-card:not(.kg-toggle-card), blockquote, hr) { margin-top: 1.75rem; }
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-card:not(.kg-toggle-card), blockquote, hr) + :is(.kg-card:not(.kg-toggle-card), blockquote, hr) { margin-top: 0; }
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-card:not(.kg-toggle-card), blockquote, .kd-obsah) + h2:not([class]) { margin-top: 2rem; }
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kd-obsah.not-prose + h2:not([class]) { margin-top: 3rem; }
+/* ukázka zamčeného článku: mezery se sčítají stejně jako v celém článku (v obyčejném bloku by se slévaly) */
+.prose-macaw > .macaw-post-sneak-peek { display: flex; flex-direction: column; }
 /* citáty mají krémový podklad na všech zařízeních (schváleno 2. 1. 2027; dřív jen telefon, jinde šedomodrý) */
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > blockquote:is(:not([class]), .kg-blockquote-alt) { background: #FCF8F5; border: 1px solid rgba(157, 34, 53, .10); }
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-card:not(.kg-toggle-card), blockquote, hr) + h3:not([class]) { margin-top: .25rem; }
 /* vzkazy pod sebou jsou jeden seznam */
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > blockquote:has(+ blockquote) { margin-bottom: 2.5rem; }
 @media (min-width: 640px) {
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) { margin-bottom: 2.25rem; }
-    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) + :is(.kg-image-card, .kg-gallery-card, .kg-embed-card, .kg-video-card, blockquote) { margin-top: 1.25rem; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) + :is(.kg-card:not(.kg-toggle-card), blockquote, hr) { margin-top: 1.25rem; }
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h3:not([class]) { margin-top: 1.5rem; }
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2 + h3:not([class]) { margin-top: 0; }
-    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-card:not(.kg-toggle-card), blockquote, .kd-obsah) + h2:not([class]) { margin-top: 3.25rem; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-card:not(.kg-toggle-card), blockquote, .kd-obsah) + h2:not([class]) { margin-top: 2.25rem; }
 }
+/* kapitola má vlastní odstup 56 px do 767 px a 72 px od 768 px (pravidla nahoře u nadpisů) */
+@media (min-width: 768px) { :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-card:not(.kg-toggle-card), blockquote, .kd-obsah) + h2:not([class]) { margin-top: 3.25rem; } }
 @media (min-width: 1024px) {
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) { margin-bottom: 2.5rem; }
-    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) + :is(.kg-image-card, .kg-gallery-card, .kg-embed-card, .kg-video-card, blockquote) { margin-top: 1rem; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) + :is(.kg-card:not(.kg-toggle-card), blockquote, hr) { margin-top: 1rem; }
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-card:not(.kg-toggle-card), blockquote, .kd-obsah) + h2:not([class]) { margin-top: 3.5rem; }
 }
 
-/* telefon: fotky, citáty a rámečky lícují s textem (dosud 3–5 px přes okraj) */
-@media (max-width: 640px) {
-    .prose-macaw.gh-canvas > :is(.kg-card, blockquote, iframe) { grid-column: full-start / full-end; width: calc(100% - 2.4rem); margin-inline: 1.2rem; }
+/* telefon: fotky, citáty a rámečky lícují s textem (dosud 3–5 px přes okraj); od 600 px má text jiný okraj a lícuje sám */
+@media (max-width: 599.98px) {
+    .prose-macaw.gh-canvas > :is(.kg-card:not(.kg-header-card, .kg-signup-card), blockquote, iframe) { grid-column: full-start / full-end; width: calc(100% - 2.4rem); margin-inline: 1.2rem; }
     .prose-macaw.gh-canvas > .macaw-authors { padding-inline: .75rem; }
     .kd-autorka, .content-cta .bg-white\/50 { padding-inline: 1.25rem; }
 }
@@ -2158,7 +2163,7 @@ html body .kg-video-card .kg-video-playback-rate {
 .gh-article .recommended-posts, .js-pagination { margin-bottom: 2rem; }
 @media (min-width: 768px) and (max-width: 1023.98px) { .gh-article .recommended-posts, .js-pagination { margin-bottom: 2.5rem; } }
 
-/* stránka vzkazů: název začíná ve stejné výšce jako jinde, fotka má vzduch nad sebou i pod sebou */
+/* stránka vzkazů: fotka má vzduch nad sebou i pod sebou */
 .gh-header > .gh-feature-image { margin-block: 2rem 2.5rem; }
 .gh-header > .gh-feature-image img { border-radius: 1.5rem; }
 @media (min-width: 768px) { .gh-header > .gh-feature-image { margin-block: 2.5rem 3rem; } }
@@ -2173,7 +2178,7 @@ html body .kg-video-card .kg-video-playback-rate {
 @media (min-width: 768px) { .gh-page-head { padding-bottom: 2rem; } }
 
 /* tablet: fotka Martiny pod článkem se dotýkala horního okraje rámečku */
-@media (min-width: 768px) and (max-width: 1023.98px) { .kd-autorka { margin-top: 56px; } }
+@media (min-width: 768px) and (max-width: 1023.98px) { .gh-article .kd-autorka { margin-top: 56px; } }
 
 /* pozvánka /prisedni-si/: všechny části stejně široké, na telefonu lícují s textem */
 .gh-canvas > :is(.dsr, .dsi-wrap) { width: 100%; }
