@@ -1677,7 +1677,7 @@ input:checked + .slider:before {
     z-index: 1;
 }
 
-/* 2. SVG SYMBOL (třešeň) */
+/* 2. SVG SYMBOL (třešeň), obrázek podle období je níž u [data-obdobi] */
 .divide-y> :not([hidden])~ :not([hidden])::after,
 .divider-cherry::after {
     content: "";
@@ -1687,11 +1687,8 @@ input:checked + .slider:before {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 2;
-    /* Velikost nové ikonky (je detailnější, snese větší rozměr) */
-    width: 36px;
-    height: 36px;
-    /* Tvůj SVG obrázek přebarvený na #9D2235 */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' style='enable-background:new 0 0 128 128' xml:space='preserve'%3E%3Cpath style='fill:%239D2235' d='M119.695 62.05c-3.244-2.577-7.298-3.581-11.725-2.896h-.002c-3.069.472-6.204 1.715-9.286 3.673-1.327.815-2.263 1.353-3.071 1.713-6.534-9.007-23.623-34.001-24.242-49.703 3.511-3.474 5.825-5.564 5.928-5.656l-3.701-4.13c-.741.664-7.667 6.923-15.892 15.965-7.841-4.421-18.344-5.93-29.108-4.078-11.264 1.94-21.075 7.232-26.914 14.521a1.361 1.361 0 0 0-.279 1.083c.066.384.291.727.625.927 7.942 4.916 18.958 6.622 30.222 4.681 5.563-.958 10.766-2.74 15.317-5.169-10.003 12.754-19.085 27.818-19.32 40.648a36.104 36.104 0 0 1-2.155-.816c-8.253-3.571-16.14-2.661-20.884 2.482C1.08 79.775-.606 87.01.193 96.802l.025.208c2.247 14.187 15.635 25.822 29.843 25.939l.285.002c16.066-.002 29.643-11.19 31.654-26.282.753-9.779-.962-17-5.096-21.464-2.814-3.038-6.668-4.645-11.147-4.645-3.105 0-6.394.753-9.737 2.219-.894.376-1.629.677-2.262.907.234-17.217 19.818-40.431 32.642-53.804 2.765 14.802 14.545 33.454 22.245 44.439-3.454-.875-6.715-1.096-9.69-.639-4.448.684-8.026 2.868-10.344 6.316-3.401 5.055-3.968 12.463-1.688 22.018l.056.202c3.979 12.429 16.723 21.379 29.565 21.377 1.293 0 2.589-.09 3.876-.278 16.023-2.329 27.879-15.516 27.573-30.829-.743-9.778-3.534-16.654-8.298-20.438zM38.209 77.874c2.637-1.157 5.248-1.769 7.549-1.769 2.935 0 5.316.964 7.078 2.867 2.998 3.239 4.257 9.21 3.654 17.117-1.63 12.189-12.846 21.316-26.143 21.316l-.238-.002c-11.389-.094-22.536-9.773-24.397-21.159-.641-8.015.596-13.958 3.574-17.191 1.764-1.914 4.154-2.883 7.107-2.883 2.285 0 4.878.599 7.538 1.749 2.809 1.163 4.999 1.883 7.233 1.883 2.292 0 4.175-.722 7.045-1.928zm61.415 29.956c-11.29 1.639-23.758-6.233-27.331-17.204-1.85-7.824-1.533-13.886.921-17.534 1.451-2.159 3.666-3.48 6.587-3.93 2.255-.345 4.91-.148 7.714.583 2.957.722 5.228 1.103 7.437.762 2.267-.348 4.018-1.348 6.67-2.979 2.43-1.543 4.917-2.544 7.19-2.895 2.914-.443 5.403.146 7.434 1.759 3.455 2.744 5.605 8.456 6.21 16.359.245 12.37-9.57 23.151-22.832 25.079zm-87.43-13.254c.708 4.434 3.32 9.133 7.34 13.093l-2.596 2.632c-4.576-4.509-7.566-9.938-8.412-15.285-.363-4.349-.13-8.152.675-11.447l3.592.877c-.711 2.909-.913 6.317-.599 10.13z'/%3E%3C/svg%3E");
+    width: 48px;
+    height: 40px;
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
@@ -1840,24 +1837,9 @@ a[style*="font-weight: 600"] {
 
 @keyframes kd-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
 @keyframes kd-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes kd-bloom { from { opacity: 0; transform: scale(.25) rotate(-25deg); } to { opacity: 1; transform: none; } }
-@keyframes kd-pop { 0% { opacity: 0; transform: scale(.3); } 70% { opacity: 1; transform: scale(1.07); } 100% { opacity: 1; transform: none; } }
-@keyframes kd-swing { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(2.4deg); } 70% { transform: rotate(-1.6deg); } }
-@keyframes kd-leaffall {
-    0% { opacity: 1; transform: none; }
-    25% { transform: translate(8px, 14px) rotate(40deg); }
-    50% { transform: translate(-5px, 32px) rotate(95deg); }
-    75% { opacity: 1; transform: translate(14px, 52px) rotate(130deg); }
-    100% { opacity: 0; transform: translate(24px, 72px) rotate(170deg); }
-}
-@keyframes kd-flake { 0% { opacity: 0; transform: translateY(-12px); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, 48px); } }
 @keyframes kd-fall { 0% { opacity: 0; transform: translate(0, 0); } 10% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--fy)); } }
 @keyframes kd-flutter { from { transform: translateX(-5px) rotate(-25deg); } to { transform: translateX(6px) rotate(35deg); } }
 @keyframes kd-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes kd-rise2 { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
-@keyframes kd-growY { from { transform: scaleY(0); } to { transform: none; } }
-@keyframes kd-growX { from { transform: scaleX(0); } to { transform: none; } }
-@keyframes kd-grow { from { transform: scale(0); } to { transform: none; } }
 
 /* Omezené animace: kresba se dál objevuje postupně ve stejném pořadí a čase, ale jen prolínáním – nic neroste, nehoupe
    se ani nepadá (pohyb a změna velikosti vadí lidem s citlivou rovnováhou, prolínání ne). Tah čáry (kd-draw) zůstává,
@@ -1865,7 +1847,6 @@ a[style*="font-weight: 600"] {
 @media (prefers-reduced-motion: reduce) {
     [data-anim] { animation-name: kd-fade !important; animation-iteration-count: 1 !important; animation-direction: normal !important; }
     [data-anim][style*="kd-draw"] { animation-name: kd-draw !important; }
-    [data-anim][style*="kd-swing"], [data-anim][style*="kd-flake"] { animation: none !important; }
     [data-anim-hide] { display: none !important; }
     [data-tw], [data-tw] * { transition: none !important; }
     .kd-zpatky, .kd-citat, .kd-toast, .kd-dik, .kd-lavicka { transition: none !important; animation: none !important; }
@@ -1895,7 +1876,7 @@ a[style*="font-weight: 600"] {
     gap: 6px; padding: 16px 20px; text-align: center; background: linear-gradient(160deg, #F5CFC6, #F9DFD2 55%, #FBEBDD);
     animation: kd-fade .5s ease both;
 }
-.kd-lavicka__kresba { aspect-ratio: 6 / 5; max-width: 100%; }
+.kd-lavicka__kresba { aspect-ratio: 33 / 23; max-width: 100%; }
 .kd-lavicka__nadpis { font-weight: 700; font-size: 21px; line-height: 1.25; margin: 4px 0 0; color: #111827; }
 .kd-lavicka__text { font-size: 14px; line-height: 1.5; margin: 0; color: #4B5563; max-width: 30rem; text-wrap: balance; }
 
@@ -1995,30 +1976,105 @@ a[style*="font-weight: 600"] {
 /* ===== Kudrlinky – další místa (předloha Claude Design; chování v assets/js/kudrlinky-mista.js) =====
    Keyframes kd-* a klidná verze [data-anim] jsou výš v tomto souboru. */
 
-/* společné: místo je rezervované předem (poměr kresby 240 × 200 = 6 : 5), SVG ho jen vyplní */
-.kd-misto { display: block; aspect-ratio: 6 / 5; margin-inline: auto; }
+/* společné: místo je rezervované předem (poměr kresby 660 × 460 = 33 : 23), SVG ho jen vyplní */
+.kd-misto { display: block; aspect-ratio: 33 / 23; margin-inline: auto; }
 .kd-misto > svg { width: 100%; height: 100%; }
 
-/* 1 · patička: stejná výška jako původní logo (150 px), bílá kresba na terakotě */
-.kd-paticka { height: 150px; width: 180px; }
-.kd-paticka > img { display: block; width: 150px; height: 150px; margin-inline: auto; }
-/* s JS se původní logo vůbec nestáhne (lazy obrázek se display:none nenačítá); vrátí se jen při chybě */
+/* Lavička pod třešní, větvičky a třešně: všechny kresby vyrábí nastroje/strom.mjs, tady je jen jejich pohyb.
+   Adresy kreseb v tomhle souboru mají ?v=1: prohlížeč si je pamatuje rok, po změně kresby zvednout číslo. */
+.kdl { display: block; overflow: visible; animation: kd-fade .6s ease both; }
+/* jen u prvků, které se hýbou: s fill-box by se posunuly i nehybné tvary otočené atributem transform */
+.kdl-tresen, .kdl-para, .kdl-pada, .kdl-snih, .kdl-motyl, .kdl-kridlo, .kdl-ptak { transform-box: fill-box; }
+.kdl .kdl-koruna { transform-box: view-box; transform-origin: 452px 235px; animation: kdl-houpe 7s ease-in-out infinite alternate; }
+.kdl-tresen { transform-origin: 50% 0; animation: kdl-kyve 3.4s ease-in-out infinite alternate; }
+.kdl-para { transform-origin: 50% 100%; opacity: 0; animation: kdl-para 4.2s linear infinite; }
+.kdl-pada { transform-origin: center; opacity: 0; animation: kdl-pada var(--d) linear infinite; }
+.kdl-snih { opacity: 0; animation: kdl-snih var(--d) linear infinite; }
+.kdl-motyl { animation: kdl-motyl 15s ease-in-out infinite; }
+.kdl-kridlo { transform-origin: 0 50%; animation: kdl-kridlo .28s ease-in-out infinite alternate; }
+.kdl-kridlo--l { transform-origin: 100% 50%; }
+.kdl-ptak { transform-origin: 50% 100%; animation: kdl-ptak 9s ease-in-out infinite; }
+@keyframes kdl-houpe { from { transform: rotate(-.7deg); } to { transform: rotate(.9deg); } }
+@keyframes kdl-kyve { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes kdl-para {
+    0% { opacity: 0; transform: translateY(8px) scale(.7, .45); }
+    18% { opacity: .95; }
+    45% { transform: translateY(-12px) scale(1.05, .95) skewX(7deg); }
+    70% { opacity: .5; }
+    100% { opacity: 0; transform: translateY(-46px) scale(1.7, 1.25) skewX(-9deg); }
+}
+@keyframes kdl-pada {
+    0% { opacity: 0; transform: none; }
+    7% { opacity: 1; }
+    30% { transform: translate(calc(var(--x) * .2), calc(var(--y) * .3)) rotate(90deg); }
+    55% { transform: translate(calc(var(--x) * .72), calc(var(--y) * .55)) rotate(170deg); }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(330deg); }
+}
+@keyframes kdl-snih {
+    0% { opacity: 0; transform: none; }
+    8% { opacity: .95; }
+    50% { transform: translate(calc(var(--x) * -.6), calc(var(--y) * .5)); }
+    92% { opacity: .95; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+}
+@keyframes kdl-motyl {
+    0%, 100% { transform: none; }
+    20% { transform: translate(70px, -52px); }
+    42% { transform: translate(168px, -14px); }
+    60% { transform: translate(214px, -82px); }
+    80% { transform: translate(92px, -98px); }
+}
+@keyframes kdl-kridlo { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
+@keyframes kdl-ptak {
+    0%, 60%, 72%, 100% { transform: none; }
+    63% { transform: translate(9px, -15px) rotate(-5deg); }
+    66% { transform: translate(18px, 0); }
+    69% { transform: translate(9px, -13px) rotate(5deg); }
+}
+/* mimo obraz se nic nehýbe (třídu přepíná kudrlinky-mista.js) */
+.kd-mimo .kdl * { animation-play-state: paused; }
+/* klidná verze: stojící obrázek, pára zůstane vidět, padající prvky zmizí */
+@media (prefers-reduced-motion: reduce) {
+    .kdl, .kdl * { animation: none !important; }
+    .kdl-para { opacity: .8; }
+    .kdl-pada, .kdl-snih { display: none; }
+}
+
+/* 1 · patička */
+.kd-paticka { height: 190px; width: 273px; aspect-ratio: auto; margin-top: 12px; }
+@media (min-width: 768px) { .kd-paticka { height: 250px; width: 359px; } }
+.kd-paticka > img { display: block; width: 100%; height: 100%; }
+/* s JS se obrázek nestahuje podruhé (lazy obrázek se display:none nenačítá); vrátí se jen při chybě */
 .kd-js .kd-paticka > img { display: none; }
 .kd-js .kd-paticka.kd-chyba > img { display: block; }
 
+/* 1b · v textu některých stránek je vložený obrázek původního loga (jiný strom); místo něj se ukáže lavička podle období.
+   Soubor obrázku zůstává v obsahu, jen se odsune z výřezu a kresba je na pozadí. */
+.gh-content img[src*="dovolit-si-logo-newsletter"] {
+    width: 230px; height: 160px; object-fit: none; object-position: -9999px 0;
+    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=1");
+}
+[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=1"); }
+[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=1"); }
+[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=1"); }
+
 /* 2 · výzva pro odběratelky: prázdná lavička nad nadpisem */
-.kd-cta-lavicka { width: 168px; margin-bottom: 4px; }
-@media (min-width: 640px) { .kd-cta-lavicka { width: 200px; } }
+.kd-cta-lavicka { width: 210px; margin-bottom: 4px; }
+@media (min-width: 640px) { .kd-cta-lavicka { width: 250px; } }
 /* bez JS nebo při chybě zůstane prázdné místo – raději ho zavřít až po chybě než nechat díru: */
 .kd-cta-lavicka.kd-chyba { display: none; }
 
-/* 3 · oddělovače na úvodní stránce: statická třešeň podle období (jeden soubor na období, sdílený všemi kartami).
-   Období zapisuje šablona (index.hbs, partials/obdobi.hbs); ostatní výpisy bez data-kd-obdobi mají výchozí ikonu. Rozměr se nemění → stránka neposkočí. */
-[data-kd-obdobi] .divide-y > :not([hidden]) ~ :not([hidden])::after { width: 48px; height: 40px; background-size: contain; }
-[data-kd-obdobi="jaro"] .divide-y > :not([hidden]) ~ :not([hidden])::after { background-image: url("../kudrlinky/tresen-staticka-jaro.svg"); }
-[data-kd-obdobi="leto"] .divide-y > :not([hidden]) ~ :not([hidden])::after { background-image: url("../kudrlinky/tresen-staticka-leto.svg"); }
-[data-kd-obdobi="podzim"] .divide-y > :not([hidden]) ~ :not([hidden])::after { background-image: url("../kudrlinky/tresen-staticka-podzim.svg"); }
-[data-kd-obdobi="zima"] .divide-y > :not([hidden]) ~ :not([hidden])::after { background-image: url("../kudrlinky/tresen-staticka-zima.svg"); }
+/* 3 · oddělovače mezi články: statická třešeň podle období všude stejně (úvodní stránka, témata, archiv).
+   Období čte z <html data-obdobi> (default.hbs). Prvek je umístěný absolutně → stránka neposkočí. */
+[data-obdobi="jaro"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
+[data-obdobi="jaro"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-jaro.svg?v=1"); }
+[data-obdobi="leto"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
+[data-obdobi="leto"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-leto.svg?v=1"); }
+[data-obdobi="podzim"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
+[data-obdobi="podzim"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-podzim.svg?v=1"); }
+[data-obdobi="zima"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
+[data-obdobi="zima"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-zima.svg?v=1"); }
 
 
 /* 12 · blok o Martině pod článkem (partials/author.hbs): větší kruh s videem ve smyčce, text jako vzkaz kamarádce */

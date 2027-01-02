@@ -17,7 +17,8 @@ document.addEventListener('DOMContentLoaded', function () {
         setupFeatureLightbox(featurePicture);
     }
 
-    const images = document.querySelectorAll('.kg-image-card img, .kg-gallery-card img');
+    // Původní logo v textu se v CSS ukazuje jako lavička podle období, zvětšením by vyskočil starý obrázek
+    const images = document.querySelectorAll('.kg-image-card img:not([src*="dovolit-si-logo-newsletter"]), .kg-gallery-card img');
     if (featurePicture || images.length > 0) {
         images.forEach(setupLightbox);
         // Inicializace FsLightbox po nastavení obrázků - refreshFsLightbox znovu projde všechny odkazy
