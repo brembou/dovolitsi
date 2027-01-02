@@ -33,6 +33,8 @@ function initOkno(okno) {
     const pocet = okno.querySelector('.kd-ig__pocet');
     const videa = okno.querySelectorAll('video');
     const n = fotky.children.length;
+    okno.setAttribute('role', 'dialog');
+    okno.setAttribute('aria-label', 'Čerstvě natrháno');
     const kolikata = () => Math.round(fotky.scrollLeft / fotky.clientWidth);
 
     okno.addEventListener('toggle', (e) => {
@@ -60,7 +62,9 @@ function initOkno(okno) {
         dalsi.addEventListener('click', () => {
             // nejdřív zavřít: okno otevřené zevnitř jiného by zůstalo ležet na něm
             okno.hidePopover();
-            document.getElementById(dalsi.dataset.dalsi).showPopover();
+            const pristi = document.getElementById(dalsi.dataset.dalsi);
+            pristi.showPopover();
+            pristi.querySelector('.kd-ig__zavrit').focus({ preventScroll: true }); // klávesnice zůstane v příběhu
         });
     }
 
@@ -68,8 +72,11 @@ function initOkno(okno) {
     okno.querySelectorAll('[data-portal]').forEach((b) => b.addEventListener('click', () => okno.hidePopover()));
 
     if (!pocet) return;
+    let ukazana = 0;
     fotky.addEventListener('scroll', () => {
-        pocet.textContent = `${kolikata() + 1} / ${n}`;
+        if (kolikata() === ukazana) return; // otočení telefonu galerii jen dorovná, video má hrát dál
+        ukazana = kolikata();
+        pocet.textContent = `${ukazana + 1} / ${n}`;
         videa.forEach((v) => v.pause());
     }, { passive: true });
     const listuj = (krok) => fotky.scrollTo({
@@ -81,6 +88,11 @@ function initOkno(okno) {
 }
 
 export function initCerstve() {
+    // stránka v Ghostu je jen podklad pásu, ke čtení není
+    if (document.body.classList.contains('page-cerstve-natrhano')) {
+        location.replace('/');
+        return;
+    }
     const pas = document.querySelector('section.kd-ig');
     if (!pas) return;
     const casy = [...pas.querySelectorAll('time')];
