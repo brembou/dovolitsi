@@ -2081,10 +2081,11 @@ a[style*="font-weight: 600"] {
 
 /* 11 · nadpisy, které vedou oko při přelétnutí (schváleno 2. 1. 2027). Josefin Sans má malá písmena jen 0,44 velikosti písma, Lora 0,5 –
    nadpis proto musí být aspoň o 14 % větší než text, aby vypadal stejně velký. Výška malých písmen proti textu: kapitola 1,5× (telefon) až
-   1,7× (počítač), podkapitola 1,2×, nižší nadpisy a otázky stejně jako text. Kapitoly mají barvu webu, podkapitoly zůstávají tmavé.
+   1,7× (počítač), podkapitola 1,2×, nižší nadpisy a otázky stejně jako text. Všechny nadpisy zůstávají tmavé,
+   třešňové kapitoly působily jako omalovánky (vráceno 2. 1. 2027).
    Prvky s vlastní třídou (HTML karty) se nemění. Šablona pro kampaně (custom-landing.hbs) nemá .post, její název zůstává. */
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(h2, h3, h4, h5, h6):not([class]), .gh-article.post .gh-title { overflow-wrap: break-word; }
-:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2:not([class]) { font-size: 1.875rem; font-weight: 700; line-height: 1.18; color: var(--ghost-accent-color); }
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2:not([class]) { font-size: 1.875rem; font-weight: 700; line-height: 1.18; }
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h3:not([class]) { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(h4, h5, h6):not([class]),
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kg-toggle-card .kg-toggle-heading-text { font-size: 1.3125rem; }
