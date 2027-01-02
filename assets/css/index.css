@@ -2058,11 +2058,11 @@ a[style*="font-weight: 600"] {
 .kd-text.kd-chyba { background: center / contain no-repeat var(--kd-zaloha); }
 .gh-content img[src*="dovolit-si-logo-newsletter"] {
     width: 300px; height: 209px; object-fit: none; object-position: -9999px 0;
-    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=3");
+    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=4");
 }
-[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=3"); }
-[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=3"); }
-[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=3"); }
+[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=4"); }
+[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=4"); }
+[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=4"); }
 
 /* 2 · výzva pro odběratelky: prázdná lavička nad nadpisem */
 .kd-cta-lavicka { width: 270px; margin-bottom: 4px; }
