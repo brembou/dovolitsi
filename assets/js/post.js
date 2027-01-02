@@ -1,15 +1,9 @@
-import ClipboardJS from './lib/clipboard.js';
 import FsLightbox from './lib/fslightbox.js';
 import { initKudrlinky } from './kudrlinky.js';
+import { zpetZavre } from './lib/zpet.js';
 
 document.addEventListener('DOMContentLoaded', function () {
     initKudrlinky();
-
-    const clipboardButton = document.querySelector('.macaw-copy-link');
-
-    if (clipboardButton) {
-        initializeClipboard(clipboardButton);
-    }
 
     // Úvodní fotka článku – obalíme celý <picture>, aby zůstal výběr velikosti podle <source>
     const featurePicture = document.querySelector('.gh-feature-image picture');
@@ -17,32 +11,21 @@ document.addEventListener('DOMContentLoaded', function () {
         setupFeatureLightbox(featurePicture);
     }
 
-    // Původní logo v textu se v CSS ukazuje jako lavička podle období, zvětšením by vyskočil starý obrázek
-    const images = document.querySelectorAll('.kg-image-card img:not([src*="dovolit-si-logo-newsletter"]), .kg-gallery-card img');
+    // kresba lavičky v textu (.z-vtextu) se nezvětšuje
+    const images = document.querySelectorAll('.kg-image-card:not(.z-vtextu) img, .kg-gallery-card img');
     if (featurePicture || images.length > 0) {
         images.forEach(setupLightbox);
         // Inicializace FsLightbox po nastavení obrázků - refreshFsLightbox znovu projde všechny odkazy
         setTimeout(() => {
             if (typeof window.refreshFsLightbox === 'function') {
                 window.refreshFsLightbox();
+                Object.values(window.fsLightboxInstances || {}).forEach((okno) => {
+                    const zpet = zpetZavre(() => okno.close());
+                    okno.props.onOpen = zpet.otevreno;
+                    okno.props.onClose = zpet.zavreno;
+                });
             }
         }, 100);
-    }
-
-    function initializeClipboard(button) {
-        try {
-            new ClipboardJS(button);
-
-            button.addEventListener('click', function (event) {
-                event.preventDefault();
-                button.classList.add('copy-is-active');
-                setTimeout(() => {
-                    button.classList.remove('copy-is-active');
-                }, 3000);
-            });
-        } catch (error) {
-            console.warn('Clipboard initialization failed:', error);
-        }
     }
 
     function setupLightbox(image) {
@@ -75,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
         wrapper.setAttribute('data-no-swup', '');
         wrapper.setAttribute('data-fslightbox', '');
         wrapper.setAttribute('href', src);
-        wrapper.setAttribute('aria-label', 'Click for Lightbox');
+        wrapper.setAttribute('aria-label', 'Zvětšit fotku');
         return wrapper;
     }
 });

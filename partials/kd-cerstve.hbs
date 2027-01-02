@@ -1,15 +1,20 @@
-{{!-- „Čerstvě natrháno“: poslední příspěvky z Instagramu jako vlastní obsah blogu, nad patičkou každé stránky.
-     Obsah (fotky, čas, příběhy) je ve stránce Ghostu se slugem cerstve-natrhano, zapisuje ho každou hodinu skript
+{{!-- „Čerstvě natrháno“: poslední příspěvky z Instagramu jako vlastní obsah blogu, nad patičkou každé stránky. Visí na šňůře jako prádlo.
+     Obsah (fotky, čas, příběhy) je ve stránce Ghostu se slugem cerstve-natrhano, zapisuje ho jednou denně skript
      instagram.py na serveru Pepy. Ručně ji neupravovat, skript ji přepíše. Dokud stránka neexistuje, pás se neukáže.
-     Chování: assets/js/cerstve.js, vzhled a stránky bez pásu: sekce 14 v index.css. --}}
+     Chování: assets/js/cerstve.js, vzhled a stránky bez pásu: část 12 v index.css. --}}
 {{#get "pages" filter="slug:cerstve-natrhano" limit="1" as |cerstve|}}
     {{#foreach cerstve}}
-        <section class="kd-ig{{#if @member}} kd-ig--clenka{{/if}}" aria-labelledby="kd-ig-nadpis">
-            <div class="container kd-ig__hlava">
-                <h2 id="kd-ig-nadpis" class="font-display">Čerstvě natrháno</h2>
-                <p class="font-text">Články u&nbsp;mě zrají dlouho. Tohle je rovnou z&nbsp;větve.</p>
+        <section class="z-nebe z-nebe--nahore kd-ig{{#if @member}} kd-ig--clenka{{/if}}" aria-labelledby="kd-ig-nadpis">
+            <div class="z-krajina"></div>
+            <div class="z-obal kd-ig__hlava">
+                <div>
+                    <h2 id="kd-ig-nadpis">Čerstvě natrháno</h2>
+                    <p>Články u&nbsp;mě zrají dlouho. Tohle je rovnou z&nbsp;větve.</p>
+                </div>
             </div>
-            {{content}}
+            <div class="kd-ig__lano">
+                {{content}}
+            </div>
         </section>
     {{/foreach}}
 {{/get}}

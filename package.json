@@ -99,102 +99,10 @@
         },
         "card_assets": true,
         "custom": {
-            "navigation_layout": {
-                "type": "select",
-                "options": [
-                    "Wide",
-                    "Site wide"
-                ],
-                "default": "Site wide",
-                "group": "site-wide"
-            },
-            "header_action": {
-                "type": "select",
-                "options": [
-                    "Social and Search",
-                    "Portal links",
-                    "Search and Portal links",
-                    "None"
-                ],
-                "default": "Social and Search",
-                "group": "site-wide"
-            },
-            "display_featured_posts": {
-                "type": "select",
-                "options": [
-                    "Grid",
-                    "Slider",
-                    "Hide"
-                ],
-                "default": "Grid",
-                "group": "homepage"
-            },
-            "featured_posts_meta_display": {
-                "type": "select",
-                "options": [
-                    "Hide all meta",
-                    "Show all meta",
-                    "Hide tags",
-                    "Hide author meta",
-                    "Hide date meta",
-                    "Hide post access meta",
-                    "Hide author and post access meta",
-                    "Hide date and post access meta",
-                    "Hide author and date meta",
-                    "Hide tags and post access meta"
-                ],
-                "default": "Show all meta",
-                "group": "homepage"
-            },
-            "number_of_featured_posts": {
-                "type": "text",
-                "default": "2",
-                "group": "homepage"
-            },
-            "introduction_area": {
-                "type": "select",
-                "options": [
-                    "Image in the center text on the left and right",
-                    "Image on the top text below",
-                    "Hide introduction area"
-                ],
-                "default": "Image in the center text on the left and right",
-                "group": "homepage"
-            },
             "name_on_the_left": {
                 "type": "text",
-                "default": "Macaw",
+                "default": "Dovol si",
                 "group": "homepage"
-            },
-            "name_on_the_right": {
-                "type": "text",
-                "default": "Ghost",
-                "group": "homepage"
-            },
-            "introduction_area_displays": {
-                "type": "select",
-                "options": [
-                    "Sign up form",
-                    "Portal links",
-                    "Search"
-                ],
-                "default": "Sign up form",
-                "group": "homepage"
-            },
-            "typography": {
-                "type": "select",
-                "options": [
-                    "System",
-                    "Ghost Fonts",
-                    "Tight",
-                    "Playful",
-                    "Elegant",
-                    "Kreon",
-                    "Quicksand",
-                    "Azeret"
-                ],
-                "default": "Elegant",
-                "group": "site-wide"
             },
             "display_author_box": {
                 "type": "boolean",
@@ -206,52 +114,15 @@
                 "default": true,
                 "group": "post"
             },
-            "progress_bar_action": {
-                "type": "select",
-                "options": [
-                    "None",
-                    "Next post",
-                    "Subscribe button"
-                ],
-                "default": "Next post",
-                "group": "post"
-            },
             "display_toc": {
                 "type": "boolean",
-                "default": false,
+                "default": true,
                 "group": "post"
             },
             "display_share": {
                 "type": "boolean",
                 "default": true,
                 "group": "post"
-            },
-            "post_list_display": {
-                "type": "select",
-                "options": [
-                    "Big list",
-                    "Small list",
-                    "Minimal list"
-                ],
-                "default": "Big list",
-                "group": "site-wide"
-            },
-            "meta_display": {
-                "type": "select",
-                "options": [
-                    "Hide all meta",
-                    "Show all meta",
-                    "Hide tags",
-                    "Hide author meta",
-                    "Hide date meta",
-                    "Hide post access meta",
-                    "Hide author and post access meta",
-                    "Hide date and post access meta",
-                    "Hide author and date meta",
-                    "Hide tags and post access meta"
-                ],
-                "default": "Show all meta",
-                "group": "site-wide"
             }
         }
     },
@@ -262,7 +133,6 @@
         "@rollup/plugin-commonjs": "^25.0.4",
         "@rollup/plugin-node-resolve": "^15.0.1",
         "@rollup/plugin-terser": "^0.4.0",
-        "@tailwindcss/typography": "^0.5.10",
         "@tryghost/shared-theme-assets": "latest",
         "bestzip": "^2.2.1",
         "concurrently": "^8.2.1",

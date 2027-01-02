@@ -12,6 +12,13 @@ const pagination = (isInfinite, done, isMasonry = false) => {
     const target = feedElement.nextElementSibling || feedElement.parentElement.nextElementSibling || document.querySelector('.gh-foot');
     const buttonElement = document.querySelector('.gh-loadmore');
 
+    // Obnovuje se jen při návratu zpět; kdo přijde odkazem (logo, menu), začíná nahoře
+    const navigace = performance.getEntriesByType('navigation')[0];
+    if (navigace && navigace.type === 'navigate') {
+      sessionStorage.removeItem(storageKey);
+      sessionStorage.removeItem(scrollKey);
+    }
+
     // Načtení uloženého počtu stránek
     const savedPagesCount = sessionStorage.getItem(storageKey);
     if (savedPagesCount) {
@@ -75,30 +82,7 @@ const pagination = (isInfinite, done, isMasonry = false) => {
         // Uložení počtu načtených stránek
         sessionStorage.setItem(storageKey, loadedPagesCount.toString());
 
-        requestAnimationFrame(() => {
-          setTimeout(() => {
-            if (window.hyvorTalkCommentCounts) {
-              window.hyvorTalkCommentCounts.load(
-                {
-                  "website-id": 14402,
-                  "mode": "number"
-                },
-                function(count, el) {
-                  if (count === 0) {
-                    return "Žádný komentář.";
-                  } else if (count === 1) {
-                    return count + " komentář.";
-                  } else if (count >= 2 && count <= 4) {
-                    return count + " komentáře.";
-                  } else {
-                    return count + " komentářů.";
-                  }
-                }
-              );
-            }
-          }, 300);
-        });
-
+        // počty komentářů u nových karet doplní partials/hyvor-pocty.hbs (hlídá přibývající články)
 
         if (done) {
           done(elems, loadNextWithCheck);
@@ -112,8 +96,6 @@ const pagination = (isInfinite, done, isMasonry = false) => {
           if (buttonElement) {
             buttonElement.remove();
           }
-          // Odstranění uloženého stavu, pokud už nejsou další stránky
-          sessionStorage.removeItem(storageKey);
         }
       } catch (e) {
         nextElement.remove();
@@ -210,7 +192,12 @@ const pagination = (isInfinite, done, isMasonry = false) => {
       observer.observe(target);
     } else {
       if (buttonElement) {
-        buttonElement.addEventListener('click', loadNextPage);
+        // druhé klepnutí během načítání by přidalo tytéž články podruhé
+        buttonElement.addEventListener('click', async () => {
+          if (loading) return;
+          loading = true;
+          try { await loadNextPage(); } finally { loading = false; }
+        });
       }
     }
   };

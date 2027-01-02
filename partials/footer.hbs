@@ -1,59 +1,22 @@
-{{!-- V bloku loga je lavička pod třešní se dvěma kouřícími hrnky, strom podle ročního období (nastroje/strom.mjs).
-     Místo pro kresbu je rezervované v CSS (.kd-paticka), takže při načtení nic neposkočí.
-     Bez JS se tatáž kresba ukáže jako obyčejný obrázek. --}}
-<footer class="pt-6 pb-6 text-white md:pt-6 md:pb-6 lg:pt-10 lg:pb-10 bg-slate-900 footer">
-
-    <div class="container">
-
+{{!-- Lavička pod třešní se dvěma kouřícími hrnky, strom podle ročního období (nastroje/strom.mjs); pohyb je uvnitř obrázku --}}
+<footer class="z-pata footer">
+    <div class="z-obal">
         {{navigation type="secondary"}}
-
-        <!-- logo -->
-        <div class="row">
-            <div class="mb-6 w-full flex justify-center flex-col items-center">
-                <a class="text-2xl lg:text-4xl gh-head-logo" href="{{@site.url}}" aria-label="{{@site.title}}">
-                    {{#if @site.logo}}
-                        <span class="kd-misto kd-paticka" data-kd-src="{{> "obdobi" jaro="kudrlinky/paticka-jaro.svg" leto="kudrlinky/paticka-leto.svg" podzim="kudrlinky/paticka-podzim.svg" zima="kudrlinky/paticka-zima.svg"}}" data-kd-near="300px 0px">
-                            <img src="{{> "obdobi" jaro="kudrlinky/paticka-jaro.svg" leto="kudrlinky/paticka-leto.svg" podzim="kudrlinky/paticka-podzim.svg" zima="kudrlinky/paticka-zima.svg"}}" alt="{{@site.title}}" width="459" height="320" loading="lazy" decoding="async">
-                        </span>
-                    {{else}}
-                        {{@site.title}}
-                    {{/if}}
-                </a>
-            </div>
-        </div>
-        <!-- end of logo -->
-
-        <div class="row">
-            {{#if @site.members_enabled}}
-                {{^if @member}}
-                    <div class="footer-newsletter mb-6 w-full flex justify-center flex-col items-center">
-                            <div class="mx-auto mt-2 mb-6 macaw-description md:leading-relaxed md:mt-4 md:max-w-xl font-text text-center">
-                                <h2 class="text-2xl md:text-3xl font-bold mb-3 leading-tight">
-                                    Už se zvedáš? Chápu. <br>Bylo krásné tě tu mít
-                                </h2>
-
-                                <p class="text-base md:text-lg [text-wrap:balance]">
-                                    Pokud nechceš, aby ti příště uteklo to nejlepší pod třešní, nech mi na sebe e-&#8288;mail.
-                                    Jednou za měsíc se ti ozvu s&nbsp;novým důvodem si zase přisednout.
-                                </p>
-                            </div>
-                            {{> "newsletter-form" label="footer" source="footer"}}
-                        </div>
-                {{/if}}
-            {{/if}}
-            {{!-- Information about the theme --}}
-            <div class="text-center mt-12">
-                <p class="text-sm text-white/75 font-display">Psáno s&nbsp;láskou na lavičce pod třešní.<br>
-                    © {{date format="YYYY"}} Martina Nakládalová, soukromá osoba&nbsp;– provozovatelka blogu
-                </p>
-                {{!-- Údaje o provozovateli a zásady vyžaduje Sklik (jméno + kontakt); blog je osobní, bez IČ.
-                      Jméno jen jednou – v řádku s copyrightem. --}}
-                <p class="mt-2 text-xs text-white/75 font-display">
-                    <a href="mailto:martina@dovolit.si" class="underline">martina@dovolit.si</a> ·
-                    <a href="/ochrana-osobnich-udaju/" class="underline">Ochrana osobních údajů</a>
-                </p>
-            </div>
-        </div>
-
+        <a class="z-pata__scena" href="{{@site.url}}"><img src="{{> "obdobi" jaro="kudrlinky/paticka-jaro.svg" leto="kudrlinky/paticka-leto.svg" podzim="kudrlinky/paticka-podzim.svg" zima="kudrlinky/paticka-zima.svg"}}" alt="{{@site.title}}" width="660" height="460" loading="lazy" decoding="async"></a>
+        {{#if @site.members_enabled}}
+            {{#unless @member}}
+                <div class="z-pata__odber">
+                    <h2>Už se zvedáš? Chápu.<br>Bylo krásné tě tu mít</h2>
+                    <p>Pokud nechceš, aby ti příště uteklo to nejlepší pod třešní, nech mi na sebe e-&#8288;mail. Jednou za měsíc se ti ozvu s&nbsp;novým důvodem si zase přisednout.</p>
+                    {{> "newsletter-form" label="footer"}}
+                    {{!-- Odkaz na zásady u formuláře vyžaduje Sklik (pravidla obsahu cílové stránky) --}}
+                    <p class="z-souhlas"><a href="/ochrana-osobnich-udaju/">Jak s&nbsp;tvým e-&#8288;mailem zacházím</a></p>
+                </div>
+            {{/unless}}
+        {{/if}}
+        {{!-- Údaje o provozovateli a zásady vyžaduje Sklik (jméno + kontakt); blog je osobní, bez IČ. Jméno jen jednou. --}}
+        <p class="z-pata__konec">Psáno s&nbsp;láskou na lavičce pod třešní.<br>
+            © {{date format="YYYY"}} Martina Nakládalová, soukromá osoba&nbsp;– provozovatelka blogu<br>
+            <a href="mailto:martina@dovolit.si">martina@dovolit.si</a> · <a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></p>
     </div>
 </footer>

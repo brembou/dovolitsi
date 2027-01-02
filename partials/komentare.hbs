@@ -1,0 +1,159 @@
+{{!-- Komentáře a reakce (Hyvor). Nad nimi lavička, na které má hrnek každá, kdo si přisedla; než dorazí komentáře, stojí tam volný hrnek. --}}
+<section class="z-uzky z-komentare gh-post-comments" id="ghost-comments-root">
+    <h2 class="z-komentare__nadpis">Buď první komentující…</h2>
+    <div class="z-lavice" aria-hidden="true">
+        <div class="z-lavice__hrnky"><div class="z-hrnek"><svg viewBox="0 0 104 84"><path d="M80 28h8q12 0 12 13T88 54h-8" fill="none" stroke="#f6e0cd" stroke-width="7" /><path d="M4 14h77v46q0 20-20 20H24Q4 80 4 60z" fill="#f6e0cd" /><path d="M62 14h19v46q0 20-20 20h-9q11-5 11-20z" fill="#3c2416" opacity=".1" /><ellipse cx="42.5" cy="14" rx="38.5" ry="7" fill="#7a4a30" /></svg><span>a&nbsp;ty?</span></div></div>
+    </div>
+    {{!-- Údaje člena jdou přes data-* atributy: HTML escapování Handlebars v atributu prohlížeč zase dekóduje,
+         kdežto uvnitř <script> by se jméno „O'Brien“ ukázalo jako „O&#x27;Brien“ a zpětné lomítko na konci shodilo celý skript --}}
+    <div id="comments-container"{{#if @member}} data-member-uuid="{{@member.uuid}}" data-member-name="{{@member.name}}" data-member-email="{{@member.email}}" data-member-avatar="{{@member.avatar_image}}"{{/if}}></div>
+
+    {{!-- Načtení knihovny (132 kB) až když se čtenář blíží ke komentářům – jinak brzdí úvodní fotku článku (LCP) --}}
+    <script>
+        (function () {
+            const root = document.getElementById('ghost-comments-root');
+            let loaded = false;
+            function loadHyvor() {
+                if (loaded) return;
+                loaded = true;
+                kdJmenaZKomentaru();
+                const s = document.createElement('script');
+                s.src = 'https://talk.hyvor.com/embed/embed.js';
+                s.type = 'module';
+                s.async = true;
+                document.head.appendChild(s);
+            }
+            // Jména holek do hlavičky článku („Ivana s Jolanou se vyjádřily“, partials/kd-pribeh-clanek.hbs) ze stejné
+            // odpovědi, kterou si komentáře stejně načítají – vlastní dotaz by stál kredit Hyvoru za každé zobrazení.
+            // Bere první dvě různá křestní jména z komentářů první úrovně, bez Martiny (moderátorka) a jen
+            // ženská (konec -a/-e), protože věta je v ženském rodě; jinak zůstane věta s počtem.
+            function kdJmenaZKomentaru() {
+                const xhr = window.XMLHttpRequest && XMLHttpRequest.prototype;
+                if (!xhr || xhr.kdOpen) return;
+                const puvodni = xhr.kdOpen = xhr.open;
+                xhr.open = function (metoda, url) {
+                    if (String(url).indexOf('/api/embed/v3/14402/init') !== -1) {
+                        this.addEventListener('load', function () {
+                            try {
+                                const data = typeof this.response === 'object' && this.response ? this.response : JSON.parse(this.responseText);
+                                const komentare = (data.comments && data.comments.indexed) || {};
+                                const jmena = [];
+                                ((data.comments && data.comments.list && data.comments.list.PARENT) || []).forEach(function (id) {
+                                    const c = komentare[id];
+                                    if (!c || !c.user || c.user.is_mod || c.user.is_mod_alias) return;
+                                    let jmeno = (c.user.name || '').trim().split(/\s+/)[0];
+                                    jmeno = jmeno.charAt(0).toUpperCase() + jmeno.slice(1);
+                                    if (/[ae]$/i.test(jmeno) && jmena.indexOf(jmeno) === -1) jmena.push(jmeno);
+                                });
+                                window.kdJmena = jmena;
+                                hrnkyNaLavici(komentare, jmena);
+                                if (window.kdKomentare) window.kdKomentare();
+                            } catch (e) { /* bez jmen zůstane věta s počtem */ }
+                        });
+                    }
+                    return puvodni.apply(this, arguments);
+                };
+            }
+            // Lavička s hrnky nad komentáři: dvě jména, ostatní jako „+ 6“ a volný hrnek pro ni
+            const HRNKY = [['#f6e0cd', '#9d2235'], ['#a5243a', '#fff'], ['#efb450', '#3b2319'], ['#4f7488', '#fff']];
+            function hrnek(text, i) {
+                const el = document.createElement('div');
+                el.className = 'z-hrnek';
+                el.style.setProperty('--h', HRNKY[i % 4][1]);
+                el.innerHTML = '<svg viewBox="0 0 104 84" aria-hidden="true"><path d="M80 28h8q12 0 12 13T88 54h-8" fill="none" stroke="' + HRNKY[i % 4][0] + '" stroke-width="7"/><path d="M4 14h77v46q0 20-20 20H24Q4 80 4 60z" fill="' + HRNKY[i % 4][0] + '"/><path d="M62 14h19v46q0 20-20 20h-9q11-5 11-20z" fill="#3c2416" opacity=".1"/><ellipse cx="42.5" cy="14" rx="38.5" ry="7" fill="#7a4a30"/></svg><span></span>';
+                el.lastChild.textContent = text;
+                return el;
+            }
+            function hrnkyNaLavici(komentare, jmena) {
+                const kdo = jmena.slice(); // stejné pořadí jako ve větě pod názvem článku
+                Object.keys(komentare).forEach(function (id) {
+                    const u = komentare[id] && komentare[id].user;
+                    if (!u || u.is_mod || u.is_mod_alias) return;
+                    let jmeno = (u.name || '').trim().split(/\s+/)[0];
+                    jmeno = jmeno.charAt(0).toUpperCase() + jmeno.slice(1);
+                    if (jmeno && kdo.indexOf(jmeno) === -1) kdo.push(jmeno);
+                });
+                const misto = document.querySelector('.z-komentare .z-lavice__hrnky');
+                if (!misto || !kdo.length) return;
+                const kratka = kdo.filter(function (j) { return j.length < 10; }).slice(0, kdo.length > 3 ? 2 : 3);
+                const zbytek = kdo.length - kratka.length;
+                misto.replaceChildren.apply(misto, kratka.concat(zbytek > 0 ? ['+\u00a0' + zbytek] : [], ['a\u00a0ty?']).map(hrnek));
+                document.querySelector('.z-komentare__nadpis').textContent = 'Holky, které už si přisedly';
+            }
+            if (location.hash === '#ghost-comments-root' || !('IntersectionObserver' in window)) {
+                loadHyvor();
+                return;
+            }
+            const observer = new IntersectionObserver(function (entries) {
+                if (entries.some(function (e) { return e.isIntersecting; })) {
+                    observer.disconnect();
+                    loadHyvor();
+                }
+            }, { rootMargin: '1500px 0px' });
+            observer.observe(root);
+        })();
+    </script>
+
+    <script>
+        // 1. Vytvoříme element programově (Starý spolehlivý způsob)
+        const comments = document.createElement('hyvor-talk-comments');
+        comments.setAttribute('website-id', '14402');
+        comments.setAttribute('page-id', "{{id}}");
+
+        // 2. Přihlášený člen Ghostu → Hyvor SSO v režimu „keyless“ (Console → SSO): bez sso-hash, Ghost(Pro)
+        //    nemá backend, který by data podepsal. Hyvor proto údaje neověřuje – kdo zná UUID člena
+        //    (je např. v odhlašovacím odkazu newsletteru), může psát pod jeho jménem.
+        const container = document.getElementById("comments-container");
+        const member = container.dataset;
+        if (member.memberUuid) {
+            const ssoData = {
+                timestamp: Math.floor(Date.now() / 1000),
+                id: member.memberUuid,
+                name: (member.memberName || member.memberEmail.split('@')[0]).slice(0, 50), // Hyvor bere max. 50 znaků
+                email: member.memberEmail
+            };
+            if (member.memberAvatar) {
+                ssoData.picture_url = member.memberAvatar;
+            }
+            comments.setAttribute('sso-user', JSON.stringify(ssoData));
+        }
+
+        // 3. Vložíme do stránky
+        container.appendChild(comments);
+
+        // 4. MĚŘENÍ (Protože máme proměnnou 'comments', posluchače se chytí na 100%)
+
+        // Funkce pro GTM
+        function pushToGTM(eventName, params) {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push(Object.assign({
+                'event': eventName,
+                'article_url': window.location.href,
+                'article_title': document.title
+            }, params));
+        }
+
+        // A. Nový komentář
+        comments.addEventListener('comment:published', function(e) {
+            pushToGTM('hyvor_comment', { 'comment_id': e.detail.id || 'unknown' });
+        });
+
+        // B. Hlasování (Pro jistotu obě varianty názvů)
+        comments.addEventListener('vote', function(e) {
+            pushToGTM('hyvor_vote', { 'vote_type': e.detail.type || 'unknown' });
+        });
+        comments.addEventListener('comment:voted', function(e) {
+            pushToGTM('hyvor_vote', { 'vote_type': e.detail.vote || 'unknown' });
+        });
+
+        // C. Reakce
+        comments.addEventListener('reaction', function(e) {
+            pushToGTM('hyvor_reaction', { 'reaction_type': e.detail.type || '' });
+        });
+
+        // D. Hodnocení
+        comments.addEventListener('rating', function(e) {
+            pushToGTM('hyvor_rating', { 'rating_value': e.detail.rating || 0 });
+        });
+    </script>
+</section>

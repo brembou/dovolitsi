@@ -24,258 +24,52 @@
             <!-- End Google Tag Manager -->
         {{/match}}
 
-        {{!-- Basic meta - advanced meta is output with {ghost_head} below --}}
         <title>{{meta_title}}</title>
         <meta charset="utf-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="HandheldFriendly" content="True" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        {{!-- Check font options - load Google Fonts only if not System or Ghost Fonts --}}
-        {{#match @custom.typography "!=" "Ghost Fonts"}}
-            {{#match @custom.typography "!=" "System"}}
-                <link rel="preconnect" href="https://fonts.googleapis.com">
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        {{!-- Nadpisy DM Serif Display (písmo loga), text Lora, ovládání a štítky Nunito. Načítá se mimo vykreslení stránky. --}}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Nunito:wght@500;600;700;800&display=swap">
+        <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Nunito:wght@500;600;700;800&display=swap"></noscript>
 
-                {{#match @custom.typography "Tight"}}
-                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
-                {{/match}}
-                {{#match @custom.typography "Playful"}}
-                    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
-                {{/match}}
-                {{#match @custom.typography "Elegant"}}
-                    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-                    <noscript>
-                        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
-                    </noscript>
-                {{/match}}
-                {{#match @custom.typography "Kreon"}}
-                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Kreon:wght@400;700&display=swap" rel="stylesheet">
-                {{/match}}
-                {{#match @custom.typography "Quicksand"}}
-                    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
-                {{/match}}
-                {{#match @custom.typography "Azeret"}}
-                    <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;700&display=swap" rel="stylesheet">
-                {{/match}}
-            {{/match}}
-        {{/match}}
-
-        {{!-- Preload scripts for better performance --}}
-        <link rel="preload" as="style" href="{{asset "built/index.css"}}" />
-        <link rel="preload" as="script" href="{{asset "built/index.js"}}" />
-
-        {{!-- Theme assets - use the {asset} helper to reference styles & scripts,
-        this will take care of caching and cache-busting automatically --}}
-        <link rel="stylesheet" type="text/css" href="{{asset "built/index.css"}}" />
-        {{!-- Performance: preconnect for external third-parties - pouze v produkci --}}
+        <link rel="stylesheet" href="{{asset "built/index.css"}}" />
         {{#match @site.url "!=" "http://localhost:2368"}}
             <link rel="preconnect" href="https://www.googletagmanager.com">
-            <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-            <link rel="preconnect" href="https://talk.hyvor.com">
             <link rel="dns-prefetch" href="https://talk.hyvor.com">
         {{/match}}
+        <script>document.documentElement.classList.remove('no-js');</script>
 
-        {{!-- Additional Check to make load more pagination work --}}
-        <script>
-            var site_url = '{{ @site.url }}',
-                pagination_next_page_number = '{{ pagination.next }}',
-                pagination_available_pages_number = '{{ pagination.pages }}';
-        </script>
-
-
-        {{!-- Website cover functionality as a background --}}
-        {{#if @site.cover_image}}
-            <style>
-                .website-banner::before,
-                .grad-bg:before {
-                    background: url({{@site.cover_image}}) no-repeat top center;
-                }
-            </style>
-        {{/if}}
-
-        {{!-- This tag outputs all your advanced SEO meta, structured data, and other important settings,
-        it should always be the last tag before the closing head tag --}}
         {{ghost_head}}
-
     </head>
-    {{!-- Here we check for font options and add addtional CSS classes --}}
 
-    <body class="{{body_class}} relative website-banner {{#match @custom.typography "!=" "Ghost Fonts"}}{{#match @custom.typography "System"}}is-font-system{{/match}}{{#match @custom.typography "Tight"}}is-font-tight{{/match}} {{#match @custom.typography "Playful"}}is-font-playful{{/match}}{{#match @custom.typography "Elegant"}}is-font-elegant{{/match}}{{#match @custom.typography "Kreon"}}is-font-kreon{{/match}}{{#match @custom.typography "Quicksand"}}is-font-quicksand{{/match}}{{#match @custom.typography "Azeret"}}is-font-azeret{{/match}}{{else}}gh-ghost-fonts{{/match}} {{#unless @site.cover_image}} cover-inactive{{/unless}}">
+    <body class="{{body_class}}">
 
-        {{!-- Google Tag Manager (noscript) - pouze v produkci --}}
         {{#match @site.url "!=" "http://localhost:2368"}}
             <!-- Google Tag Manager (noscript) -->
             <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-552ZK5N5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <!-- End Google Tag Manager (noscript) -->
         {{/match}}
 
-        <div class="relative gh-viewport">
+        {{> "hlavicka"}}
 
-            <!-- start of header -->
-            <header class="relative z-[9000] w-full header font-display bg-white/50 backdrop-blur-sm lg:backdrop-blur-0 lg:bg-transparent pointer-events-none">
-                {{!-- We check if the header is wide or not and add additional classes --}}
-                <div class="container {{#match @custom.navigation_layout "Wide"}}max-w-full px-12{{/match}}">
-                    <div class="relative flex items-center justify-between py-2 pointer-events-auto md:py-4 lg:py-12">
-                        <!-- logo -->
-                        <div class="hideOnScroll lg:[&.scrolled]:opacity-0 lg:[&.scrolled]:-translate-x-8 md:w-1/4 transition-all duration-300">
-                            <div class="gh-head-brand">
-                                <a class="text-2xl lg:text-4xl gh-head-logo" href="{{@site.url}}">
-                                    {{#if @site.logo}}
-                                        {{!-- Rozměry = aktuální logo 400×100 (rezervuje místo, CLS); logo je vidět hned, proto ne lazy. Při výměně loga upravit. --}}
-                                        <img src="{{> "logo-obdobi"}}" alt="{{@site.title}}" width="400" height="100" decoding="async">
-                                    {{else}}
-                                        {{@site.title}}
-                                    {{/if}}
-                                </a>
-                            </div>
-                        </div>
-                        <!-- end of logo -->
+        <main>
+            {{{body}}}
+        </main>
 
-                        {{> "header-nav"}}
+        {{!-- Poslední příspěvky z Instagramu jako obsah blogu --}}
+        {{> "kd-cerstve"}}
+        {{> "footer"}}
 
-                    </div>
-                </div>
-            </header>
-            <!-- end of header -->
-
-            {{!-- Div that helps us to hide header on scroll --}}
-            <div class="trigger"></div>
-
-            {{!-- Start of main content --}}
-            <main class="relative z-10 pt-[40px] lg:pt-0 min-h-[70vh] overflow-hidden pb-8 md:pb-10 lg:pb-16">
-
-                <div class="relative">
-                    {{!-- Check if we are on the home page loading of cover and featured posts --}}
-                    {{#is "home"}}
-                        {{> "cover"}}
-                        {{> "featured-posts"}}
-                    {{/is}}
-
-                    {{{body}}}
-                    {{!-- All content gets inserted here, index.hbs, post.hbs, etc --}}
-                </div>
-
-            </main>
-            {{!-- Poslední příspěvky z Instagramu jako obsah blogu --}}
-            {{> "kd-cerstve"}}
-
-            {{!-- Footer Start --}}
-            {{> "footer"}}
-
-        </div>
-
-        {{!-- Main JS file - loaded with defer for better performance --}}
         <script src="{{asset "built/index.js"}}" defer></script>
-
-        {{!-- We check if we are on post and load post js - additional JS optimization --}}
-        {{#is "post"}}
+        {{#is "post, page"}}
             <script src="{{asset "built/post.js"}}" defer></script>
         {{/is}}
 
-        {{#is "page"}}
-            <script src="{{asset "built/post.js"}}" defer></script>
-        {{/is}}
+        {{> "hyvor-pocty"}}
 
-        {{!-- We check if we are on home page and load slider js - slider for featured posts --}}
-        {{#match @custom.display_featured_posts "==" "Slider"}}
-            {{#is "home"}}
-                <script src="{{asset "built/slider.js"}}" defer></script>
-            {{/is}}
-        {{/match}}
-
-        {{!-- Hyvor komentáře - pouze v produkci --}}
-        {{#match @site.url "!=" "http://localhost:2368"}}
-            <script>
-                // Počet komentářů jako konec věty (partials/kd-pribeh-clanek.hbs a kd-pribeh-karta.hbs). Hyvor vloží do
-                // skrytého <hyvor-talk-comment-count> jen číslo, věta se doplní vedle něj podle počtu a místa (článek, karta).
-                // Jména holek (window.kdJmena) přidá post.hbs, až se načtou komentáře – vlastní dotaz by stál kredit Hyvoru.
-                function formatCommentCount(count) {
-                    return String(count);
-                }
-                function kdKomentareText(kde, n, jmena) {
-                    if (kde === 'karta') {
-                        return n === 0 ? 'lavička je zatím volná.' : n === 1 ? 'jedna už tam sedí.' : 'holky už tam sedí (' + n + ').';
-                    }
-                    if (n === 0) return 'Zatím ticho. Budeš první?';
-                    var a = jmena[0], b = jmena[1];
-                    if (n === 1 && a) return a + ' už mi k\u00a0tomu napsala svoje. A\u00a0ty?';
-                    if (n === 2 && b) {
-                        // „s Jolanou“, „s Lucií“; u jiných konců jmen raději „a“
-                        var b7 = /ie$/.test(b) ? b.slice(0, -1) + 'í' : /a$/.test(b) ? b.slice(0, -1) + 'ou' : null;
-                        return (b7 ? a + ' s\u00a0' + b7 : a + ' a\u00a0' + b) + ' se vyjádřily. Přidáš svůj pohled?';
-                    }
-                    if (n >= 3 && n <= 5 && b) return a + ', ' + b + ' a\u00a0další holky se vyjádřily. Přidáš svůj pohled?';
-                    if (n >= 6 && b) {
-                        var m = n - 2;
-                        return a + ', ' + b + (m <= 4 ? ' a\u00a0další ' + m + ' holky se vyjádřily.' : ' a\u00a0dalších ' + m + ' holek se vyjádřilo.') + ' Přidáš svůj pohled?';
-                    }
-                    return n === 1 ? 'Jedna už mi k\u00a0tomu napsala svoje. A\u00a0ty?' : 'Holky se k\u00a0tomu vyjádřily (' + n + '). Přidáš svůj pohled?';
-                }
-                function kdKomentare() {
-                    document.querySelectorAll('[data-kd-kom]').forEach(function (el) {
-                        var pocet = el.querySelector('hyvor-talk-comment-count');
-                        var n = parseInt(pocet && pocet.textContent, 10);
-                        if (isNaN(n)) {
-                            if (pocet && !pocet.kdHlida) {
-                                pocet.kdHlida = true;
-                                new MutationObserver(kdKomentare).observe(pocet, { childList: true, characterData: true, subtree: true });
-                            }
-                            return;
-                        }
-                        el.querySelector('[data-kd-kom-text]').textContent = kdKomentareText(el.dataset.kdKom, n, window.kdJmena || []);
-                    });
-                }
-                window.kdKomentare = kdKomentare;
-                document.addEventListener('DOMContentLoaded', kdKomentare);
-
-                // Hlavní spouštěcí funkce
-                function initializeHyvor() {
-                    // Kontrola, jestli knihovna opravdu dorazila
-                    if (window.hyvorTalkCommentCounts) {
-                        window.hyvorTalkCommentCounts.load({
-                            "website-id": 14402,
-                            "mode": "number"
-                        }, function(count) {
-                            return formatCommentCount(count);
-                        });
-                        console.log("Hyvor komentáře úspěšně načteny.");
-                    }
-                }
-
-                // Observer pro "nekonečné scrollování" (načítání dalších článků)
-                document.addEventListener("DOMContentLoaded", function() {
-                    const observer = new MutationObserver(function(mutations) {
-                        for (let mutation of mutations) {
-                            if (mutation.addedNodes.length) {
-                                for (let node of mutation.addedNodes) {
-                                    // Pokud přibyl prvek s komentáři
-                                    if (node.nodeType === 1 && node.querySelector('hyvor-talk-comment-count')) {
-                                        // Zkusíme znovu spustit Hyvor, pokud už je načtený
-                                        if (window.hyvorTalkCommentCounts) {
-                                            initializeHyvor();
-                                        }
-                                        kdKomentare();
-                                        return; 
-                                    }
-                                }
-                            }
-                        }
-                    });
-
-                    const feedElement = document.querySelector('.gh-feed');
-                    if (feedElement) {
-                        observer.observe(feedElement, { childList: true });
-                    }
-                });
-            </script>
-
-            <script async src="https://talk.hyvor.com/embed/comment-counts.js" onload="initializeHyvor()"></script>
-        {{/match}}
-
-        {{!-- Ghost outputs required functional scripts with this tag - it should always be the last thing before the closing body tag --}}
         {{ghost_foot}}
-
     </body>
 
 </html>

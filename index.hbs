@@ -1,38 +1,55 @@
 {{!< default}}
-<div class="container {{#match @custom.post_list_display "!=" "Big list"}} max-w-[920px] {{/match}}">
 
-    <h2 class="pt-10 md:pt-0 pb-2 text-base font-bold leading-none tracking-widest text-gray-900 uppercase border-b featured-title font-display border-b-gray-200 {{#match @custom.post_list_display "!=" "Big list"}} mb-2 {{/match}}">{{t "Latest posts"}}</h2>
-
-    <div class="grid grid-cols-1 divide-y divide-solid gh-feed">
-
-        {{#foreach posts}}
-
-            {{#match @custom.post_list_display "==" "Big list"}}
-                {{> "card" }} {{!-- partials/card.hbs --}}
-            {{/match}}
-
-            {{#match @custom.post_list_display "==" "Small list"}}
-                {{> "card-small" }} {{!-- partials/card-small.hbs --}}
-            {{/match}}
-
-            {{#match @custom.post_list_display "==" "Minimal list"}}
-                {{> "card-minimal" }} {{!-- partials/card-minimal.hbs --}}
-            {{/match}}
-
-        {{/foreach}}
-
-    </div>
-
-    {{!-- Pagination pro JS uživatele - skryje se, pokud JS není dostupný --}}
-    <div class="js-pagination">
-        {{pagination}}
-    </div>
-
-    {{!-- Fallback pagination pro uživatele bez JS --}}
-    <noscript>
-        <div class="gh-pagination">
-            {{pagination}}
+{{#is "home"}}
+    <section class="z-nebe z-nebe--vrch z-uvod">
+        <div class="z-obal">
+            <div class="z-uvod__text">
+                <h1>{{@custom.name_on_the_left}} <span id="typer-text">zpomalit</span></h1>
+                <p>{{{@site.description}}}</p>
+                {{#if @site.members_enabled}}
+                    {{#unless @member}}
+                        {{> "newsletter-form" label="homepage"}}
+                        <p class="z-drobne">1× za měsíc si dáme nový důvod zase posedět pod třešní. Už více než <strong>600&nbsp;žen</strong> <a href="/co-o-mne-rikaji/">si tuto chvilku na lavičce dopřává</a>. <a href="/ochrana-osobnich-udaju/">Jak s&nbsp;tvým e-&#8288;mailem zacházím</a></p>
+                    {{/unless}}
+                {{/if}}
+            </div>
         </div>
-    </noscript>
-
-</div>
+        {{!-- Martina na lavičce, druhý hrnek čeká na čtenářku (kreslí nastroje/martina.mjs); oblečení i strom podle období --}}
+        <div class="z-strom z-uvod__scena"><img src="{{> "obdobi" jaro="zahrada/uvod-jaro.svg" leto="zahrada/uvod-leto.svg" podzim="zahrada/uvod-podzim.svg" zima="zahrada/uvod-zima.svg"}}" alt="Martina sedí na lavičce pod třešní s&nbsp;hrnkem v&nbsp;ruce, druhý hrnek čeká vedle ní" width="660" height="460" fetchpriority="high" decoding="async"></div>
+        <div class="z-krajina"></div>
+    </section>
+    {{!-- „Dovol si …“: slova se střídají, na konci zůstane jedno náhodné. Bez skriptu a s omezenými animacemi stojí „zpomalit“. --}}
+    <script>
+        (function () {
+            var slova = ['zpomalit', 'rozkvést', 'riskovat', 'zářit', 'naslouchat', 'tančit', 'pečovat', 'odpustit', 'dýchat', 'snít'];
+            var el = document.getElementById('typer-text');
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var p = 0, i = slova[0].length, maze = true, konec = -1;
+            function krok() {
+                var slovo = konec >= 0 ? slova[konec] : slova[p];
+                i += maze ? -1 : 1;
+                el.textContent = i > 0 ? slovo.slice(0, i) : '\u00a0'; // nezlomitelná mezera drží výšku řádku
+                if (maze && i === 0) {
+                    maze = false;
+                    if (++p === slova.length) konec = Math.floor(Math.random() * slova.length);
+                } else if (!maze && i === slovo.length) {
+                    if (konec >= 0) return;
+                    maze = true;
+                    return setTimeout(krok, 1120);
+                }
+                setTimeout(krok, maze ? 40 : 70);
+            }
+            setTimeout(krok, 1120);
+        })();
+    </script>
+    <div class="z-obal">
+        <h2 class="z-nadpis">{{t "Latest posts"}}</h2>
+        {{> "vypis"}}
+    </div>
+{{else}}
+    <section class="z-nebe z-nebe--vrch z-cela z-cela--bezfotky">
+        <div class="z-krajina"></div>
+        <div class="z-obal"><h1>{{t "Latest posts"}}</h1></div>
+    </section>
+    <div class="z-obal">{{> "vypis"}}</div>
+{{/is}}

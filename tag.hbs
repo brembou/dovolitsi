@@ -1,53 +1,32 @@
 {{!< default}}
-<div class="container {{#match @custom.post_list_display "!=" "Big list"}} max-w-[920px] mx-auto {{/match}}">
 
-    {{#tag}}
-        <header class="pt-7 md:pt-12 pb-4 border-b gh-page-head border-b-gray-200 {{#match @custom.post_list_display "!=" "Big list"}} mb-6 {{/match}}">
-            <h1 class="mb-1 text-3xl font-bold leading-snug lg:mb-3 md:text-3xl lg:text-5xl font-display">
-                {{name}}
-            </h1>
-
-            <p class="font-normal md:leading-relaxed md:mt-13 text-md md:text-lg md:max-w-xl">
-                {{#if description}}
-                    {{description}}
-                {{else}}
-                    {{t "A collection of "}} <span class="text-gray-900">{{plural ../pagination.total empty='posts' singular='% post' plural='% posts'}}</span>
-                {{/if}}
-            </p>
-        </header>
-    {{/tag}}
-
-    <div class="grid grid-cols-1 divide-y divide-solid gh-feed">
-
-        {{#foreach posts}}
-
-            {{#match @custom.post_list_display "==" "Big list"}}
-                {{> "card" }} {{!-- partials/card.hbs --}}
-            {{/match}}
-
-            {{#match @custom.post_list_display "==" "Small list"}}
-                {{> "card-small" }} {{!-- partials/card-small.hbs --}}
-            {{/match}}
-
-            {{#match @custom.post_list_display "==" "Minimal list"}}
-                {{> "card-minimal" }} {{!-- partials/card-minimal.hbs --}}
-            {{/match}}
-
-        {{/foreach}}
-
-
-    </div>
-
-    {{!-- Pagination pro JS uživatele - skryje se, pokud JS není dostupný --}}
-    <div class="js-pagination">
-        {{pagination}}
-    </div>
-
-    {{!-- Fallback pagination pro uživatele bez JS --}}
-    <noscript>
-        <div class="gh-pagination">
-            {{pagination}}
+{{#tag}}
+    {{!-- Každé téma má na zahradě svoje místo (kresbu podle slugu vybírá CSS, .z-misto[data-tema]); nové téma bez kresby dostane schránku --}}
+    <section class="z-nebe z-nebe--vrch z-tema">
+        <div class="z-obal">
+            <div class="z-tema__text">
+                <h1>{{name}}</h1>
+                {{#if description}}<p>{{description}}</p>{{/if}}
+            </div>
         </div>
-    </noscript>
+        <div class="z-misto" data-tema="{{slug}}"></div>
+        <div class="z-krajina"></div>
+    </section>
+{{/tag}}
 
-</div>
+<div class="z-obal">{{> "vypis"}}</div>
+
+{{#tag}}
+    <div class="z-obal">
+        {{#get "tags" filter="visibility:public" limit="20" order="count.posts desc" include="count.posts" as |temata|}}
+            {{#if temata}}
+                <h2 class="z-nadpis">Kam dál po zahradě</h2>
+                <nav class="z-mista" aria-label="Témata">
+                    {{#foreach temata}}
+                        {{#if count.posts}}<a href="{{url}}"{{#match slug ../../slug}} aria-current="page"{{/match}}><span class="z-misto" data-tema="{{slug}}"></span>{{name}}</a>{{/if}}
+                    {{/foreach}}
+                </nav>
+            {{/if}}
+        {{/get}}
+    </div>
+{{/tag}}
