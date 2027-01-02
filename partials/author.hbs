@@ -1,56 +1,34 @@
-<section class="kd-autorka relative p-8 m-auto text-center max-md:max-w-sm rounded-3xl bg-white/50 max-w-content" data-aos="fade-in" data-aos-duration="500" data-aos-delay="150">
-
-    {{!-- Martina ve smyčce z jejího vlastního videa (11. 10. 2026, vybrala sama): úsek 5 s zpomalený na polovinu (zdroj 60 fps,
-         takže bez trhání), jemný „závoj“ (měkké světlo, teplý tón), ořez na obličej, bez zvuku, konec prolnutý se začátkem
-         (ffmpeg xfade) – smyčka 10 s bez škubnutí. Fotka (poster) = první snímek videa.
-         Do té doby je vidět fotka (poster). Video se stáhne až těsně před tím, než blok dojede na obrazovku – blok je pod článkem,
-         načtení stránky nebrzdí. Pouští se všem, i při vypnutých animacích v systému a šetření dat (Martina 11. 10. 2026:
-         pohyb je pomalý a jemný, 216 kB). --}}
-    <div class="kd-autorka__foto">
-        <a href="/jako-ja/" data-rel="author-photo">
-            <video class="kd-autorka__video" poster="{{asset "kudrlinky/martina.webp"}}" width="160" height="160" muted loop playsinline preload="none"
-                   aria-label="Martina Nakládalová" data-kd-autorka-video>
+{{!-- Tak tohle jsem já: Martina ve smyčce z jejího vlastního videa (vybrala sama 11. 10. 2026), v rámečku jako ostatní fotky.
+     Smyčka je 5 s zpomalených na polovinu, bez zvuku, konec prolnutý se začátkem. Do stažení je vidět fotka (poster = první snímek);
+     video se stáhne až těsně před tím, než blok dojede na obrazovku, načtení stránky nebrzdí. Pouští se všem, i při vypnutých
+     animacích v systému (Martina: pohyb je pomalý a jemný, 216 kB).
+     Text bloku jako by to Martina říkala kamarádce (varianta B, schválila 11. 10. 2026). --}}
+<section class="z-nebe z-nebe--nahore z-jsem">
+    <div class="z-krajina"></div>
+    <div class="z-obal">
+        <figure class="z-fotka">
+            <video poster="{{asset "kudrlinky/martina.webp"}}" width="400" height="400" muted loop playsinline preload="none" aria-label="Martina v&nbsp;klobouku se usmívá a&nbsp;naklání hlavu" data-kd-autorka-video>
                 <source data-src="{{asset "kudrlinky/martina.mp4"}}" type="video/mp4">
             </video>
-        </a>
+        </figure>
+        <div class="z-jsem__text">
+            <h2>Tak tohle jsem já</h2>
+            <p>Martina. Máma, manželka a&nbsp;ženská, která se pořád učí, že si smí něco dovolit. <a href="/jako-ja/">Kdo jsem</a>, <a href="/protoze-muzes/">proč píšu</a> a&nbsp;<a href="/co-o-mne-rikaji/">co o&nbsp;mně říkají holky</a>, najdeš kousek odsud.</p>
+            {{#if instagram}}
+                <p>Na <a href="https://www.instagram.com/{{instagram}}" target="_blank" rel="noopener noreferrer">Instagramu</a>{{#if facebook}} a&nbsp;<a href="https://www.facebook.com/{{facebook}}" target="_blank" rel="noopener noreferrer">Facebooku</a>{{/if}} toho vykecám ještě víc. Zastav se.</p>
+            {{else if facebook}}
+                <p>Na <a href="https://www.facebook.com/{{facebook}}" target="_blank" rel="noopener noreferrer">Facebooku</a> toho vykecám ještě víc. Zastav se.</p>
+            {{/if}}
+            <img class="z-jsem__podpis" src="{{asset "kudrlinky/podpis-martina.webp"}}" alt="Martina" width="210" height="81" loading="lazy" decoding="async">
+        </div>
     </div>
-
-    <div class="flex flex-col mt-4 gap-y-4">
-
-        <header class="macaw-author-header">
-            <h4 class="text-3xl font-bold text-gray-900 font-display"><a href="/jako-ja/" data-rel="author-name">Tak tohle jsem já</a></h4>
-
-            {{!-- Text bloku jako by to Martina říkala kamarádce (varianta B, schválila 11. 10. 2026) --}}
-            <p class="kd-autorka__text">
-                Martina. Máma, manželka a&nbsp;ženská, která se pořád učí, že si smí něco dovolit.
-                <a href="/jako-ja/">Kdo jsem</a>, <a href="/protoze-muzes/">proč píšu</a>
-                a&nbsp;<a href="/co-o-mne-rikaji/">co o&nbsp;mně říkají holky</a>, najdeš kousek odsud.
-            </p>
-        </header>
-
-        {{#if bio}}
-            <div class="max-w-lg mx-auto mb-2 text-base font-normal leading-relaxed">{{bio}}</div>
-        {{/if}}
-
-        {{#if instagram}}
-            <p class="kd-autorka__text">
-                Na <a href="https://www.instagram.com/{{instagram}}" target="_blank" rel="noopener noreferrer">Instagramu</a>{{#if facebook}}
-                a&nbsp;<a href="https://www.facebook.com/{{facebook}}" target="_blank" rel="noopener noreferrer">Facebooku</a>{{/if}} toho vykecám ještě víc. Zastav se.
-            </p>
-        {{else if facebook}}
-            <p class="kd-autorka__text">
-                Na <a href="https://www.facebook.com/{{facebook}}" target="_blank" rel="noopener noreferrer">Facebooku</a> toho vykecám ještě víc. Zastav se.
-            </p>
-        {{/if}}
-    </div>
+    {{> "strom"}}
 </section>
-
 <script>
     (function () {
         var v = document.querySelector('[data-kd-autorka-video]');
-        if (!v || v.dataset.kdStart) return;
+        if (!v || v.dataset.kdStart || !('IntersectionObserver' in window)) return;
         v.dataset.kdStart = '1';
-        if (!('IntersectionObserver' in window)) return;
         var io = new IntersectionObserver(function (entries) {
             if (!entries.some(function (e) { return e.isIntersecting; })) return;
             io.disconnect();

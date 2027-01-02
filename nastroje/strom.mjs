@@ -1,11 +1,12 @@
 // Jediný zdroj všech kreseb stromu a lavičky na webu (Pepa 2. 1. 2027: „nechci mít víc druhů stromu na webu“).
 //   node nastroje/strom.mjs               → assets/kudrlinky/{paticka,lavicka,prazdna,tresen}-<obdobi>.svg a mini.svg
 //   node nastroje/strom.mjs --rastr <dir> → podklady pro logo, ikonu webu a záhlaví e-mailu, obrázky z nich dělá nastroje/rastr.py
-// Bez závislostí, při každém spuštění stejný výsledek. Kresba je jen tvar a barva; pohyb drží třídy kdl-* v assets/css/index.css,
-// zastavení mimo obraz assets/js/kudrlinky-mista.js, střídání období partials/obdobi.hbs.
+// Krajinu, témata a drobnosti zahrady kreslí ze stejných tvarů nastroje/zahrada.mjs.
+// Bez závislostí, při každém spuštění stejný výsledek. Pohyb je uvnitř každého souboru (POHYB dole), střídání období partials/obdobi.hbs.
 // Větvička čtecí lišty a lístky při dočtení vznikají za běhu (assets/js/lib/kresba.js) ze stejných barev a tvarů.
 import { writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
+import { pathToFileURL } from 'node:url';
 
 const nahoda = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const mezi = (r, a, b) => +(a + r() * (b - a)).toFixed(1);
@@ -13,7 +14,7 @@ const DREVO = '#8a5a3c', KMEN = '#6a432c', TRESEN = '#a5243a', STOPKA = '#43592f
 const OBDOBI = ['jaro', 'leto', 'podzim', 'zima'];
 /* na čem kresba leží: terakota = patička, bila = stránka a e-mail (bílý sníh, pára a lístky by na bílé zmizely) */
 const PODKLAD = {
-  terakota: { zem: { jaro: '#a34d2d', leto: '#a34d2d', podzim: '#a34d2d', zima: '#fff' }, snih: '#fff', vlocka: '#fff', para: '#fff', platky: ['#fff', '#f3b9c6'], tmaveListi: '#8e3b20', hrnek: '#fff8f2', stin: '#e9d8cd' },
+  terakota: { zem: { jaro: '#9a4528', leto: '#9a4528', podzim: '#9a4528', zima: '#9a4528' }, snih: '#fff', vlocka: '#fff', para: '#fff', platky: ['#fff', '#f3b9c6'], tmaveListi: '#8e3b20', hrnek: '#fff8f2', stin: '#e9d8cd' },
   bila: { zem: { jaro: '#b9cc8d', leto: '#d8c596', podzim: '#e0c08a', zima: '#dde8ef' }, snih: '#d3e1ea', vlocka: '#b9ccd9', para: '#a1836f', platky: ['#f3b9c6', '#eba3b5'], tmaveListi: '#b4552b', hrnek: '#fff', stin: '#f0dacd', obrys: '#cfa994' },
 };
 
@@ -21,7 +22,7 @@ const PODKLAD = {
 const VETVE = [
   ['M450 240C440 208 418 186 394 173', 17], ['M394 173C380 163 364 156 348 150', 10], ['M394 173C372 142 352 122 328 98', 8],
   ['M350 151C326 143 304 148 284 160', 6], ['M372 160C352 168 338 182 322 196', 5], ['M352 125C348 106 350 92 356 74', 4.5],
-  ['M304 149C294 140 284 138 272 138', 3.5], ['M338 109C328 108 318 110 308 116', 3.5],
+  ['M304 149C297 142 291 140 284 140', 3.5], ['M338 109C328 108 318 110 308 116', 3.5],
   ['M452 236C451 204 452 176 451 152', 17], ['M451 152C451 128 449 104 446 84', 10], ['M446 84C444 66 438 52 430 38', 5],
   ['M451 152C436 122 416 100 398 66', 8], ['M448 112C462 86 470 64 474 34', 7], ['M424 110C410 104 396 104 384 110', 4.5],
   ['M408 84C400 78 392 76 382 77', 3.5], ['M469 62C478 54 486 50 496 49', 3.5],
@@ -90,7 +91,9 @@ const NA_LAVICCE = (p) => ({
 const PTAK = '<path d="M322 276v8M329 276v8" stroke="#5b4030" stroke-width="2"/><path d="M306 256q-16 2-26 10 14 6 28 4z" fill="#6f5a49"/><ellipse cx="324" cy="260" rx="19" ry="17" fill="#8a7360"/><path d="M326 245c14-4 20 8 16 20-3 9-12 12-18 10-8-10-6-22 2-30z" fill="#d1522f"/><path d="M306 254q12 2 13 16-10 3-16-4z" fill="#5f4c3d"/><circle cx="334" cy="249" r="2.4" fill="#1d1512"/><path d="M342 251l9 2-9 3z" fill="#3a2b22"/>';
 const CERVENKA = `<g class="kdl-ptak">${PTAK}</g>`;
 const MOTYL = '<g transform="translate(40 250)"><g class="kdl-motyl"><g fill="#fff" stroke="#c9687c" stroke-width="1.5"><path class="kdl-kridlo" d="M0 0c4-13 17-14 16-4s-10 8-16 4zM0 2c8 0 13 5 9 10s-9-3-9-10z"/><path class="kdl-kridlo kdl-kridlo--l" d="M0 0c-4-13-17-14-16-4s10 8 16 4zM0 2c-8 0-13 5-9 10s9-3 9-10z"/></g><path d="M0-4v13" stroke="#3a2420" stroke-width="2.4" stroke-linecap="round"/></g></g>';
-const lavicka = (o, p, hrnky) => `<ellipse cx="220" cy="438" rx="190" ry="11" fill="#3c2416" opacity=".22"/><path d="M78 286h14v150H78zM346 286h14v150h-14zM66 366h22v70H66zM350 366h22v70h-22z" fill="${KMEN}"/><g fill="${DREVO}"><rect x="52" y="284" width="334" height="20" rx="4"/><rect x="52" y="314" width="334" height="20" rx="4"/><rect x="40" y="356" width="358" height="18" rx="4"/></g><path d="M44 370h350M56 300h326M56 330h326" stroke="${KMEN}" stroke-width="3" opacity=".5"/>`
+/* jediná lavička na blogu; stejný tvar se bere i samotný (lavicka.svg) */
+const LAVICKA = `<ellipse cx="220" cy="438" rx="190" ry="11" fill="#3c2416" opacity=".22"/><path d="M78 286h14v150H78zM346 286h14v150h-14zM66 366h22v70H66zM350 366h22v70h-22z" fill="${KMEN}"/><g fill="${DREVO}"><rect x="52" y="284" width="334" height="20" rx="4"/><rect x="52" y="314" width="334" height="20" rx="4"/><rect x="40" y="356" width="358" height="18" rx="4"/></g><path d="M44 370h350M56 300h326M56 330h326" stroke="${KMEN}" stroke-width="3" opacity=".5"/>`;
+const lavicka = (o, p, hrnky) => LAVICKA
   + (hrnky === 'logo' ? '' : (hrnky ? VECI[o] : '') + NA_LAVICCE(p)[o] + (hrnky ? mlha(p) + kour(172, 0, p) + hrnek(172, 1, sTresnemi, p) + kour(262, 1.7, p) + hrnek(262, -1, seSrdcem, p) : '') + (o === 'zima' ? CERVENKA : ''));
 
 /* ---- co padá ---- */
@@ -116,11 +119,11 @@ const soubor = (telo, viewBox) => {
   return `<svg class="kdl" viewBox="${viewBox}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs ? `<defs>${defs}</defs>` : ''}${telo}</svg>\n`;
 };
 /* lavička pod třešní; hrnky: false = prázdná (ztracená stránka), 'logo' = holá lavička (v pár pixelech by z hrnků byly skvrny),
-   padani: false = stojící obrázek */
+   padani: false = stojící obrázek; motýl na tmavé patičce vypadá jako smítko, proto jen na světlém podkladu */
 function scena(o, podklad, { hrnky = true, padani = true } = {}) {
   // v logu má strom na výšku jen pár desítek bodů, proto silnější větve
   const r = nahoda(77), p = hrnky === 'logo' ? { ...PODKLAD[podklad], vetve: 1.55 } : PODKLAD[podklad];
-  return soubor(`<path d="M-10 430C60 402 170 400 320 402S600 400 670 430C560 452 90 452-10 430Z" fill="${p.zem[o]}"/>${strom(o, r, p)}${lavicka(o, p, hrnky)}${padani ? PADA[o](r, p) : ''}`, '0 -8 660 460');
+  return soubor(`<path d="M-10 430C60 402 170 400 320 402S600 400 670 430C560 452 90 452-10 430Z" fill="${p.zem[o]}"/>${strom(o, r, p)}${lavicka(o, p, hrnky)}${padani ? (podklad === 'terakota' ? PADA[o](r, p).replace(MOTYL, '') : PADA[o](r, p)) : ''}`, '0 -18 674.35 470');
 }
 
 /* ---- větvička mezi články a pod článkem (viewBox 160 × 134) ---- */
@@ -144,18 +147,66 @@ const MINI = soubor(listek(42, 18, -14, 1.5, '#5f7a4d') + DVE(42, 18), '0 0 84 1
 /* ikona webu (Ghost → Publication icon): tytéž třešně, jen mohutnější, aby byly čitelné i v 16 px na kartě prohlížeče */
 const IKONA = soubor(`<circle cx="50" cy="50" r="50" fill="#fbf0ec"/><path d="M52 20C48 36 38 46 31 58M52 20C56 38 64 50 69 62" fill="none" stroke="${STOPKA}" stroke-width="5" stroke-linecap="round"/>${listek(51, 22, -10, 1.55, '#5f7a4d')}${velkaTresen(30, 66, 19)}${velkaTresen(69, 69, 19)}`, '0 0 100 100');
 
-const kam = process.argv.indexOf('--rastr') > 0 ? process.argv[process.argv.indexOf('--rastr') + 1] : null;
+/* Pohyb je přímo v souboru kresby, takže se hýbe i jako obyčejný <img> nebo pozadí, bez skriptu. Mimo obraz ho zastaví prohlížeč sám.
+   transform-box: fill-box jen u prvků, které se hýbou: posunul by i nehybné tvary otočené atributem transform. */
+const FB = 'transform-box:fill-box;';
+const POHYB = {
+  'kdl-koruna': ['.kdl-koruna{transform-box:view-box;transform-origin:452px 235px;animation:kdl-houpe 7s ease-in-out infinite alternate}', 'kdl-houpe'],
+  'kdl-tresen': [`.kdl-tresen{${FB}transform-origin:50% 0;animation:kdl-kyve 3.4s ease-in-out infinite alternate}`, 'kdl-kyve'],
+  'kdl-para': [`.kdl-para{${FB}transform-origin:50% 100%;opacity:0;animation:kdl-para 6.2s ease-in-out infinite}`, 'kdl-para'],
+  'kdl-pada': [`.kdl-pada{${FB}transform-origin:center;opacity:0;animation:kdl-pada var(--d) linear infinite}`, 'kdl-pada'],
+  'kdl-snih': [`.kdl-snih{${FB}opacity:0;animation:kdl-snih var(--d) linear infinite}`, 'kdl-snih'],
+  'kdl-motyl': [`.kdl-motyl{${FB}animation:kdl-motyl 15s ease-in-out infinite}`, 'kdl-motyl'],
+  'kdl-kridlo': [`.kdl-kridlo{${FB}transform-origin:0 50%;animation:kdl-kridlo .28s ease-in-out infinite alternate}.kdl-kridlo--l{transform-origin:100% 50%}`, 'kdl-kridlo'],
+  'kdl-ptak': [`.kdl-ptak{${FB}transform-origin:50% 100%;animation:kdl-ptak 9s ease-in-out infinite}`, 'kdl-ptak'],
+  'zh-houpe': ['.zh-houpe{transform-origin:60px 14px;animation:zh-houpe 3.6s ease-in-out infinite alternate}', 'zh-houpe'],
+  'zh-vlaje': [`.zh-vlaje{${FB}transform-origin:50% 0;animation:zh-vlaje 3s ease-in-out infinite alternate}`, 'zh-vlaje'],
+  'zh-plamen': [`.zh-plamen{${FB}transform-origin:50% 100%;animation:zh-plamen 1.3s ease-in-out infinite alternate}`, 'zh-plamen'],
+  'zh-zari': ['.zh-zari{animation:zh-zari 3s ease-in-out infinite alternate}', 'zh-zari'],
+};
+const KROKY = {
+  'kdl-houpe': '@keyframes kdl-houpe{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}',
+  'kdl-kyve': '@keyframes kdl-kyve{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}',
+  'kdl-para': '@keyframes kdl-para{0%{opacity:0;transform:translateY(3px) scale(.8,.6)}20%{opacity:.7}38%{opacity:.5}60%,100%{opacity:0;transform:translateY(-15px) scale(1.25,1.1) skewX(-5deg)}}',
+  'kdl-pada': '@keyframes kdl-pada{0%{opacity:0;transform:none}7%{opacity:1}30%{transform:translate(calc(var(--x) * .2),calc(var(--y) * .3)) rotate(90deg)}55%{transform:translate(calc(var(--x) * .72),calc(var(--y) * .55)) rotate(170deg)}90%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(330deg)}}',
+  'kdl-snih': '@keyframes kdl-snih{0%{opacity:0;transform:none}8%{opacity:.95}50%{transform:translate(calc(var(--x) * -.6),calc(var(--y) * .5))}92%{opacity:.95}100%{opacity:0;transform:translate(var(--x),var(--y))}}',
+  'kdl-motyl': '@keyframes kdl-motyl{0%,100%{transform:none}20%{transform:translate(70px,-52px)}42%{transform:translate(168px,-14px)}60%{transform:translate(214px,-82px)}80%{transform:translate(92px,-98px)}}',
+  'kdl-kridlo': '@keyframes kdl-kridlo{from{transform:scaleX(1)}to{transform:scaleX(.25)}}',
+  'kdl-ptak': '@keyframes kdl-ptak{0%,60%,72%,100%{transform:none}63%{transform:translate(9px,-15px) rotate(-5deg)}66%{transform:translate(18px,0)}69%{transform:translate(9px,-13px) rotate(5deg)}}',
+  'zh-houpe': '@keyframes zh-houpe{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}',
+  'zh-vlaje': '@keyframes zh-vlaje{from{transform:rotate(-3deg)}to{transform:rotate(4deg) skewX(3deg)}}',
+  'zh-plamen': '@keyframes zh-plamen{from{transform:scale(1,.92)}to{transform:scale(.9,1.08) skewX(4deg)}}',
+  'zh-zari': '@keyframes zh-zari{from{opacity:.4}to{opacity:.75}}',
+};
+/* klidná verze (prefers-reduced-motion): nic se neposouvá, pára jen stojí, padající prvky zmizí */
+const KLID = '@media(prefers-reduced-motion:reduce){*{animation:none!important}.kdl-para{opacity:.4}.kdl-pada,.kdl-snih{display:none}}';
+const samostatna = (svg) => {
+  const tridy = Object.keys(POHYB).filter((c) => new RegExp(`class="[^"]*\\b${c}\\b`).test(svg));
+  const [, , w, h] = svg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number).map((n, i, v) => v[i]);
+  return svg.replace('width="100%" height="100%"', `width="${w}" height="${h}"`)
+    .replace(/(<svg[^>]*>)/, tridy.length ? `$1<style>${tridy.map((c) => POHYB[c][0]).join('')}${tridy.map((c) => KROKY[POHYB[c][1]]).join('')}${KLID}</style>` : '$1');
+};
 const uloz = (cesta, svg) => { const s = svg.replace(/(\.\d*?[1-9])0+(?=\D)/g, '$1').replace(/\d+\.\d{3,}/g, (n) => String(+(+n).toFixed(2))); writeFileSync(cesta, s); console.log(`${cesta.split('/').pop()}  ${(s.length / 1024).toFixed(0)} kB, gzip ${(gzipSync(s).length / 1024).toFixed(1)} kB`); };
-for (const o of OBDOBI) {
-  if (kam) {
-    uloz(`${kam}/logo-${o}.svg`, scena(o, 'bila', { hrnky: 'logo', padani: false }));
-    uloz(`${kam}/zahlavi-${o}.svg`, scena(o, 'bila', { padani: false }));
-  } else {
-    uloz(`assets/kudrlinky/paticka-${o}.svg`, scena(o, 'terakota'));
-    uloz(`assets/kudrlinky/lavicka-${o}.svg`, scena(o, 'bila'));
-    uloz(`assets/kudrlinky/prazdna-${o}.svg`, scena(o, 'bila', { hrnky: false }));
-    uloz(`assets/kudrlinky/tresen-${o}.svg`, soubor(`<g transform="translate(9 19) scale(.88)">${TRESNE[o]()}</g>`, '0 0 160 134'));
+
+/* kreslí jen při přímém spuštění; nastroje/zahrada.mjs si odsud bere tvary */
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const kam = process.argv.indexOf('--rastr') > 0 ? process.argv[process.argv.indexOf('--rastr') + 1] : null;
+  for (const o of OBDOBI) {
+    if (kam) {
+      uloz(`${kam}/logo-${o}.svg`, scena(o, 'bila', { hrnky: 'logo', padani: false }));
+      uloz(`${kam}/zahlavi-${o}.svg`, scena(o, 'bila', { padani: false }));
+    } else {
+      uloz(`assets/kudrlinky/paticka-${o}.svg`, samostatna(scena(o, 'terakota')));
+      uloz(`assets/kudrlinky/lavicka-${o}.svg`, samostatna(scena(o, 'bila')));
+      uloz(`assets/kudrlinky/prazdna-${o}.svg`, samostatna(scena(o, 'bila', { hrnky: false })));
+      uloz(`assets/kudrlinky/tresen-${o}.svg`, samostatna(soubor(`<g transform="translate(9 19) scale(.88)">${TRESNE[o]()}</g>`, '0 0 160 134')));
+    }
+  }
+  if (kam) uloz(`${kam}/ikona.svg`, IKONA);
+  else {
+    uloz('assets/kudrlinky/mini.svg', samostatna(MINI));
+    uloz('assets/kudrlinky/lavicka.svg', samostatna(soubor(LAVICKA, '30 280 378 170')));
   }
 }
-if (kam) uloz(`${kam}/ikona.svg`, IKONA);
-else uloz('assets/kudrlinky/mini.svg', MINI);
+
+export { OBDOBI, PODKLAD, PADA, PTAK, MOTYL, DREVO, KMEN, TRESEN, STOPKA, nahoda, mezi, soubor, samostatna, uloz, strom, lavicka, hrnek, mlha, kour, seSrdcem, listek, kvitek, velkaTresen };

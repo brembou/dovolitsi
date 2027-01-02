@@ -1,0 +1,25 @@
+{{!-- Logo a menu leží přímo na nebi první části stránky. Na telefonu se nabídka otevře pod logem (assets/js/index.js).
+     Na pozvánkách k odběru (body.is-landing-page) zůstane jen logo, skrývá ho CSS. --}}
+<header class="z-hlava">
+    <div class="z-obal z-hlava__rada">
+        <a class="z-logo" href="{{@site.url}}"><img src="{{> "logo-obdobi"}}" alt="{{@site.title}}" width="224" height="56" decoding="async"></a>
+        <button type="button" class="z-menu" aria-expanded="false" aria-controls="z-nabidka">
+            <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 3h20" /><path d="M2 10h20" /><path d="M2 17h20" /></svg><span data-zavrit="Zavřít">{{t "Menu"}}</span>
+        </button>
+        <div class="z-nabidka" id="z-nabidka">
+            <nav aria-label="Hlavní">{{navigation}}</nav>
+            <button type="button" class="z-lupa" data-ghost-search title="{{t "Search the website"}}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="M15 15l6 6" /></svg>
+                <span class="sr-only">{{t "Search the website"}}</span>
+            </button>
+            {{#if @site.members_enabled}}
+                {{#unless @member}}
+                    <a href="#/portal/signup" data-portal="signup" class="z-tl z-tl--list">{{t "Subscribe"}}</a>
+                    <a href="#/portal/signin" data-portal="signin" class="z-prihlasit">{{t "Sign in"}}</a>
+                {{else}}
+                    <a href="#/portal/account" data-portal="account" class="z-tl z-tl--list">{{t "Account"}}</a>
+                {{/unless}}
+            {{/if}}
+        </div>
+    </div>
+</header>

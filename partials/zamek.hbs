@@ -1,0 +1,28 @@
+{{!-- Místo, kde se zamčený příběh usekne. Pole pro e-mail je hned pod ukázkou; po potvrzení vede uvítací stránka odkazem zpátky
+     na tenhle článek, jen když je to ve stejném prohlížeči (assets/js/odber-navrat.js). Štítek členky „zamek“ se vyhodnocuje. --}}
+{{#if @site.members_enabled}}
+    {{#unless @member}}
+        <aside class="z-zamek">
+            <div class="z-dopis" data-kd-dopis>
+                <div class="z-dopis__list">
+                    <h2>Chceš vědět, jak&nbsp;to&nbsp;bylo&nbsp;dál?</h2>
+                    <p>Zbytek příběhu ti otevřu hned, jak potvrdíš e-&#8288;mail. Nic&nbsp;to&nbsp;nestojí.</p>
+                    {{> "newsletter-form" label="zamek"}}
+                    <p class="z-souhlas">Nový příběh pošlu jednou za měsíc. Odhlásit se můžeš jedním kliknutím. <a href="/ochrana-osobnich-udaju/">Jak s&nbsp;tvým e-&#8288;mailem zacházím</a></p>
+                </div>
+                {{> "obalka"}}
+            </div>
+            <div class="z-zamek__proc">
+                <img src="{{> "obdobi" jaro="kudrlinky/lavicka-jaro.svg" leto="kudrlinky/lavicka-leto.svg" podzim="kudrlinky/lavicka-podzim.svg" zima="kudrlinky/lavicka-zima.svg"}}" alt="" width="660" height="460" loading="lazy" decoding="async">
+                <h2 class="no-toc">To nejdůležitější si říkáme až pod třešní 🍒</h2>
+                <p>Dočetla jsi až sem. To asi není náhoda. Cítím, že ti chci říct víc. Ale ne tady. Ne přede všemi.</p>
+                <p>Ty nejkřehčí věci si říkáme jen na lavičce. Mezi ženami, které se nebojí slyšet i&nbsp;to, co se nahlas neříká.</p>
+                <p><strong>Jsi jedna z&nbsp;nich?</strong></p>
+                <a href="#/portal/signup" class="z-tl z-tl--list" data-portal="signup">Ano, přisedám si</a>
+                <p class="z-zamek__uz">Už tu máš své místo? <a href="#/portal/signin" data-portal="signin">Tak pojď tudy</a>.</p>
+            </div>
+        </aside>
+    {{else}}
+        <p class="z-zamek"><a class="z-tl z-tl--list" href="#/portal/account" data-portal="account">{{t "Account"}}</a></p>
+    {{/unless}}
+{{/if}}

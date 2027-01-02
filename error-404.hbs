@@ -1,52 +1,24 @@
 {{!< default}}
 
-{{!--
-
-There are two error files in this theme, one for 404s and one for all other errors.
-This file is the former, and handles all 404 Page Not Found errors.
-
-The 404 error is the most common error that a visitor might see, for example when
-following a broken link
-
-
---}}
-
-<div class="container">
-    {{!-- Prázdná lavička (bez hrnků, mluví o ní nadpis) pod třešní podle ročního období (nastroje/strom.mjs). Místo na kresbu je rezervované (poměr 33:23),
-         kresba se stáhne až po vykreslení stránky; bez JS zůstane jen text a tlačítko. --}}
-    <section class="mt-6 error-message flex flex-col items-center text-center gap-[18px] px-[22px] py-10">
-        <div class="kd-404 w-full max-w-[420px] aspect-[33/23]" aria-hidden="true" data-kd-src="{{> "obdobi" jaro="kudrlinky/prazdna-jaro.svg" leto="kudrlinky/prazdna-leto.svg" podzim="kudrlinky/prazdna-podzim.svg" zima="kudrlinky/prazdna-zima.svg"}}"></div>
+{{!-- Ztracená stránka: prázdná lavička (bez hrnků, mluví o ní nadpis) pod třešní podle ročního období --}}
+<section class="z-nebe z-nebe--vrch z-404 error-message">
+    <div class="z-obal">
         {{!-- {{message}} je od Ghostu vždy anglicky („Page not found“), proto Martinin text z locales/cs.json --}}
-        <h1 class="font-display font-bold text-[28px] leading-[1.25] max-w-[440px] [text-wrap:balance] error-description">{{t "Page not found"}}</h1>
-        <a class="error-link font-display uppercase bg-acc text-white leading-none rounded-3xl px-6 h-[48px] tracking-wider flex items-center justify-center text-sm hover:opacity-80 transition-opacity macaw-button" href="{{@site.url}}">{{t "Go to the front page"}} →</a>
-    </section>
-    <script>
-        (function () {
-            var box = document.querySelector('.kd-404');
-            window.addEventListener('load', function () {
-                fetch(box.getAttribute('data-kd-src'))
-                    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-                    .then(function (svg) { box.innerHTML = svg; })
-                    .catch(function (e) { console.warn('kudrlinky: lavička 404', e); });
-            });
-        })();
-    </script>
+        <h1>{{t "Page not found"}}</h1>
+        <a class="z-tl z-tl--list" href="{{@site.url}}">{{t "Go to the front page"}}</a>
+        <img src="{{> "obdobi" jaro="kudrlinky/prazdna-jaro.svg" leto="kudrlinky/prazdna-leto.svg" podzim="kudrlinky/prazdna-podzim.svg" zima="kudrlinky/prazdna-zima.svg"}}" alt="" width="660" height="460">
+    </div>
+    <div class="z-krajina"></div>
+</section>
 
-    {{#get "posts" filter="visibility:public" limit="3" as |latest|}}
-        {{#if latest}}
-            <section class="mt-20 mb-10">
-                <h2 class="pb-3 mb-8 text-lg md:text-base font-bold leading-none tracking-widest text-gray-900 uppercase border-b featured-title font-display">
-                    Nebo si přisedni k&nbsp;něčemu novému…
-                </h2>
-                <div class="grid grid-cols-1 gap-6 md:gap-8 gh-feed recommended-posts">
-                    {{#foreach latest}}
-                        {{> "card-recommended"}}
-                    {{/foreach}}
-                </div>
-            </section>
-        {{/if}}
-    {{/get}}
-</div>
+{{#get "posts" filter="visibility:public" limit="3" as |latest|}}
+    {{#if latest}}
+        <section class="z-obal">
+            <h2 class="z-nadpis">Nebo si přisedni k&nbsp;něčemu novému…</h2>
+            <div class="z-trojice">{{#foreach latest}}{{> "card-recommended"}}{{/foreach}}</div>
+        </section>
+    {{/if}}
+{{/get}}
 
 {{!-- Chybné odkazy do Plausible (vkládá ho GTM). Fronta plausible.q zachytí událost, i když skript ještě nedoběhl.
      path = adresa, která vrátila 404; odkud = celá adresa stránky se špatným odkazem (Plausible jinak ukáže jen doménu

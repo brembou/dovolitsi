@@ -1,0 +1,65 @@
+{{!-- Obsah z editoru Ghostu převlékne do zahrady ještě při načítání stránky, takže nic neposkočí: krátký výkřik na cedulku, delší citát
+     na lístek pod větví, „Moje hodnoty“ do seznamu, vložené logo na lavičku podle období a nahoře obsah článku.
+     Nic nepřidává ani nemaže, bez skriptu zůstane obyčejný text. Musí stát hned za obsahem. --}}
+<script>
+    (function () {
+        var telo = document.currentScript.parentNode;
+        var q = function (s) { return [].slice.call(telo.querySelectorAll(s)); };
+
+        q('blockquote:not(.instagram-media)').forEach(function (b) {
+            if (b.closest('.dsr, .dsi-wrap')) return;
+            if (b.classList.contains('kg-blockquote-alt') && b.textContent.trim().length <= 60) { b.classList.add('z-cedulka'); return; }
+            b.innerHTML = '<span class="z-vetev" aria-hidden="true"></span><div class="z-citat__list"><div class="z-citat__text">' + b.innerHTML + '</div></div>';
+            b.classList.add('z-citat');
+        });
+
+        // „Název – vysvětlení“ u každé položky; jiný tvar seznamu zůstane, jak je
+        var h = telo.querySelector('#moje-hodnoty'), ul = h && h.nextElementSibling;
+        if (ul && ul.matches('ul')) {
+            var casti = [].map.call(ul.children, function (li) { return li.textContent.trim().split(/\s+–\s+([\s\S]+)/); });
+            if (!ul.querySelector('a') && casti.every(function (c) { return c[1]; })) {
+                var box = document.createElement('section'), hlava = document.createElement('div'), dl = document.createElement('dl');
+                box.className = 'z-hodnoty';
+                hlava.className = 'z-hodnoty__hlava';
+                casti.forEach(function (c) {
+                    var r = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+                    dt.textContent = c[0]; dd.textContent = c[1];
+                    r.append(dt, dd); dl.append(r);
+                });
+                h.before(box); hlava.append(h); box.append(hlava, dl); ul.remove();
+            }
+        }
+
+        q('.kg-video-card video[width][height]').forEach(function (v) {
+            v.closest('.kg-video-card').style.setProperty('--pomer', v.getAttribute('width') / v.getAttribute('height'));
+        });
+
+        q('img[src*="dovolit-si-logo-newsletter"]').forEach(function (img) {
+            img.removeAttribute('srcset');
+            img.src = '{{> "obdobi" jaro="kudrlinky/lavicka-jaro.svg" leto="kudrlinky/lavicka-leto.svg" podzim="kudrlinky/lavicka-podzim.svg" zima="kudrlinky/lavicka-zima.svg"}}';
+            img.width = 660; img.height = 460;
+            img.closest('figure').classList.add('z-vtextu');
+        });
+
+        // Obsah: hlavní kapitoly s číslem, pod nimi podkapitoly (na telefonu skryté v CSS)
+        var nav = document.querySelector('.kd-obsah'), ol = nav && nav.querySelector('ol');
+        if (!ol) return;
+        var li = null, n = 0;
+        q('h2[id], h3[id]').forEach(function (nadpis) {
+            var text = nadpis.textContent.trim();
+            if (!text || nadpis.closest('.no-toc, .kg-toggle-card, .dsr, .dsi-wrap, #quiz-app')) return;
+            var a = document.createElement('a'), span = document.createElement('span'), polozka = document.createElement('li');
+            a.href = '#' + nadpis.id;
+            span.textContent = text;
+            a.append(span); polozka.append(a);
+            if (nadpis.tagName === 'H3' && li) {
+                if (!li.querySelector('ul')) li.append(document.createElement('ul'));
+                li.querySelector('ul').append(polozka);
+            } else {
+                a.dataset.n = ++n;
+                ol.append(li = polozka);
+            }
+        });
+        nav.hidden = n === 0;
+    })();
+</script>

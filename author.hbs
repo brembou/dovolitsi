@@ -1,45 +1,4 @@
 {{!< default}}
-<div class="container {{#match @custom.post_list_display "!=" "Big list"}} max-w-[920px] mx-auto {{/match}}">
 
-    {{#author}}
-        <div class="relative px-8 pb-8 overflow-hidden pt-[4.5rem] lg:px-20 lg:pt-20 lg:pb-16 grad-bg rounded-3xl macaw-authors {{#match @custom.post_list_display "!=" "Big list"}} mb-6 {{/match}}">
-            {{> "author"}}
-        </div>
-    {{/author}}
-
-
-
-    <div class="grid grid-cols-1 divide-y divide-solid gh-feed ">
-
-        {{#foreach posts}}
-
-            {{#match @custom.post_list_display "==" "Big list"}}
-                {{> "card" }} {{!-- partials/card.hbs --}}
-            {{/match}}
-
-            {{#match @custom.post_list_display "==" "Small list"}}
-                {{> "card-small" }} {{!-- partials/card-small.hbs --}}
-            {{/match}}
-
-            {{#match @custom.post_list_display "==" "Minimal list"}}
-                {{> "card-minimal" }} {{!-- partials/card-minimal.hbs --}}
-            {{/match}}
-
-        {{/foreach}}
-
-
-    </div>
-
-    {{!-- Pagination pro JS uživatele - skryje se, pokud JS není dostupný --}}
-    <div class="js-pagination">
-        {{pagination}}
-    </div>
-
-    {{!-- Fallback pagination pro uživatele bez JS --}}
-    <noscript>
-        <div class="gh-pagination">
-            {{pagination}}
-        </div>
-    </noscript>
-
-</div>
+{{#author}}{{> "author"}}{{/author}}
+<div class="z-obal">{{> "vypis"}}</div>

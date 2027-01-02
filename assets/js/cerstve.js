@@ -1,3 +1,5 @@
+import { zpetZavre } from './lib/zpet';
+
 // Pás „Čerstvě natrháno“ (partials/kd-cerstve.hbs). Otevření a zavření příběhu umí prohlížeč sám (atribut popover),
 // tady je jen čas podle hodin čtenářky, listování albem, video a přechod na další příběh.
 
@@ -28,6 +30,10 @@ export function kdy(cas, ted) {
     return dni < 21 ? 'před dvěma týdny' : '';
 }
 
+// společné pro všechny příběhy: přechod na další příběh nechá okno otevřené
+let zpet = null;
+const otevreneOkno = () => document.querySelector('.kd-ig__okno:popover-open');
+
 function initOkno(okno) {
     const fotky = okno.querySelector('.kd-ig__fotky');
     const pocet = okno.querySelector('.kd-ig__pocet');
@@ -39,12 +45,14 @@ function initOkno(okno) {
 
     okno.addEventListener('toggle', (e) => {
         if (e.newState === 'open') {
+            zpet.otevreno();
             okno.scrollTop = 0;
             fotky.scrollLeft = 0;
             // náhled videa až teď: atribut poster by se stahoval hned s článkem
             videa.forEach((v) => { v.poster = v.dataset.poster; });
         } else {
             videa.forEach((v) => v.pause());
+            setTimeout(() => { if (!otevreneOkno()) zpet.zavreno(); }, 60);
         }
     });
 
@@ -107,5 +115,6 @@ export function initCerstve() {
         const text = kdy(new Date(t.dateTime), ted);
         if (text) t.textContent = text;
     });
+    zpet = zpetZavre(() => { const okno = otevreneOkno(); if (okno) okno.hidePopover(); });
     pas.querySelectorAll('.kd-ig__okno').forEach(initOkno);
 }

@@ -42,16 +42,6 @@ export default defineConfig(async (env) => {
                 plugins: [terser()] 
             },
             plugins: basePlugins // Ostatní konfigurace bez livereload
-        },
-        {
-            input: 'assets/js/slider.js',
-            output: {
-                file: 'assets/built/slider.js',
-                sourcemap: true,
-                format: 'iife',
-                plugins: [terser()] 
-            },
-            plugins: basePlugins // Ostatní konfigurace bez livereload
         }
     ];
 })

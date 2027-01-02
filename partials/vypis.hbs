@@ -1,0 +1,7 @@
+{{!-- Výpis článků s cestičkou mezi nimi; další stránku přidá tlačítko (assets/js/lib/pagination.js), bez skriptu odkazy na stránky --}}
+<div class="gh-feed z-vypis">
+    {{#foreach posts}}
+        {{> "card"}}
+    {{/foreach}}
+</div>
+{{pagination}}

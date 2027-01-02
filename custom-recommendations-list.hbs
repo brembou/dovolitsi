@@ -1,53 +1,49 @@
 {{!< default}}
 
+{{!-- Ohlasy čtenářek (/co-o-mne-rikaji/). Vzkazy jsou citáty na stránce v Ghostu, každý končí „— Jméno“. Skript je hned při načítání
+     složí do dopisů a každé jméno dostane hrnek na lavičce; nový vzkaz stačí přidat v Ghostu jako další citát. --}}
 {{#post}}
-
-    <article class="gh-article {{post_class}} mt-6">
-
-        {{#match @page.show_title_and_feature_image}}
-            <header class="container mb-4 text-center md:mb-6 lg:mb-10 gh-header">
-
-                <h1 class="max-w-3xl m-auto mb-3 text-5xl font-bold leading-snug gh-title font-display">{{title}}</h1>
-
-                {{#if custom_excerpt}}
-                    <p class="kd-perex mx-auto mt-6 font-normal md:leading-relaxed md:mt-13 md:text-lg md:max-w-lg font-text" data-aos="fade-in" data-aos-duration="500" data-aos-delay="150">{{custom_excerpt}}</p>
-                {{/if}}
-
-                {{#if feature_image}}
-                    <figure class="mt-6 gh-feature-image">
-                        <picture>
-                            <img srcset="{{img_url feature_image size="post-full-s" format="webp"}} 412w,
-                                         {{img_url feature_image size="card-720" format="webp"}} 720w,
-                                         {{img_url feature_image size="post-full-m" format="webp"}} 750w,
-                                         {{img_url feature_image size="card-960" format="webp"}} 960w,
-                                         {{img_url feature_image size="post-full" format="webp"}} 1216w,
-                                         {{img_url feature_image size="post-full-m-x2" format="webp"}} 1500w,
-                                         {{img_url feature_image size="post-full-x2" format="webp"}} 2432w"
-                                 sizes="(max-width: 639px) 100vw, (max-width: 1279px) 92vw, 1216px" src="{{img_url feature_image size="post-full"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" class="max-sm:rounded-none max-sm:w-full rounded-3xl" decoding="async" fetchpriority="high" />
-                        </picture>
-                        {{#if feature_image_caption}}
-                            <figcaption>{{feature_image_caption}}</figcaption>
-                        {{/if}}
-                    </figure>
-                {{/if}}
-            </header>
-        {{/match}}
-
-        <div class="relative prose sm:prose-lg prose-md prose-headings:font-display prose-headings:mt-0 prose-headings:mb-2 prose-p:mt-0 prose-p:mb-6 sm:prose-p:mb-10 md:prose-p:mb-12 lg:prose-p:mb-14 xl:prose-p:mb-14 prose-h5:font-bold prose-h6:font-bold prose-img:rounded-3xl prose-ul:mt-0 prose-ul:mb-6 sm:prose-ul:mb-10 md:prose-ul:mb-12 lg:prose-ul:mb-14 xl:prose-ul:mb-14 prose-ol:mt-0 prose-ol:mb-6 sm:prose-ol:mb-10 md:prose-ol:mb-12 lg:prose-ol:mb-14 xl:prose-ol:mb-14 prose-li:pl-0 prose-li:mt-0 prose-a:underline hover:prose-a:no-underline prose-hr:mt-0 prose-hr:mb-6 sm:prose-hr:mb-10 md:prose-hr:mb-12 lg:prose-hr:mb-14 xl:prose-hr:mb-14 prose-macaw gh-content gh-canvas max-w-none">
-
-
-            {{content}}
-            {{> "content-images-webp"}}
-
-
-        </div>
-
-        <!--        {{#match @site.recommendations_enabled}}
-            <div class="container not-prose recommendations-page">
-                {{recommendations limit="9"}}
+    <article class="gh-article {{post_class}}">
+        <header class="z-nebe z-nebe--vrch z-ohlasy">
+            <div class="z-obal">
+                <h1 class="gh-title">{{title}}</h1>
+                {{#if custom_excerpt}}<p class="z-perex">{{custom_excerpt}}</p>{{/if}}
             </div>
-        {{/match}}-->
-
+            <div class="z-lavice" aria-hidden="true"><div class="z-lavice__hrnky"></div></div>
+            <div class="z-krajina"></div>
+        </header>
+        <div class="gh-content z-obal z-listy">
+            {{content}}
+            <script>
+                (function () {
+                    var HRNKY = [['#fffdf8', '#9d2235'], ['#a5243a', '#fff'], ['#efb450', '#3b2319'], ['#4f7488', '#fff'], ['#fffdf8', '#9d2235'], ['#a84a24', '#fff'], ['#f3c3cc', '#7f1a2c'], ['#557044', '#fff']];
+                    var misto = document.querySelector('.z-ohlasy .z-lavice__hrnky'), jmena = [];
+                    document.currentScript.parentNode.querySelectorAll(':scope > blockquote').forEach(function (b) {
+                        b.classList.add('z-psani');
+                        var s = b.querySelector('strong:last-of-type');
+                        if (!s) return;
+                        var jmeno = s.textContent.replace(/[^\p{L}\s-]/gu, '').trim();
+                        // „text<br><br>— <strong>Jméno</strong>🍒“ → odstavec a pod ním jen jméno
+                        var text = b.innerHTML.split(/(?:<br>\s*)+[—–-]\s*<strong>/)[0];
+                        if (!jmeno || text === b.innerHTML) return;
+                        b.innerHTML = '<p>' + text.replace(/^„|“$/g, '') + '</p><strong></strong>';
+                        b.lastChild.textContent = jmeno;
+                        if (jmena.indexOf(jmeno) < 0) jmena.push(jmeno);
+                    });
+                    misto.innerHTML = jmena.slice(0, 6).map(function (j, i) {
+                        var c = HRNKY[i % HRNKY.length];
+                        return '<div class="z-hrnek" style="--h:' + c[1] + '"><svg viewBox="0 0 104 84"><path d="M80 28h8q12 0 12 13T88 54h-8" fill="none" stroke="' + c[0] + '" stroke-width="7"/><path d="M4 14h77v46q0 20-20 20H24Q4 80 4 60z" fill="' + c[0] + '"/><path d="M62 14h19v46q0 20-20 20h-9q11-5 11-20z" fill="#3c2416" opacity=".1"/><ellipse cx="42.5" cy="14" rx="38.5" ry="7" fill="#7a4a30"/></svg><span>' + j + '</span></div>';
+                    }).join('');
+                    // poslední hrnek za všechny ostatní: po šesti jménech na počítači, po třech na telefonu (styl .z-hrnek--a6, --a3)
+                    [6, 3].forEach(function (kolik) {
+                        if (jmena.length <= kolik) return;
+                        var dalsi = misto.children[kolik === 6 ? 5 : 3].cloneNode(true);
+                        dalsi.classList.add('z-hrnek--a' + kolik);
+                        dalsi.querySelector('span').textContent = '+\u00a0' + (jmena.length - kolik);
+                        misto.append(dalsi);
+                    });
+                })();
+            </script>
+        </div>
     </article>
-
 {{/post}}
