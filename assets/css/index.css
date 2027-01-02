@@ -1981,7 +1981,7 @@ a[style*="font-weight: 600"] {
 .kd-misto > svg { width: 100%; height: 100%; }
 
 /* Lavička pod třešní, větvičky a třešně: všechny kresby vyrábí nastroje/strom.mjs, tady je jen jejich pohyb.
-   Adresy kreseb v tomhle souboru mají ?v=2: prohlížeč si je pamatuje rok, po změně kresby zvednout číslo. */
+   Adresy kreseb v tomhle souboru mají vlastní ?v=…: prohlížeč si je pamatuje rok, po změně kresby zvednout číslo. */
 .kdl { display: block; overflow: visible; animation: kd-fade .6s ease both; }
 /* jen u prvků, které se hýbou: s fill-box by se posunuly i nehybné tvary otočené atributem transform */
 .kdl-tresen, .kdl-para, .kdl-pada, .kdl-snih, .kdl-motyl, .kdl-kridlo, .kdl-ptak { transform-box: fill-box; }
@@ -2058,11 +2058,11 @@ a[style*="font-weight: 600"] {
 .kd-text.kd-chyba { background: center / contain no-repeat var(--kd-zaloha); }
 .gh-content img[src*="dovolit-si-logo-newsletter"] {
     width: 300px; height: 209px; object-fit: none; object-position: -9999px 0;
-    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=2");
+    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=3");
 }
-[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=2"); }
-[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=2"); }
-[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=2"); }
+[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=3"); }
+[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=3"); }
+[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=3"); }
 
 /* 2 · výzva pro odběratelky: prázdná lavička nad nadpisem */
 .kd-cta-lavicka { width: 270px; margin-bottom: 4px; }

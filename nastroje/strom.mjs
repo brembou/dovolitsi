@@ -66,7 +66,10 @@ const strom = (o, r, p) => `<path d="M424 408C440 396 448 300 432 216L474 206C47
 /* ---- lavička a hrnky ---- */
 /* hrnky a pára jsou schválně větší, než odpovídá lavičce: v patičce na telefonu mají pár desítek bodů a musí být poznat na první pohled */
 const HRNEK = 1.45, PARA = 1.55, SEDAK = 356;
-const kour = (x, zpozdeni, p) => `<g fill="${p.para}">${[[-12, 0], [2, 1.3], [14, 2.5]].map(([dx, t]) => `<g transform="translate(${x + dx} ${Math.round(SEDAK - 35 * HRNEK)}) scale(${PARA})"><use href="#kdl-dym" class="kdl-para" style="animation-delay:-${+(t + zpozdeni).toFixed(1)}s"/></g>`).join('')}</g>`;
+/* transform a opacity u obláčku platí, jen když se pára nehýbe (záhlaví e-mailu, obrázek bez stylů, vypnuté animace):
+   bez nich by všechny tři ležely přes sebe a splynuly v jeden chumel. Na webu je přebije animace. */
+const STOJI = [['translate(3 0) scale(.75 .7)', 0.95], ['translate(-1 -17) scale(.95 .9)', 0.7], ['translate(-5 -38) scale(1.1 1)', 0.35]];
+const kour = (x, zpozdeni, p) => `<g fill="${p.para}">${[[-12, 0], [2, 1.3], [14, 2.5]].map(([dx, t], i) => `<g transform="translate(${x + dx} ${Math.round(SEDAK - 35 * HRNEK)}) scale(${PARA})"><use href="#kdl-dym" class="kdl-para" transform="${STOJI[i][0]}" opacity="${STOJI[i][1]}" style="animation-delay:-${+(t + zpozdeni).toFixed(1)}s"/></g>`).join('')}</g>`;
 const hrnek = (x, strana, obrazek, p) => {
   const ucho = `<path d="M${x + 17 * strana} 330h${7 * strana}q${9 * strana} 0 ${9 * strana} 8.5t${-9 * strana} 8.5h${-8 * strana}" fill="none"`;
   return `<g transform="translate(${+(x * (1 - HRNEK)).toFixed(1)} ${+(SEDAK * (1 - HRNEK)).toFixed(1)}) scale(${HRNEK})">${p.obrys ? `${ucho} stroke="${p.obrys}" stroke-width="7.4"/>` : ''}${ucho} stroke="${p.hrnek}" stroke-width="5"/><path d="M${x - 20} 321h40v26q0 9-9 9h-22q-9 0-9-9z" fill="${p.hrnek}"${p.obrys ? ` stroke="${p.obrys}" stroke-width="1.6"` : ''}/><path d="M${x + 11} 321h9v26q0 9-9 9h-5q5-4 5-10z" fill="${p.stin}"/><ellipse cx="${x}" cy="321" rx="20" ry="3.6" fill="#7a4a30"/>${obrazek(x)}</g>`;
