@@ -8,7 +8,7 @@
 
     {{!-- data-kd-* pro kudrlinky (assets/js/kudrlinky.js): id článku pro „vítej zpátky“, adresa ilustrací s otiskem verze
          a data-kd-clen u přihlášené členky (pozvánka k odběru po reakci se jí neukáže) --}}
-    <article class="gh-article {{post_class}} mt-0" data-post-id="{{id}}" data-kd-assets="{{asset "kudrlinky/tresen-jaro.svg"}}"{{#if @member}} data-kd-clen{{/if}}>
+    <article class="gh-article {{post_class}} mt-0" data-post-id="{{id}}" data-kd-tresen="{{> "obdobi" jaro="kudrlinky/tresen-jaro.svg" leto="kudrlinky/tresen-leto.svg" podzim="kudrlinky/tresen-podzim.svg" zima="kudrlinky/tresen-zima.svg"}}" data-kd-lavicka="{{> "obdobi" jaro="kudrlinky/lavicka-jaro.svg" leto="kudrlinky/lavicka-leto.svg" podzim="kudrlinky/lavicka-podzim.svg" zima="kudrlinky/lavicka-zima.svg"}}" data-kd-mini="{{asset "kudrlinky/mini.svg"}}"{{#if @member}} data-kd-clen{{/if}}>
 
         <header class="container mb-3 text-center md:mb-8 gh-header">
 
