@@ -1651,7 +1651,7 @@ input:checked + .slider:before {
     left: 0;
     width: 100%;
     height: 1px;
-    /* Gradient vytváří linku, která je uprostřed 70px průhledná */
+    /* Gradient vytváří linku, která je uprostřed průhledná (--vt-mezera na každou stranu) */
     background: linear-gradient(to right,
             #e2e8f0 0%,
             #e2e8f0 calc(50% - var(--vt-mezera)),
@@ -1670,7 +1670,7 @@ input:checked + .slider:before {
     left: 20px;
     width: calc(100% - 40px);
     height: 1px;
-    /* Gradient vytváří linku, která je uprostřed 70px průhledná */
+    /* Gradient vytváří linku, která je uprostřed průhledná (--vt-mezera na každou stranu) */
     background: linear-gradient(to right,
             #e2e8f0 0%,
             #e2e8f0 calc(50% - var(--vt-mezera)),
@@ -1860,9 +1860,9 @@ a[style*="font-weight: 600"] {
 .divider-cherry.kd-tresen-on::after { display: none; }
 .kd-tresen { position: absolute; left: 50%; top: calc(var(--vt-linka) - .39 * var(--vt-h)); width: var(--vt-w); margin-left: calc(var(--vt-w) / -2); z-index: 2; pointer-events: none; }
 /* Větvička vyčnívá nad oddělovač o 89 px (telefon) až 99 px, musí nad ním být víc místa, jinak vjede do toho, co je nad ním
-   (podpis, poslední odstavec, sdílení). Pod dopisem s odběrem stačí míň. Při změně velikosti větvičky uprav i tady. */
+   (podpis, poslední odstavec, sdílení). Pod dopisem s odběrem stačí těsně nad výšku větvičky. Při změně velikosti větvičky uprav i tady. */
 .divider-cherry { margin-top: 9rem; }
-.kd-dopis + .divider-cherry { margin-top: 5.5rem; }
+.kd-dopis + .divider-cherry { margin-top: 6.5rem; }
 
 /* 2 · lístky při dočtení (vrstva v banneru odběru) */
 .kd-listky { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
@@ -1977,7 +1977,7 @@ a[style*="font-weight: 600"] {
    Keyframes kd-* a klidná verze [data-anim] jsou výš v tomto souboru. */
 
 /* společné: místo je rezervované předem (poměr kresby 660 × 460 = 33 : 23), SVG ho jen vyplní */
-.kd-misto { display: block; aspect-ratio: 33 / 23; margin-inline: auto; }
+.kd-misto { display: block; max-width: 100%; aspect-ratio: 33 / 23; margin-inline: auto; }
 .kd-misto > svg { width: 100%; height: 100%; }
 
 /* Lavička pod třešní, větvičky a třešně: všechny kresby vyrábí nastroje/strom.mjs, tady je jen jejich pohyb.
@@ -2039,12 +2039,14 @@ a[style*="font-weight: 600"] {
 @media (prefers-reduced-motion: reduce) {
     .kdl, .kdl * { animation: none !important; }
     .kdl .kdl-para { opacity: .8; animation: kdl-para-klid 5s ease-in-out infinite !important; }
+    .kd-mimo .kdl .kdl-para { animation-play-state: paused !important; }
     .kdl-pada, .kdl-snih { display: none; }
 }
 
 /* 1 · patička */
-.kd-paticka { height: 232px; width: 333px; max-width: 100%; aspect-ratio: auto; margin-top: 12px; }
-@media (min-width: 768px) { .kd-paticka { height: 320px; width: 459px; } }
+/* šířka podle okna, ne podle rodiče: odkaz kolem kresby se roztahuje podle ní a 100 % by nic neomezilo */
+.kd-paticka { width: min(333px, calc(100vw - 32px)); aspect-ratio: 459 / 320; margin-top: 12px; }
+@media (min-width: 768px) { .kd-paticka { width: 459px; } }
 .kd-paticka > img { display: block; width: 100%; height: 100%; }
 /* s JS se obrázek nestahuje podruhé (lazy obrázek se display:none nenačítá); vrátí se jen při chybě */
 .kd-js .kd-paticka > img { display: none; }
@@ -2052,7 +2054,7 @@ a[style*="font-weight: 600"] {
 
 /* 1b · v textu některých stránek je vložený obrázek původního loga (jiný strom); místo něj se ukáže lavička podle období.
    Soubor obrázku zůstává v obsahu, jen se odsune z výřezu a kresba je na pozadí; skript ji vymění za živou (.kd-text). */
-.kd-text { width: 300px; height: 209px; margin-block: 0; }
+.kd-text { width: 300px; margin-block: 0; }
 .kd-text.kd-chyba { background: center / contain no-repeat var(--kd-zaloha); }
 .gh-content img[src*="dovolit-si-logo-newsletter"] {
     width: 300px; height: 209px; object-fit: none; object-position: -9999px 0;
