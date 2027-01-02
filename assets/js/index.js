@@ -3,6 +3,7 @@ import { pagination } from "./lib/pagination";
 import { initKudrlinkyMista } from "./kudrlinky-mista";
 import { initOdberNavrat } from "./odber-navrat";
 import { initPortalTexty } from "./portal-texty";
+import { initCerstve } from "./cerstve";
 
 (() => {
 
@@ -28,6 +29,9 @@ import { initPortalTexty } from "./portal-texty";
 
     // Přihlašovací a registrační okno Ghostu v našem tónu (Ghost ho má napůl anglicky)
     try { initPortalTexty(); } catch (e) { console.warn('portal-texty:', e); }
+
+    // Pás „Čerstvě natrháno“ nad patičkou: kdy to bylo, listování albem, video
+    try { initCerstve(); } catch (e) { console.warn('cerstve:', e); }
 
 
     // =========================== Start of Header =========================== //
