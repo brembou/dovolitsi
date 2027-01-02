@@ -8,7 +8,7 @@ const f = (n) => Math.round(n * 100) / 100;
 const mezi = (a, b) => a + (b - a) * Math.random();
 
 const list = (x, y, uhel, k, barva) => `<path d="${LIST}" fill="${barva}" transform="translate(${f(x)} ${f(y)}) rotate(${uhel}) scale(${k})"/>`;
-const kvet = (x, y) => `<g transform="translate(${f(x)} ${f(y)}) scale(.34)"><g fill="#fbd9df" stroke="#eba3b5">${[[0, -5.5], [5.2, -1.7], [3.2, 4.5], [-3.2, 4.5], [-5.2, -1.7]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="4.6"/>`).join('')}</g><circle r="2.5" fill="#d9687f"/></g>`;
+const kvet = (x, y) => `<g transform="translate(${f(x)} ${f(y)}) scale(.42)"><g fill="#fbd9df" stroke="#eba3b5">${[[0, -5.5], [5.2, -1.7], [3.2, 4.5], [-3.2, 4.5], [-5.2, -1.7]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="4.6"/>`).join('')}</g><circle r="2.5" fill="#d9687f"/></g>`;
 const tresen = (x, y, r) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${TRESEN}"/><circle cx="${f(x - r * 0.35)}" cy="${f(y - r * 0.35)}" r="${f(r * 0.22)}" fill="#f0a6b0"/>`;
 const sklada = (podil, origin, obsah) => `<g data-tw="${f(podil)}" style="opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:${origin};transition:opacity .35s ease,transform .6s cubic-bezier(.2,.9,.3,1.4)">${obsah}</g>`;
 
@@ -24,10 +24,10 @@ function twigBar(sirka, obdobi) {
   for (let x = krok * 0.7, i = 0; x < W - 34; x += krok * (0.85 + ((i * 7) % 5) * 0.08), i++) {
     const nahoru = i % 2 === 0, y = yAt(x) + (nahoru ? -0.6 : 0.9);
     let kus;
-    if (obdobi === 'zima') kus = i % 3 === 2 ? `<path d="M${f(x)} ${f(yAt(x))}v3" stroke="${STOPKA}" stroke-width=".8"/>${tresen(x, yAt(x) + 4.4, 1.9)}` : `<path d="M${f(x - 7)} ${f(yAt(x) - 0.7)}q7-4.5 14 0z" fill="#d3e1ea"/>`;
+    if (obdobi === 'zima') kus = i % 3 === 2 ? `<path d="M${f(x)} ${f(yAt(x))}v3" stroke="${STOPKA}" stroke-width=".8"/>${tresen(x, yAt(x) + 4.4, 1.9)}` : `<path d="M${f(x - 7)} ${f(yAt(x) - 0.7)}q7-4.5 14 0z" fill="#a9c1d1"/>`;
     else if (obdobi === 'jaro' && i % 4 !== 1) kus = kvet(x, nahoru ? y - 1.6 : y + 1.8);
     else if (obdobi === 'leto' && i % 4 === 3) kus = `<path d="M${f(x)} ${f(yAt(x))}l-1.6 4M${f(x)} ${f(yAt(x))}l2 4.4" stroke="${STOPKA}" stroke-width=".7"/>${tresen(x - 2, yAt(x) + 5.6, 1.9)}${tresen(x + 2.3, yAt(x) + 6.2, 1.9)}`;
-    else kus = list(x, y, nahoru ? -38 : 48, 0.36, LISTI[obdobi][i % LISTI[obdobi].length]);
+    else kus = list(x, y, nahoru ? -38 : 48, 0.46, LISTI[obdobi][i % LISTI[obdobi].length]);
     s += sklada(x / W, nahoru ? '0% 100%' : '0% 0%', kus);
   }
   const ex = W - 16, ey = yAt(ex); // na konci článku dozrají dvě třešně

@@ -14,7 +14,7 @@ const OBDOBI = ['jaro', 'leto', 'podzim', 'zima'];
 /* na čem kresba leží: terakota = patička, bila = stránka a e-mail (bílý sníh, pára a lístky by na bílé zmizely) */
 const PODKLAD = {
   terakota: { zem: { jaro: '#a34d2d', leto: '#a34d2d', podzim: '#a34d2d', zima: '#fff' }, snih: '#fff', vlocka: '#fff', para: '#fff', platky: ['#fff', '#f3b9c6'], tmaveListi: '#8e3b20', hrnek: '#fff8f2', stin: '#e9d8cd' },
-  bila: { zem: { jaro: '#b9cc8d', leto: '#d8c596', podzim: '#e0c08a', zima: '#dde8ef' }, snih: '#d3e1ea', vlocka: '#b9ccd9', para: '#cbb6aa', platky: ['#f3b9c6', '#eba3b5'], tmaveListi: '#b4552b', hrnek: '#f8e6da', stin: '#e3c9b9' },
+  bila: { zem: { jaro: '#b9cc8d', leto: '#d8c596', podzim: '#e0c08a', zima: '#dde8ef' }, snih: '#d3e1ea', vlocka: '#b9ccd9', para: '#b59a8c', platky: ['#f3b9c6', '#eba3b5'], tmaveListi: '#b4552b', hrnek: '#fff', stin: '#f0dacd', obrys: '#cfa994' },
 };
 
 /* ---- strom ---- */
@@ -59,13 +59,18 @@ const KORUNY = {
   leto: (r) => koruna(PLNA, ['#4a633c', '#5f7a4d', '#7d9866']) + posyp(r, PLNA.slice(0, 2), 54, 'kdl-list', ['#4a633c', '#5f7a4d', '#6d8a59'], 0.9, 1.05) + posyp(r, PLNA.slice(1), 26, 'kdl-list', ['#7d9866', '#8ba873', '#557044'], 0.2, 0.8, 0.85)
     + tresen(352, 176, 10, 0) + tresen(430, 190, 10, 1.3) + tresen(528, 180, 10, 2.2) + tresen(396, 112, 8, 0.7) + tresen(492, 110, 8, 1.8) + tresen(590, 206, 9, 2.9),
   podzim: (r, p) => koruna(RIDKA, [p.tmaveListi, '#d98432', '#efb450']) + posyp(r, RIDKA, 104, 'kdl-list', ['#b4552b', '#d98432', '#efb450', '#9c3f25', '#e59a3c'], 0.55, 1.35, 1.05),
-  zima: (r, p) => vetve(p.snih, 0.5, ' transform="translate(-1 -4)"') + `<g fill="${TRESEN}"><circle cx="322" cy="204" r="5"/><circle cx="590" cy="213" r="5"/><circle cx="384" cy="117" r="4.5"/></g>`,
+  zima: (r, p) => vetve(p.snih, p.vetve ? 0.35 : 0.5, ' transform="translate(-1 -4)"') + `<g fill="${TRESEN}"><circle cx="322" cy="204" r="5"/><circle cx="590" cy="213" r="5"/><circle cx="384" cy="117" r="4.5"/></g>`,
 };
-const strom = (o, r, p) => `<path d="M424 408C440 396 448 300 432 216L474 206C474 300 492 392 514 408Q468 418 424 408Z" fill="${KMEN}"/><path d="M462 210C464 300 480 392 500 410Q507 410 514 408C492 392 474 300 474 206Z" fill="#54331f"/><g class="kdl-koruna">${vetve(KMEN)}${KORUNY[o](r, p)}</g>`;
+const strom = (o, r, p) => `<path d="M424 408C440 396 448 300 432 216L474 206C474 300 492 392 514 408Q468 418 424 408Z" fill="${KMEN}"/><path d="M462 210C464 300 480 392 500 410Q507 410 514 408C492 392 474 300 474 206Z" fill="#54331f"/><g class="kdl-koruna">${vetve(KMEN, p.vetve || 1)}${KORUNY[o](r, p)}</g>`;
 
 /* ---- lavička a hrnky ---- */
-const kour = (x, zpozdeni, p) => `<g fill="${p.para}">${[[-9, 0], [2, 1.5], [11, 2.9]].map(([dx, t]) => `<g transform="translate(${x + dx} 322)"><use href="#kdl-dym" class="kdl-para" style="animation-delay:-${+(t + zpozdeni).toFixed(1)}s"/></g>`).join('')}</g>`;
-const hrnek = (x, strana, obrazek, p) => `<path d="M${x + 17 * strana} 330h${7 * strana}q${9 * strana} 0 ${9 * strana} 8.5t${-9 * strana} 8.5h${-8 * strana}" fill="none" stroke="${p.hrnek}" stroke-width="5"/><path d="M${x - 20} 321h40v26q0 9-9 9h-22q-9 0-9-9z" fill="${p.hrnek}"/><path d="M${x + 11} 321h9v26q0 9-9 9h-5q5-4 5-10z" fill="${p.stin}"/><ellipse cx="${x}" cy="321" rx="20" ry="3.6" fill="#7a4a30"/>${obrazek(x)}`;
+/* hrnky a pára jsou schválně větší, než odpovídá lavičce: v patičce na telefonu mají pár desítek bodů a musí být poznat na první pohled */
+const HRNEK = 1.45, PARA = 1.55, SEDAK = 356;
+const kour = (x, zpozdeni, p) => `<g fill="${p.para}">${[[-12, 0], [2, 1.3], [14, 2.5]].map(([dx, t]) => `<g transform="translate(${x + dx} ${Math.round(SEDAK - 35 * HRNEK)}) scale(${PARA})"><use href="#kdl-dym" class="kdl-para" style="animation-delay:-${+(t + zpozdeni).toFixed(1)}s"/></g>`).join('')}</g>`;
+const hrnek = (x, strana, obrazek, p) => {
+  const ucho = `<path d="M${x + 17 * strana} 330h${7 * strana}q${9 * strana} 0 ${9 * strana} 8.5t${-9 * strana} 8.5h${-8 * strana}" fill="none"`;
+  return `<g transform="translate(${+(x * (1 - HRNEK)).toFixed(1)} ${+(SEDAK * (1 - HRNEK)).toFixed(1)}) scale(${HRNEK})">${p.obrys ? `${ucho} stroke="${p.obrys}" stroke-width="7.4"/>` : ''}${ucho} stroke="${p.hrnek}" stroke-width="5"/><path d="M${x - 20} 321h40v26q0 9-9 9h-22q-9 0-9-9z" fill="${p.hrnek}"${p.obrys ? ` stroke="${p.obrys}" stroke-width="1.6"` : ''}/><path d="M${x + 11} 321h9v26q0 9-9 9h-5q5-4 5-10z" fill="${p.stin}"/><ellipse cx="${x}" cy="321" rx="20" ry="3.6" fill="#7a4a30"/>${obrazek(x)}</g>`;
+};
 const sTresnemi = (x) => `<path d="M${x - 2} 331q-1 4-4 7M${x - 2} 331q2 4 4 7" stroke="${STOPKA}" stroke-width="1.3" fill="none"/><g fill="${TRESEN}"><circle cx="${x - 6}" cy="341" r="3.6"/><circle cx="${x + 3}" cy="340" r="3.6"/></g>`;
 const seSrdcem = (x) => `<path d="M${x - 3} 346c-9-6-7-13-3-12q2 0 3 3q1-3 3-3c4-1 6 6-3 12z" fill="${TRESEN}"/>`;
 const DEKA = '<path d="M66 280h62l3 62q-5 5-11 0t-11 0-11 0-11 0-11 0-11 0z" fill="#a5303f"/><path d="M80 280l1 62M96 280l1 64M113 280l2 62M66 296h63M65 318h65" stroke="#f1d9c4" stroke-width="3" opacity=".75" fill="none"/>';
@@ -75,13 +80,13 @@ const NA_LAVICCE = (p) => ({
   jaro: '<g fill="#f4c6d0"><use href="#kdl-platek" x="316" y="354"/><use href="#kdl-platek" x="344" y="355"/><use href="#kdl-platek" x="96" y="354"/></g>',
   leto: '',
   podzim: `<use href="#kdl-list" fill="#d98432" transform="translate(312 355)"/><use href="#kdl-list" fill="#b4552b" transform="translate(338 356) rotate(-8)"/>`,
-  zima: `<g fill="${p.snih}"><path d="M128 285q2-10 14-8t26-2 30 2 34-2 36 2 34-2 36 2 30 0q18-1 18 8z"/><path d="M40 358q0-9 14-8t26 1 30 0l8 7zM292 358q8-9 22-8t30 0 32 0q22-2 22 8z"/></g>`,
+  zima: `<g fill="${p.snih}"><path d="M200 285q2-7 9-6t12 0q7 0 8 6zM292 285q2-10 16-8t28 1 30 0q20-2 20 7z"/><path d="M40 358q0-9 14-8t26 1 30 0l8 7zM292 358q8-9 22-8t30 0 32 0q22-2 22 8z"/></g>`,
 });
 const PTAK = '<path d="M322 276v8M329 276v8" stroke="#5b4030" stroke-width="2"/><path d="M306 256q-16 2-26 10 14 6 28 4z" fill="#6f5a49"/><ellipse cx="324" cy="260" rx="19" ry="17" fill="#8a7360"/><path d="M326 245c14-4 20 8 16 20-3 9-12 12-18 10-8-10-6-22 2-30z" fill="#d1522f"/><path d="M306 254q12 2 13 16-10 3-16-4z" fill="#5f4c3d"/><circle cx="334" cy="249" r="2.4" fill="#1d1512"/><path d="M342 251l9 2-9 3z" fill="#3a2b22"/>';
 const CERVENKA = `<g class="kdl-ptak">${PTAK}</g>`;
 const MOTYL = '<g transform="translate(40 250)"><g class="kdl-motyl"><g fill="#fff" stroke="#c9687c" stroke-width="1.5"><path class="kdl-kridlo" d="M0 0c4-13 17-14 16-4s-10 8-16 4zM0 2c8 0 13 5 9 10s-9-3-9-10z"/><path class="kdl-kridlo kdl-kridlo--l" d="M0 0c-4-13-17-14-16-4s10 8 16 4zM0 2c-8 0-13 5-9 10s9-3 9-10z"/></g><path d="M0-4v13" stroke="#3a2420" stroke-width="2.4" stroke-linecap="round"/></g></g>';
 const lavicka = (o, p, hrnky) => `<ellipse cx="220" cy="438" rx="190" ry="11" fill="#3c2416" opacity=".22"/><path d="M78 286h14v150H78zM346 286h14v150h-14zM66 366h22v70H66zM350 366h22v70h-22z" fill="${KMEN}"/><g fill="${DREVO}"><rect x="52" y="284" width="334" height="20" rx="4"/><rect x="52" y="314" width="334" height="20" rx="4"/><rect x="40" y="356" width="358" height="18" rx="4"/></g><path d="M44 370h350M56 300h326M56 330h326" stroke="${KMEN}" stroke-width="3" opacity=".5"/>`
-  + (hrnky === 'logo' ? '' : (hrnky ? VECI[o] : '') + NA_LAVICCE(p)[o] + (hrnky ? kour(168, 0, p) + hrnek(168, 1, sTresnemi, p) + kour(260, 0.9, p) + hrnek(260, -1, seSrdcem, p) : '') + (o === 'zima' ? CERVENKA : ''));
+  + (hrnky === 'logo' ? '' : (hrnky ? VECI[o] : '') + NA_LAVICCE(p)[o] + (hrnky ? kour(172, 0, p) + hrnek(172, 1, sTresnemi, p) + kour(262, 0.9, p) + hrnek(262, -1, seSrdcem, p) : '') + (o === 'zima' ? CERVENKA : ''));
 
 /* ---- co padá ---- */
 const pada = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -108,7 +113,8 @@ const soubor = (telo, viewBox) => {
 /* lavička pod třešní; hrnky: false = prázdná (ztracená stránka), 'logo' = holá lavička (v pár pixelech by z hrnků byly skvrny),
    padani: false = stojící obrázek */
 function scena(o, podklad, { hrnky = true, padani = true } = {}) {
-  const r = nahoda(77), p = PODKLAD[podklad];
+  // v logu má strom na výšku jen pár desítek bodů, proto silnější větve
+  const r = nahoda(77), p = hrnky === 'logo' ? { ...PODKLAD[podklad], vetve: 1.55 } : PODKLAD[podklad];
   return soubor(`<path d="M-10 430C60 402 170 400 320 402S600 400 670 430C560 452 90 452-10 430Z" fill="${p.zem[o]}"/>${strom(o, r, p)}${lavicka(o, p, hrnky)}${padani ? PADA[o](r, p) : ''}`, '0 -8 660 460');
 }
 

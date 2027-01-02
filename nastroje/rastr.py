@@ -4,7 +4,7 @@ záhlaví e-mailu (zahlavi-<obdobi>.png) a do nastavení Ghostu ikona webu (ikon
     node nastroje/strom.mjs --rastr <dir>
     python nastroje/rastr.py <dir> [kam uložit obrázky mimo šablonu]      (potřebuje playwright a Pillow)
 
-Nápis „dovolit.si“ se bere z dosavadního loga (400 × 100 px, písmo od x = 130), mění se jen strom vlevo.
+Nápis „dovolit.si“ se bere z dosavadního loga (800 × 200 px, písmo od x = 260), mění se jen strom vlevo.
 """
 import io
 import pathlib
@@ -32,10 +32,12 @@ with sync_playwright() as p:
     for obdobi in ('jaro', 'leto', 'podzim', 'zima'):
         soubor = KRESBY / f'logo-{obdobi}.webp'
         stare = Image.open(soubor).convert('RGBA')
-        logo = Image.new('RGBA', (400, 100), (0, 0, 0, 0))
-        logo.paste(stare.crop((130, 0, 400, 100)), (130, 0))
-        logo.alpha_composite(vykresli(stranka, zdroj / f'logo-{obdobi}.svg', 113, 79), (0, 11))
-        logo.save(soubor, quality=92, method=6)
+        if stare.width == 400:
+            stare = stare.resize((800, 200), Image.LANCZOS)
+        logo = Image.new('RGBA', (800, 200), (0, 0, 0, 0))
+        logo.paste(stare.crop((260, 0, 800, 200)), (260, 0))
+        logo.alpha_composite(vykresli(stranka, zdroj / f'logo-{obdobi}.svg', 238, 166), (2, 18))
+        logo.save(soubor, quality=72, alpha_quality=70, method=6)
         if zahlavi:
             obr = Image.new('RGBA', (1200, 255), (0, 0, 0, 0))
             obr.alpha_composite(vykresli(stranka, zdroj / f'zahlavi-{obdobi}.svg', 330, 230), (435, 12))
