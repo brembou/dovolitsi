@@ -11,7 +11,7 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const season = document.documentElement.dataset.obdobi; // vybírá šablona (partials/obdobi.hbs)
 const svgCache = {};
 
-/* name = tresen | lavicka | mini. Adresu pro dnešní období dává šablona (post.hbs) a každá kresba má vlastní otisk verze (?v=…).
+/* name = tresen | lavicka | mini (podpis Martiny si bere data-kd-podpis sám). Adresu pro dnešní období dává šablona (post.hbs) a každá kresba má vlastní otisk verze (?v=…).
    Otisk jedné kresby nepůjčovat druhé: po změně by čtenářky rok dostávaly starou verzi z mezipaměti. */
 function loadSvg(name) {
     if (!svgCache[name]) {
@@ -239,7 +239,7 @@ function initSignature() {
     if (!box) return;
     let ready = null;
     onVisible(box, { rootMargin: '600px 0px' }, () => {
-        const src = assetUrl('podpis-martina.webp');
+        const src = article.dataset.kdPodpis;
         const img = new Image();
         img.src = src;
         ready = img.decode().then(() => src);
