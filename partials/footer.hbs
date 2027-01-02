@@ -1,6 +1,6 @@
-{{!-- ZMĚNA (kudrlinky – další místa): v bloku loga místo statického bílého obrázku bílý strom s lavičkou podle ročního
-     období. Rozměr místa = původní logo (150 px na výšku), takže se patička ani o pixel nepohne.
-     Bez JS (a do chvíle, než se kresba stáhne) se ukazuje původní bílé logo; kresba ho nahradí. --}}
+{{!-- V bloku loga je lavička pod třešní se dvěma kouřícími hrnky, strom podle ročního období (nastroje/strom.mjs).
+     Místo pro kresbu je rezervované v CSS (.kd-paticka), takže při načtení nic neposkočí.
+     Bez JS se tatáž kresba ukáže jako obyčejný obrázek. --}}
 <footer class="pt-6 pb-6 text-white md:pt-6 md:pb-6 lg:pt-10 lg:pb-10 bg-slate-900 footer">
 
     <div class="container">
@@ -13,7 +13,7 @@
                 <a class="text-2xl lg:text-4xl gh-head-logo" href="{{@site.url}}" aria-label="{{@site.title}}">
                     {{#if @site.logo}}
                         <span class="kd-misto kd-paticka" data-kd-src="{{> "obdobi" jaro="kudrlinky/paticka-jaro.svg" leto="kudrlinky/paticka-leto.svg" podzim="kudrlinky/paticka-podzim.svg" zima="kudrlinky/paticka-zima.svg"}}" data-kd-near="300px 0px">
-                            <img src="{{asset "img/dovolit-si-logo-white.webp"}}" alt="{{@site.title}}" width="150" height="150" loading="lazy" decoding="async">
+                            <img src="{{> "obdobi" jaro="kudrlinky/paticka-jaro.svg" leto="kudrlinky/paticka-leto.svg" podzim="kudrlinky/paticka-podzim.svg" zima="kudrlinky/paticka-zima.svg"}}" alt="{{@site.title}}" width="359" height="250" loading="lazy" decoding="async">
                         </span>
                     {{else}}
                         {{@site.title}}

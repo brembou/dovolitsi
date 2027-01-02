@@ -1,4 +1,4 @@
-/* Strom a třešeň podle ročního období na dalších místech webu (předloha Claude Design, projekt „Kudrlinky – další místa“).
+/* Lavička pod třešní podle ročního období na dalších místech webu (kresby vyrábí nastroje/strom.mjs).
    Patička a výzva u článků pro odběratelky. Oddělovače na úvodní stránce řeší jen CSS.
    Pravidla: místo na kresbu je rezervované v šabloně (aspect-ratio), kresba se stahuje až těsně před tím, než ji čtenářka
    uvidí, a vkládá se až po události load – nikdy nesoupeří s hlavní fotkou. Klidná verze: [data-anim] v index.css.
@@ -32,10 +32,16 @@ function draw(box) {
     vis.observe(box);
 }
 
+/* Lavička se hýbe pořád, proto se mimo obraz zastaví (.kd-mimo v index.css). */
+function zastavMimoObraz(box) {
+    new IntersectionObserver((e) => box.classList.toggle('kd-mimo', !e[e.length - 1].isIntersecting)).observe(box);
+}
+
 export function initKudrlinkyMista() {
     if (!('IntersectionObserver' in window) || !('fetch' in window)) return;
     const boxes = document.querySelectorAll('[data-kd-src].kd-misto');
     if (!boxes.length) return;
     document.documentElement.classList.add('kd-js');
     afterLoad(() => boxes.forEach((b) => { try { draw(b); } catch (e) { console.warn('kudrlinky:', e); } }));
+    boxes.forEach(zastavMimoObraz);
 }

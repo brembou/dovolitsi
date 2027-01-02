@@ -114,7 +114,7 @@ function initScroll() {
     function draw() {
         if (!bar || window.innerWidth === width) return;
         width = window.innerWidth;
-        bar.innerHTML = twigBar(width);
+        bar.innerHTML = twigBar(width, season);
         svg = bar.firstChild;
         // stejné jako setTwig z předlohy, jen bez hledání prvků při každém posunu a se zápisem jen při změně
         lines = [...svg.querySelectorAll('[data-tw-line]')];
@@ -221,7 +221,7 @@ function initBench() {
             layer.querySelector('.kd-lavicka__text').textContent = message ? message.textContent.trim() : '';
             const room = banner.clientHeight - 150; // místo na kresbu po odečtení nadpisu a textu
             const drawing = layer.querySelector('.kd-lavicka__kresba');
-            drawing.style.width = Math.max(120, Math.min(240, room * 1.2)) + 'px';
+            drawing.style.width = Math.max(120, Math.min(240, room * 1.43)) + 'px';
             drawing.innerHTML = svg;
             banner.appendChild(layer);
         }).catch(() => {});
