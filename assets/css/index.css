@@ -2034,12 +2034,15 @@ a[style*="font-weight: 600"] {
 
 /* 8 · obsah článku (post.hbs, číslování a skrytí prázdného v partials/toc.hbs): rámeček jen tak široký a vysoký jako seznam */
 .kd-obsah { width: fit-content; max-width: 100%; margin: 0 0 3.5rem; padding: 1.25rem 1.75rem 1.25rem 1.5rem; background: #FCF8F5; border: 1px solid rgba(157, 34, 53, .10); border-radius: 1rem; }
-@media (max-width: 640px) { .kd-obsah { margin: 1.75rem 1.2rem 2.5rem; max-width: calc(100% - 2.4rem); } }
-.kd-obsah__nadpis { margin: 0 0 .625rem; font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.4; color: #111827; }
-.kd-obsah .gh-toc { font-size: 1rem; }
-.kd-obsah .gh-toc > ol > li { margin: 0; padding: .1875rem 0; line-height: 1.45; }
-.kd-obsah .gh-toc > ol > li::before { color: var(--ghost-accent-color); }
-.kd-obsah .toc-link { color: #1F2937; text-decoration: underline; text-decoration-color: rgba(157, 34, 53, .3); text-underline-offset: 3px; }
+@media (max-width: 640px) { .kd-obsah { margin: 1.75rem 1.2rem 2.5rem; padding: 1.125rem .75rem 1rem 1.125rem; max-width: calc(100% - 2.4rem); } }
+.kd-obsah__nadpis { margin: 0 0 .5rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.4; color: #111827; }
+.kd-obsah .gh-toc { font-size: 1.125rem; }
+/* Druhý řádek dlouhé kapitoly začíná pod textem, ne pod číslem */
+.kd-obsah .gh-toc > ol > li { margin: 0; padding: .25rem 0 .25rem 1.45em; text-indent: -1.45em; line-height: 1.3; text-wrap: balance; }
+.kd-obsah .gh-toc .toc-list .toc-list { padding-left: 0; text-indent: 0; }
+.kd-obsah .gh-toc > ol > li::before { display: inline-block; min-width: 1.45em; margin-right: 0; text-indent: 0; color: var(--ghost-accent-color); }
+.kd-obsah .toc-link { color: #1F2937; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(157, 34, 53, .3); text-underline-offset: 3px; }
+.kd-obsah .toc-list .toc-list .toc-link { font-weight: 400; }
 .kd-obsah .toc-link:hover { color: var(--ghost-accent-color); text-decoration-color: currentColor; }
 
 /* 9 · čtení článku na telefonu (schváleno 1. 1. 2027): větší písmo a víc vzduchu, mezititulek blíž k textu pod sebou než nad sebou,
@@ -2049,10 +2052,9 @@ a[style*="font-weight: 600"] {
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) { margin-bottom: 1.75rem; font-size: 1.125rem; line-height: 1.7; }
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kg-toggle-card .kg-toggle-content { font-size: 1.125rem; line-height: 1.7; }
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kg-toggle-card .kg-toggle-content :is(p, ul, ol) { font-size: inherit; line-height: inherit; }
-    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2:not([class]) { margin-top: 3.25rem; margin-bottom: 1.75rem; }
-    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h3:not([class]) { margin-top: 1.75rem; margin-bottom: 1.125rem; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2:not([class]) { margin-top: 3.75rem; margin-bottom: 1.375rem; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h3:not([class]) { margin-top: 1.875rem; margin-bottom: .875rem; }
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2 + h3:not([class]) { margin-top: 0; }
-    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(h4, h5, h6):not([class]) { font-size: 1.125rem; }
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > blockquote:is(:not([class]), .kg-blockquote-alt) { padding: 1.875rem 1.5rem; font-size: 1.375rem; line-height: 1.4; background: #FCF8F5; border: 1px solid rgba(157, 34, 53, .10); }
     .kd-obsah .gh-toc > .toc-list > li:not(:only-child) > .toc-list { display: none; }
 }
@@ -2076,6 +2078,38 @@ a[style*="font-weight: 600"] {
 .kd-zamek__soukromi { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #4B5563; text-wrap: balance; }
 .kd-zamek .kd-lavicka { border-radius: 1.25rem; }
 @media (min-width: 1024px) { .kd-zamek { padding: 0 20px 40px; } .kd-zamek__nadpis { font-size: 32px; } }
+
+/* 11 · nadpisy, které vedou oko při přelétnutí (schváleno 2. 1. 2027). Josefin Sans má malá písmena jen 0,44 velikosti písma, Lora 0,5 –
+   nadpis proto musí být aspoň o 14 % větší než text, aby vypadal stejně velký. Výška malých písmen proti textu: kapitola 1,5× (telefon) až
+   1,7× (počítač), podkapitola 1,2×, nižší nadpisy a otázky stejně jako text. Kapitoly mají barvu webu, podkapitoly zůstávají tmavé.
+   Prvky s vlastní třídou (HTML karty) se nemění. Šablona pro kampaně (custom-landing.hbs) nemá .post, její název zůstává. */
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(h2, h3, h4, h5, h6):not([class]), .gh-article.post .gh-title { overflow-wrap: break-word; }
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2:not([class]) { font-size: 1.875rem; font-weight: 700; line-height: 1.18; color: var(--ghost-accent-color); }
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h3:not([class]) { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(h4, h5, h6):not([class]),
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kg-toggle-card .kg-toggle-heading-text { font-size: 1.3125rem; }
+@media (max-width: 639.98px) {
+    .gh-article.post .gh-title { font-size: 2.125rem; line-height: 1.14; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > figure :is(figcaption, figcaption p) { font-size: 1rem; line-height: 1.45; }
+}
+@media (min-width: 640px) {
+    /* .text-5xl = stránka vzkazů, má 48 px na všech šířkách */
+    .gh-article.post .gh-title:not(.text-5xl) { max-width: 40rem; font-size: 2.5rem; line-height: 1.2; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2:not([class]) { font-size: 2.125rem; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h3:not([class]) { font-size: 1.625rem; margin-bottom: 1.25rem; }
+}
+@media (min-width: 1024px) {
+    .gh-article.post[data-post-id] .gh-title:not(.text-5xl) { max-width: 48rem; font-size: 3rem; line-height: 1.375; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2:not([class]) { font-size: 2.375rem; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h3:not([class]) { font-size: 1.75rem; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(h4, h5, h6):not([class]),
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kg-toggle-card .kg-toggle-heading-text { font-size: 1.4375rem; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]),
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kg-toggle-card .kg-toggle-content { font-size: 1.25rem; line-height: 1.7; }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kg-toggle-card .kg-toggle-content :is(p, ul, ol) { font-size: inherit; line-height: inherit; }
+    .kd-obsah__nadpis { font-size: 1.3125rem; }
+    .kd-obsah .gh-toc { font-size: 1.25rem; }
+}
 
 /* Ovládání videa v kartě Ghostu má 12,5 px – nejmenší písmo webu je 13 px (Google, čitelnost na mobilu) */
 html body .kg-video-card .kg-video-current-time,
