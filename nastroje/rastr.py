@@ -1,7 +1,8 @@
-"""Logo v hlavičce (assets/kudrlinky/logo-<obdobi>.webp) a záhlaví e-mailu (zahlavi-<obdobi>.png) z kreseb nastroje/strom.mjs.
+"""Logo v hlavičce (assets/kudrlinky/logo-<obdobi>.webp) a obrázky mimo šablonu z kreseb nastroje/strom.mjs:
+záhlaví e-mailu (zahlavi-<obdobi>.png) a do nastavení Ghostu ikona webu (ikona.png) a logo (logo-ghost.png, léto).
 
     node nastroje/strom.mjs --rastr <dir>
-    python nastroje/rastr.py <dir> [kam uložit záhlaví]      (potřebuje playwright a Pillow)
+    python nastroje/rastr.py <dir> [kam uložit obrázky mimo šablonu]      (potřebuje playwright a Pillow)
 
 Nápis „dovolit.si“ se bere z dosavadního loga (400 × 100 px, písmo od x = 130), mění se jen strom vlevo.
 """
@@ -39,4 +40,7 @@ with sync_playwright() as p:
             obr = Image.new('RGBA', (1200, 255), (0, 0, 0, 0))
             obr.alpha_composite(vykresli(stranka, zdroj / f'zahlavi-{obdobi}.svg', 330, 230), (435, 12))
             obr.save(zahlavi / f'zahlavi-{obdobi}.png', optimize=True)
+    if zahlavi:
+        vykresli(stranka, zdroj / 'ikona.svg', 512, 512).save(zahlavi / 'ikona.png', optimize=True)
+        Image.open(KRESBY / 'logo-leto.webp').save(zahlavi / 'logo-ghost.png', optimize=True)
     prohlizec.close()

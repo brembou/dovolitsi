@@ -1,6 +1,6 @@
 // Jediný zdroj všech kreseb stromu a lavičky na webu (Pepa 2. 1. 2027: „nechci mít víc druhů stromu na webu“).
 //   node nastroje/strom.mjs               → assets/kudrlinky/{paticka,lavicka,prazdna,tresen}-<obdobi>.svg a mini.svg
-//   node nastroje/strom.mjs --rastr <dir> → podklady pro logo a záhlaví e-mailu, obrázky z nich dělá nastroje/rastr.py
+//   node nastroje/strom.mjs --rastr <dir> → podklady pro logo, ikonu webu a záhlaví e-mailu, obrázky z nich dělá nastroje/rastr.py
 // Bez závislostí, při každém spuštění stejný výsledek. Kresba je jen tvar a barva; pohyb drží třídy kdl-* v assets/css/index.css,
 // zastavení mimo obraz assets/js/kudrlinky-mista.js, střídání období partials/obdobi.hbs.
 // Větvička čtecí lišty a lístky při dočtení vznikají za běhu (assets/js/lib/kresba.js) ze stejných barev a tvarů.
@@ -130,6 +130,8 @@ const TRESNE = {
 };
 /* dvě třešně u „Děkuju, že sis přisedla.“ a u pozvánky po reakci */
 const MINI = soubor(listek(42, 18, -14, 1.5, '#5f7a4d') + DVE(42, 18), '0 0 84 104');
+/* ikona webu (Ghost → Publication icon): tytéž třešně, jen mohutnější, aby byly čitelné i v 16 px na kartě prohlížeče */
+const IKONA = soubor(`<circle cx="50" cy="50" r="50" fill="#fbf0ec"/><path d="M52 20C48 36 38 46 31 58M52 20C56 38 64 50 69 62" fill="none" stroke="${STOPKA}" stroke-width="5" stroke-linecap="round"/>${listek(51, 22, -10, 1.55, '#5f7a4d')}${velkaTresen(30, 66, 19)}${velkaTresen(69, 69, 19)}`, '0 0 100 100');
 
 const kam = process.argv.indexOf('--rastr') > 0 ? process.argv[process.argv.indexOf('--rastr') + 1] : null;
 const uloz = (cesta, svg) => { const s = svg.replace(/(\.\d*?[1-9])0+(?=\D)/g, '$1').replace(/\d+\.\d{3,}/g, (n) => String(+(+n).toFixed(2))); writeFileSync(cesta, s); console.log(`${cesta.split('/').pop()}  ${(s.length / 1024).toFixed(0)} kB, gzip ${(gzipSync(s).length / 1024).toFixed(1)} kB`); };
@@ -144,4 +146,5 @@ for (const o of OBDOBI) {
     uloz(`assets/kudrlinky/tresen-${o}.svg`, soubor(`<g transform="translate(9 19) scale(.88)">${TRESNE[o]()}</g>`, '0 0 160 134'));
   }
 }
-if (!kam) uloz('assets/kudrlinky/mini.svg', MINI);
+if (kam) uloz(`${kam}/ikona.svg`, IKONA);
+else uloz('assets/kudrlinky/mini.svg', MINI);
