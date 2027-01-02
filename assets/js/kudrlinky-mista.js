@@ -43,5 +43,5 @@ export function initKudrlinkyMista() {
     if (!boxes.length) return;
     document.documentElement.classList.add('kd-js');
     afterLoad(() => boxes.forEach((b) => { try { draw(b); } catch (e) { console.warn('kudrlinky:', e); } }));
-    boxes.forEach(zastavMimoObraz);
+    document.querySelectorAll('.kd-misto, .kd-404').forEach(zastavMimoObraz);
 }

@@ -1980,7 +1980,8 @@ a[style*="font-weight: 600"] {
 .kd-misto { display: block; aspect-ratio: 33 / 23; margin-inline: auto; }
 .kd-misto > svg { width: 100%; height: 100%; }
 
-/* Lavička pod třešní, větvičky a třešně: všechny kresby vyrábí nastroje/strom.mjs, tady je jen jejich pohyb */
+/* Lavička pod třešní, větvičky a třešně: všechny kresby vyrábí nastroje/strom.mjs, tady je jen jejich pohyb.
+   Adresy kreseb v tomhle souboru mají ?v=1: prohlížeč si je pamatuje rok, po změně kresby zvednout číslo. */
 .kdl { display: block; overflow: visible; animation: kd-fade .6s ease both; }
 /* jen u prvků, které se hýbou: s fill-box by se posunuly i nehybné tvary otočené atributem transform */
 .kdl-tresen, .kdl-para, .kdl-pada, .kdl-snih, .kdl-motyl, .kdl-kridlo, .kdl-ptak { transform-box: fill-box; }
@@ -2052,11 +2053,11 @@ a[style*="font-weight: 600"] {
    Soubor obrázku zůstává v obsahu, jen se odsune z výřezu a kresba je na pozadí. */
 .gh-content img[src*="dovolit-si-logo-newsletter"] {
     width: 230px; height: 160px; object-fit: none; object-position: -9999px 0;
-    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg");
+    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=1");
 }
-[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg"); }
-[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg"); }
-[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg"); }
+[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=1"); }
+[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=1"); }
+[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=1"); }
 
 /* 2 · výzva pro odběratelky: prázdná lavička nad nadpisem */
 .kd-cta-lavicka { width: 210px; margin-bottom: 4px; }
@@ -2067,13 +2068,13 @@ a[style*="font-weight: 600"] {
 /* 3 · oddělovače mezi články: statická třešeň podle období všude stejně (úvodní stránka, témata, archiv).
    Období čte z <html data-obdobi> (default.hbs). Prvek je umístěný absolutně → stránka neposkočí. */
 [data-obdobi="jaro"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
-[data-obdobi="jaro"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-jaro.svg"); }
+[data-obdobi="jaro"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-jaro.svg?v=1"); }
 [data-obdobi="leto"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
-[data-obdobi="leto"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-leto.svg"); }
+[data-obdobi="leto"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-leto.svg?v=1"); }
 [data-obdobi="podzim"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
-[data-obdobi="podzim"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-podzim.svg"); }
+[data-obdobi="podzim"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-podzim.svg?v=1"); }
 [data-obdobi="zima"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
-[data-obdobi="zima"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-zima.svg"); }
+[data-obdobi="zima"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-zima.svg?v=1"); }
 
 
 /* 12 · blok o Martině pod článkem (partials/author.hbs): větší kruh s videem ve smyčce, text jako vzkaz kamarádce */
