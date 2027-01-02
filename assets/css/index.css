@@ -1623,10 +1623,14 @@ input:checked + .slider:before {
 }
 
 /* 1. Nastavení prostoru nad článkem */
+/* Rozměry větvičky v oddělovačích: šířka a výška kresby, kde vede linka, půlka mezery v lince, místo mezi články */
+.divide-y, .divider-cherry { --vt-w: 120px; --vt-h: 100px; --vt-linka: -72px; --vt-mezera: 72px; --vt-okraj: 128px; }
+@media (min-width: 768px) { .divide-y, .divider-cherry { --vt-w: 150px; --vt-h: 126px; --vt-linka: -88px; --vt-mezera: 90px; --vt-okraj: 156px; } }
+.divider-cherry, .divider-cherry.kd-tresen-on { --vt-linka: -50px; }
 .divide-y> :not([hidden])~ :not([hidden]) {
     border: none !important;
     height: auto !important;
-    margin-top: 100px !important;
+    margin-top: var(--vt-okraj) !important;
     /* Vzdušná mezera */
     padding-top: 0 !important;
     position: relative;
@@ -1643,17 +1647,17 @@ input:checked + .slider:before {
 .divide-y> :not([hidden])~ :not([hidden])::before {
     content: "";
     position: absolute;
-    top: -50px;
+    top: var(--vt-linka);
     left: 0;
     width: 100%;
     height: 1px;
-    /* Gradient vytváří linku, která je uprostřed 70px průhledná */
+    /* Gradient vytváří linku, která je uprostřed průhledná (--vt-mezera na každou stranu) */
     background: linear-gradient(to right,
             #e2e8f0 0%,
-            #e2e8f0 calc(50% - 35px),
-            transparent calc(50% - 35px),
-            transparent calc(50% + 35px),
-            #e2e8f0 calc(50% + 35px),
+            #e2e8f0 calc(50% - var(--vt-mezera)),
+            transparent calc(50% - var(--vt-mezera)),
+            transparent calc(50% + var(--vt-mezera)),
+            #e2e8f0 calc(50% + var(--vt-mezera)),
             #e2e8f0 100%);
     z-index: 1;
 }
@@ -1662,17 +1666,17 @@ input:checked + .slider:before {
 .divider-cherry::before {
     content: "";
     position: absolute;
-    top: -50px;
+    top: var(--vt-linka);
     left: 20px;
     width: calc(100% - 40px);
     height: 1px;
-    /* Gradient vytváří linku, která je uprostřed 70px průhledná */
+    /* Gradient vytváří linku, která je uprostřed průhledná (--vt-mezera na každou stranu) */
     background: linear-gradient(to right,
             #e2e8f0 0%,
-            #e2e8f0 calc(50% - 35px),
-            transparent calc(50% - 35px),
-            transparent calc(50% + 35px),
-            #e2e8f0 calc(50% + 35px),
+            #e2e8f0 calc(50% - var(--vt-mezera)),
+            transparent calc(50% - var(--vt-mezera)),
+            transparent calc(50% + var(--vt-mezera)),
+            #e2e8f0 calc(50% + var(--vt-mezera)),
             #e2e8f0 100%);
     z-index: 1;
 }
@@ -1682,13 +1686,13 @@ input:checked + .slider:before {
 .divider-cherry::after {
     content: "";
     position: absolute;
-    top: -55px;
-    /* Lehce výš, aby seděla opticky na lince */
+    /* větev leží ve 39 % výšky kresby, tímhle se posadí přesně na linku */
+    top: calc(var(--vt-linka) + .11 * var(--vt-h));
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 2;
-    width: 48px;
-    height: 40px;
+    width: var(--vt-w);
+    height: var(--vt-h);
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
@@ -1854,15 +1858,11 @@ a[style*="font-weight: 600"] {
 
 /* 1 · třešeň podle ročního období (oddělovač pod článkem) */
 .divider-cherry.kd-tresen-on::after { display: none; }
-.divider-cherry.kd-tresen-on::before {
-    background: linear-gradient(90deg, #e2e8f0 0, #e2e8f0 calc(50% - 64px), transparent calc(50% - 64px), transparent calc(50% + 64px), #e2e8f0 calc(50% + 64px), #e2e8f0);
-}
-.kd-tresen { position: absolute; left: 50%; top: -92px; width: 112px; margin-left: -56px; z-index: 2; pointer-events: none; }
-/* Větvička vyčnívá 92 px nad oddělovač (top: -92px u .kd-tresen) – nad oddělovačem musí být víc místa, jinak vjede do toho,
-   co je nad ním (podpis, poslední odstavec, sdílení). Výjimka je dopis s odběrem: větvička do jeho spodního polstrování
-   zasahuje záměrně a jeho okraj (my-12 md:my-16) se s tímhle sčítá do 64 px. Při změně velikosti nebo polohy větvičky uprav i tady. */
+.kd-tresen { position: absolute; left: 50%; top: calc(var(--vt-linka) - .39 * var(--vt-h)); width: var(--vt-w); margin-left: calc(var(--vt-w) / -2); z-index: 2; pointer-events: none; }
+/* Větvička vyčnívá nad oddělovač o 89 px (telefon) až 99 px, musí nad ním být víc místa, jinak vjede do toho, co je nad ním
+   (podpis, poslední odstavec, sdílení). Pod dopisem s odběrem stačí těsně nad výšku větvičky. Při změně velikosti větvičky uprav i tady. */
 .divider-cherry { margin-top: 9rem; }
-.kd-dopis + .divider-cherry { margin-top: 4rem; }
+.kd-dopis + .divider-cherry { margin-top: 6.5rem; }
 
 /* 2 · lístky při dočtení (vrstva v banneru odběru) */
 .kd-listky { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
@@ -1977,17 +1977,17 @@ a[style*="font-weight: 600"] {
    Keyframes kd-* a klidná verze [data-anim] jsou výš v tomto souboru. */
 
 /* společné: místo je rezervované předem (poměr kresby 660 × 460 = 33 : 23), SVG ho jen vyplní */
-.kd-misto { display: block; aspect-ratio: 33 / 23; margin-inline: auto; }
+.kd-misto { display: block; max-width: 100%; aspect-ratio: 33 / 23; margin-inline: auto; }
 .kd-misto > svg { width: 100%; height: 100%; }
 
 /* Lavička pod třešní, větvičky a třešně: všechny kresby vyrábí nastroje/strom.mjs, tady je jen jejich pohyb.
-   Adresy kreseb v tomhle souboru mají ?v=1: prohlížeč si je pamatuje rok, po změně kresby zvednout číslo. */
+   Adresy kreseb v tomhle souboru mají ?v=2: prohlížeč si je pamatuje rok, po změně kresby zvednout číslo. */
 .kdl { display: block; overflow: visible; animation: kd-fade .6s ease both; }
 /* jen u prvků, které se hýbou: s fill-box by se posunuly i nehybné tvary otočené atributem transform */
 .kdl-tresen, .kdl-para, .kdl-pada, .kdl-snih, .kdl-motyl, .kdl-kridlo, .kdl-ptak { transform-box: fill-box; }
 .kdl .kdl-koruna { transform-box: view-box; transform-origin: 452px 235px; animation: kdl-houpe 7s ease-in-out infinite alternate; }
 .kdl-tresen { transform-origin: 50% 0; animation: kdl-kyve 3.4s ease-in-out infinite alternate; }
-.kdl-para { transform-origin: 50% 100%; opacity: 0; animation: kdl-para 4.2s linear infinite; }
+.kdl-para { transform-origin: 50% 100%; opacity: 0; animation: kdl-para 3.8s linear infinite; }
 .kdl-pada { transform-origin: center; opacity: 0; animation: kdl-pada var(--d) linear infinite; }
 .kdl-snih { opacity: 0; animation: kdl-snih var(--d) linear infinite; }
 .kdl-motyl { animation: kdl-motyl 15s ease-in-out infinite; }
@@ -1997,12 +1997,13 @@ a[style*="font-weight: 600"] {
 @keyframes kdl-houpe { from { transform: rotate(-.7deg); } to { transform: rotate(.9deg); } }
 @keyframes kdl-kyve { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 @keyframes kdl-para {
-    0% { opacity: 0; transform: translateY(8px) scale(.7, .45); }
-    18% { opacity: .95; }
-    45% { transform: translateY(-12px) scale(1.05, .95) skewX(7deg); }
-    70% { opacity: .5; }
-    100% { opacity: 0; transform: translateY(-46px) scale(1.7, 1.25) skewX(-9deg); }
+    0% { opacity: 0; transform: translateY(6px) scale(.6, .4); }
+    15% { opacity: 1; }
+    45% { opacity: .95; transform: translateY(-14px) scale(1.05, .95) skewX(9deg); }
+    72% { opacity: .6; }
+    100% { opacity: 0; transform: translateY(-52px) scale(1.75, 1.25) skewX(-11deg); }
 }
+@keyframes kdl-para-klid { 0%, 100% { opacity: .15; } 50% { opacity: .95; } }
 @keyframes kdl-pada {
     0% { opacity: 0; transform: none; }
     7% { opacity: 1; }
@@ -2034,47 +2035,51 @@ a[style*="font-weight: 600"] {
 }
 /* mimo obraz se nic nehýbe (třídu přepíná kudrlinky-mista.js) */
 .kd-mimo .kdl * { animation-play-state: paused; }
-/* klidná verze: stojící obrázek, pára zůstane vidět, padající prvky zmizí */
+/* klidná verze: nic se neposouvá, pára jen pomalu sílí a slábne (prolínání nevadí), padající prvky zmizí */
 @media (prefers-reduced-motion: reduce) {
     .kdl, .kdl * { animation: none !important; }
-    .kdl-para { opacity: .8; }
+    .kdl .kdl-para { opacity: .8; animation: kdl-para-klid 5s ease-in-out infinite !important; }
+    .kd-mimo .kdl .kdl-para { animation-play-state: paused !important; }
     .kdl-pada, .kdl-snih { display: none; }
 }
 
 /* 1 · patička */
-.kd-paticka { height: 190px; width: 273px; aspect-ratio: auto; margin-top: 12px; }
-@media (min-width: 768px) { .kd-paticka { height: 250px; width: 359px; } }
+/* šířka podle okna, ne podle rodiče: odkaz kolem kresby se roztahuje podle ní a 100 % by nic neomezilo */
+.kd-paticka { width: min(333px, calc(100vw - 32px)); aspect-ratio: 459 / 320; margin-top: 12px; }
+@media (min-width: 768px) { .kd-paticka { width: 459px; } }
 .kd-paticka > img { display: block; width: 100%; height: 100%; }
 /* s JS se obrázek nestahuje podruhé (lazy obrázek se display:none nenačítá); vrátí se jen při chybě */
 .kd-js .kd-paticka > img { display: none; }
 .kd-js .kd-paticka.kd-chyba > img { display: block; }
 
 /* 1b · v textu některých stránek je vložený obrázek původního loga (jiný strom); místo něj se ukáže lavička podle období.
-   Soubor obrázku zůstává v obsahu, jen se odsune z výřezu a kresba je na pozadí. */
+   Soubor obrázku zůstává v obsahu, jen se odsune z výřezu a kresba je na pozadí; skript ji vymění za živou (.kd-text). */
+.kd-text { width: 300px; margin-block: 0; }
+.kd-text.kd-chyba { background: center / contain no-repeat var(--kd-zaloha); }
 .gh-content img[src*="dovolit-si-logo-newsletter"] {
-    width: 230px; height: 160px; object-fit: none; object-position: -9999px 0;
-    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=1");
+    width: 300px; height: 209px; object-fit: none; object-position: -9999px 0;
+    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=2");
 }
-[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=1"); }
-[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=1"); }
-[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=1"); }
+[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=2"); }
+[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=2"); }
+[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=2"); }
 
 /* 2 · výzva pro odběratelky: prázdná lavička nad nadpisem */
-.kd-cta-lavicka { width: 210px; margin-bottom: 4px; }
-@media (min-width: 640px) { .kd-cta-lavicka { width: 250px; } }
+.kd-cta-lavicka { width: 270px; margin-bottom: 4px; }
+@media (min-width: 640px) { .kd-cta-lavicka { width: 340px; } }
 /* bez JS nebo při chybě zůstane prázdné místo – raději ho zavřít až po chybě než nechat díru: */
 .kd-cta-lavicka.kd-chyba { display: none; }
 
 /* 3 · oddělovače mezi články: statická třešeň podle období všude stejně (úvodní stránka, témata, archiv).
    Období čte z <html data-obdobi> (default.hbs). Prvek je umístěný absolutně → stránka neposkočí. */
 [data-obdobi="jaro"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
-[data-obdobi="jaro"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-jaro.svg?v=1"); }
+[data-obdobi="jaro"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-jaro.svg?v=2"); }
 [data-obdobi="leto"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
-[data-obdobi="leto"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-leto.svg?v=1"); }
+[data-obdobi="leto"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-leto.svg?v=2"); }
 [data-obdobi="podzim"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
-[data-obdobi="podzim"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-podzim.svg?v=1"); }
+[data-obdobi="podzim"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-podzim.svg?v=2"); }
 [data-obdobi="zima"] .divide-y > :not([hidden]) ~ :not([hidden])::after,
-[data-obdobi="zima"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-zima.svg?v=1"); }
+[data-obdobi="zima"] .divider-cherry::after { background-image: url("../kudrlinky/tresen-zima.svg?v=2"); }
 
 
 /* 12 · blok o Martině pod článkem (partials/author.hbs): větší kruh s videem ve smyčce, text jako vzkaz kamarádce */

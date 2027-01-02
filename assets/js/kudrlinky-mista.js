@@ -37,8 +37,24 @@ function zastavMimoObraz(box) {
     new IntersectionObserver((e) => box.classList.toggle('kd-mimo', !e[e.length - 1].isIntersecting)).observe(box);
 }
 
+/* Původní logo vložené v textu stránek ukazuje CSS jako stojící kresbu na pozadí (index.css, 1b). Tady se vymění za živou;
+   adresu pro dnešní období i s verzí si vezme z toho pozadí, místo má stejný rozměr, takže nic neposkočí. */
+function ozivObrazekVTextu() {
+    document.querySelectorAll('.gh-content img[src*="dovolit-si-logo-newsletter"]').forEach((img) => {
+        const url = (getComputedStyle(img).backgroundImage.match(/url\("?([^")]+)"?\)/) || [])[1];
+        if (!url) return;
+        const box = document.createElement('span');
+        box.className = 'kd-misto kd-text';
+        box.setAttribute('aria-hidden', 'true');
+        box.dataset.kdSrc = url;
+        box.style.setProperty('--kd-zaloha', `url("${url}")`); // když se kresba nenačte, zůstane stojící
+        img.replaceWith(box);
+    });
+}
+
 export function initKudrlinkyMista() {
     if (!('IntersectionObserver' in window) || !('fetch' in window)) return;
+    ozivObrazekVTextu();
     const boxes = document.querySelectorAll('[data-kd-src].kd-misto');
     if (!boxes.length) return;
     document.documentElement.classList.add('kd-js');

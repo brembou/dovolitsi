@@ -221,7 +221,7 @@ function initBench() {
             layer.querySelector('.kd-lavicka__text').textContent = message ? message.textContent.trim() : '';
             const room = banner.clientHeight - 150; // místo na kresbu po odečtení nadpisu a textu
             const drawing = layer.querySelector('.kd-lavicka__kresba');
-            drawing.style.width = Math.max(120, Math.min(240, room * 1.43)) + 'px';
+            drawing.style.width = Math.max(120, Math.min(330, room * 1.43)) + 'px';
             drawing.innerHTML = svg;
             banner.appendChild(layer);
         }).catch(() => {});
