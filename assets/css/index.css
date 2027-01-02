@@ -2151,7 +2151,7 @@ html body .kg-video-card .kg-video-playback-rate {
 
 /* telefon: fotky, citáty a rámečky lícují s textem (dosud 3–5 px přes okraj); od 600 px má text jiný okraj a lícuje sám */
 @media (max-width: 599.98px) {
-    .prose-macaw.gh-canvas > :is(.kg-card:not(.kg-header-card, .kg-signup-card), blockquote, iframe) { grid-column: full-start / full-end; width: calc(100% - 2.4rem); margin-inline: 1.2rem; }
+    .prose-macaw.gh-canvas > :is(.kg-card:not(.kg-header-card, .kg-signup-card), blockquote:not(.instagram-media), iframe:not(.instagram-media)) { grid-column: full-start / full-end; width: calc(100% - 2.4rem); margin-inline: 1.2rem; }
     .prose-macaw.gh-canvas > .macaw-authors { padding-inline: .75rem; }
     .kd-autorka, .content-cta .bg-white\/50 { padding-inline: 1.25rem; }
 }
