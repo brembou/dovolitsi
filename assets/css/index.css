@@ -2055,7 +2055,7 @@ a[style*="font-weight: 600"] {
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2:not([class]) { margin-top: 3.75rem; margin-bottom: 1.375rem; }
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h3:not([class]) { margin-top: 1.875rem; margin-bottom: .875rem; }
     :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > h2 + h3:not([class]) { margin-top: 0; }
-    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > blockquote:is(:not([class]), .kg-blockquote-alt) { padding: 1.875rem 1.5rem; font-size: 1.375rem; line-height: 1.4; background: #FCF8F5; border: 1px solid rgba(157, 34, 53, .10); }
+    :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > blockquote:is(:not([class]), .kg-blockquote-alt) { padding: 1.875rem 1.5rem; font-size: 1.375rem; line-height: 1.4; }
     .kd-obsah .gh-toc > .toc-list > li:not(:only-child) > .toc-list { display: none; }
 }
 
@@ -2126,7 +2126,9 @@ html body .kg-video-card .kg-video-playback-rate {
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(p, ul, ol):not([class]) + :is(.kg-image-card, .kg-gallery-card, .kg-embed-card, .kg-video-card, blockquote) { margin-top: 1.75rem; }
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-image-card, .kg-gallery-card, .kg-embed-card, .kg-video-card, blockquote) + :is(.kg-image-card, .kg-gallery-card, .kg-embed-card, .kg-video-card, blockquote) { margin-top: 0; }
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > :is(.kg-card:not(.kg-toggle-card), blockquote, .kd-obsah) + h2:not([class]) { margin-top: 2rem; }
-:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kd-obsah + h2:not([class]) { margin-top: 3rem; }
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > .kd-obsah.not-prose + h2:not([class]) { margin-top: 3rem; }
+/* citáty mají krémový podklad na všech zařízeních (schváleno 2. 1. 2027; dřív jen telefon, jinde šedomodrý) */
+:is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > blockquote:is(:not([class]), .kg-blockquote-alt) { background: #FCF8F5; border: 1px solid rgba(157, 34, 53, .10); }
 /* vzkazy pod sebou jsou jeden seznam */
 :is(.prose.prose-macaw, .prose.prose-macaw > .macaw-post-sneak-peek) > blockquote:has(+ blockquote) { margin-bottom: 2.5rem; }
 @media (min-width: 640px) {
