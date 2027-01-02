@@ -5,20 +5,17 @@
    Omezené animace (prefers-reduced-motion) řeší CSS v assets/css/index.css: kresba se jen postupně prolne, bez pohybu. */
 import { twigBar, petals, petalsStatic } from './lib/kresba.js';
 
-const article = document.querySelector('.gh-article[data-kd-assets]');
+const article = document.querySelector('.gh-article[data-kd-tresen]');
 const content = document.querySelector('.gh-content');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const season = document.documentElement.dataset.obdobi; // vybírá šablona (partials/obdobi.hbs)
 const svgCache = {};
 
-function assetUrl(name) {
-    // data-kd-assets nese adresu jednoho souboru i s otiskem verze (?v=…), ostatní soubory leží vedle
-    return article.dataset.kdAssets.replace('tresen-jaro.svg', name);
-}
-
+/* name = tresen | lavicka | mini. Adresu pro dnešní období dává šablona (post.hbs) a každá kresba má vlastní otisk verze (?v=…).
+   Otisk jedné kresby nepůjčovat druhé: po změně by čtenářky rok dostávaly starou verzi z mezipaměti. */
 function loadSvg(name) {
     if (!svgCache[name]) {
-        svgCache[name] = fetch(assetUrl(name)).then((r) => {
+        svgCache[name] = fetch(article.getAttribute('data-kd-' + name)).then((r) => {
             if (!r.ok) throw new Error('HTTP ' + r.status);
             return r.text();
         });
@@ -69,7 +66,7 @@ function initCherry() {
     const divider = document.querySelector('.divider-cherry');
     if (!divider) return;
     onVisible(divider, { rootMargin: '600px 0px' }, () => {
-        loadSvg('tresen-' + season + '.svg').then((svg) => {
+        loadSvg('tresen').then((svg) => {
             const box = document.createElement('div');
             box.className = 'kd-tresen';
             divider.classList.add('kd-tresen-on');
@@ -204,14 +201,13 @@ function initBench() {
     const form = card && card.querySelector('form[data-members-form]');
     if (!form) return;
     const banner = form.closest('.kd-zamek') || card;
-    const name = 'lavicka-' + season + '.svg';
     const email = form.querySelector('[data-members-email]');
-    if (email) email.addEventListener('focus', () => loadSvg(name), { once: true });
+    if (email) email.addEventListener('focus', () => loadSvg('lavicka'), { once: true });
     const mo = new MutationObserver(() => {
         if (!form.classList.contains('success')) return;
         mo.disconnect();
         const message = form.querySelector('.macaw-success-message');
-        loadSvg(name).then((svg) => {
+        loadSvg('lavicka').then((svg) => {
             const layer = document.createElement('div');
             layer.className = 'kd-lavicka';
             layer.setAttribute('role', 'status');
@@ -327,7 +323,7 @@ function initThanks() {
     let box = null;
     let timer = 0;
     comments.addEventListener('reaction', () => {
-        loadSvg('mini.svg').then((svg) => {
+        loadSvg('mini').then((svg) => {
             if (invite(svg)) return;
             if (!box) {
                 box = document.createElement('div');
