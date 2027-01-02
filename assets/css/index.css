@@ -1987,7 +1987,7 @@ a[style*="font-weight: 600"] {
 .kdl-tresen, .kdl-para, .kdl-pada, .kdl-snih, .kdl-motyl, .kdl-kridlo, .kdl-ptak { transform-box: fill-box; }
 .kdl .kdl-koruna { transform-box: view-box; transform-origin: 452px 235px; animation: kdl-houpe 7s ease-in-out infinite alternate; }
 .kdl-tresen { transform-origin: 50% 0; animation: kdl-kyve 3.4s ease-in-out infinite alternate; }
-.kdl-para { transform-origin: 50% 100%; opacity: 0; animation: kdl-para 3.8s linear infinite; }
+.kdl-para { transform-origin: 50% 100%; opacity: 0; animation: kdl-para 6.2s ease-in-out infinite; }
 .kdl-pada { transform-origin: center; opacity: 0; animation: kdl-pada var(--d) linear infinite; }
 .kdl-snih { opacity: 0; animation: kdl-snih var(--d) linear infinite; }
 .kdl-motyl { animation: kdl-motyl 15s ease-in-out infinite; }
@@ -1996,14 +1996,14 @@ a[style*="font-weight: 600"] {
 .kdl-ptak { transform-origin: 50% 100%; animation: kdl-ptak 9s ease-in-out infinite; }
 @keyframes kdl-houpe { from { transform: rotate(-.7deg); } to { transform: rotate(.9deg); } }
 @keyframes kdl-kyve { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+/* pára se jen mihne: chvilku je vidět, pak je skoro polovinu času klid */
 @keyframes kdl-para {
-    0% { opacity: 0; transform: translateY(6px) scale(.6, .4); }
-    15% { opacity: 1; }
-    45% { opacity: .95; transform: translateY(-14px) scale(1.05, .95) skewX(9deg); }
-    72% { opacity: .6; }
-    100% { opacity: 0; transform: translateY(-52px) scale(1.75, 1.25) skewX(-11deg); }
+    0% { opacity: 0; transform: translateY(3px) scale(.8, .6); }
+    20% { opacity: .7; }
+    38% { opacity: .5; }
+    60%, 100% { opacity: 0; transform: translateY(-15px) scale(1.25, 1.1) skewX(-5deg); }
 }
-@keyframes kdl-para-klid { 0%, 100% { opacity: .15; } 50% { opacity: .95; } }
+@keyframes kdl-para-klid { 0%, 100% { opacity: .1; } 50% { opacity: .5; } }
 @keyframes kdl-pada {
     0% { opacity: 0; transform: none; }
     7% { opacity: 1; }
@@ -2038,7 +2038,7 @@ a[style*="font-weight: 600"] {
 /* klidná verze: nic se neposouvá, pára jen pomalu sílí a slábne (prolínání nevadí), padající prvky zmizí */
 @media (prefers-reduced-motion: reduce) {
     .kdl, .kdl * { animation: none !important; }
-    .kdl .kdl-para { opacity: .8; animation: kdl-para-klid 5s ease-in-out infinite !important; }
+    .kdl .kdl-para { opacity: .4; animation: kdl-para-klid 6s ease-in-out infinite !important; }
     .kd-mimo .kdl .kdl-para { animation-play-state: paused !important; }
     .kdl-pada, .kdl-snih { display: none; }
 }
@@ -2058,11 +2058,11 @@ a[style*="font-weight: 600"] {
 .kd-text.kd-chyba { background: center / contain no-repeat var(--kd-zaloha); }
 .gh-content img[src*="dovolit-si-logo-newsletter"] {
     width: 300px; height: 209px; object-fit: none; object-position: -9999px 0;
-    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=3");
+    background: center / contain no-repeat url("../kudrlinky/lavicka-zima.svg?v=4");
 }
-[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=3"); }
-[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=3"); }
-[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=3"); }
+[data-obdobi="jaro"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-jaro.svg?v=4"); }
+[data-obdobi="leto"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-leto.svg?v=4"); }
+[data-obdobi="podzim"] .gh-content img[src*="dovolit-si-logo-newsletter"] { background-image: url("../kudrlinky/lavicka-podzim.svg?v=4"); }
 
 /* 2 · výzva pro odběratelky: prázdná lavička nad nadpisem */
 .kd-cta-lavicka { width: 270px; margin-bottom: 4px; }

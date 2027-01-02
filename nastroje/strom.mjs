@@ -14,7 +14,7 @@ const OBDOBI = ['jaro', 'leto', 'podzim', 'zima'];
 /* na čem kresba leží: terakota = patička, bila = stránka a e-mail (bílý sníh, pára a lístky by na bílé zmizely) */
 const PODKLAD = {
   terakota: { zem: { jaro: '#a34d2d', leto: '#a34d2d', podzim: '#a34d2d', zima: '#fff' }, snih: '#fff', vlocka: '#fff', para: '#fff', platky: ['#fff', '#f3b9c6'], tmaveListi: '#8e3b20', hrnek: '#fff8f2', stin: '#e9d8cd' },
-  bila: { zem: { jaro: '#b9cc8d', leto: '#d8c596', podzim: '#e0c08a', zima: '#dde8ef' }, snih: '#d3e1ea', vlocka: '#b9ccd9', para: '#b59a8c', platky: ['#f3b9c6', '#eba3b5'], tmaveListi: '#b4552b', hrnek: '#fff', stin: '#f0dacd', obrys: '#cfa994' },
+  bila: { zem: { jaro: '#b9cc8d', leto: '#d8c596', podzim: '#e0c08a', zima: '#dde8ef' }, snih: '#d3e1ea', vlocka: '#b9ccd9', para: '#a1836f', platky: ['#f3b9c6', '#eba3b5'], tmaveListi: '#b4552b', hrnek: '#fff', stin: '#f0dacd', obrys: '#cfa994' },
 };
 
 /* ---- strom ---- */
@@ -64,12 +64,14 @@ const KORUNY = {
 const strom = (o, r, p) => `<path d="M424 408C440 396 448 300 432 216L474 206C474 300 492 392 514 408Q468 418 424 408Z" fill="${KMEN}"/><path d="M462 210C464 300 480 392 500 410Q507 410 514 408C492 392 474 300 474 206Z" fill="#54331f"/><g class="kdl-koruna">${vetve(KMEN, p.vetve || 1)}${KORUNY[o](r, p)}</g>`;
 
 /* ---- lavička a hrnky ---- */
-/* hrnky a pára jsou schválně větší, než odpovídá lavičce: v patičce na telefonu mají pár desítek bodů a musí být poznat na první pohled */
-const HRNEK = 1.45, PARA = 1.55, SEDAK = 356;
-/* transform a opacity u obláčku platí, jen když se pára nehýbe (záhlaví e-mailu, obrázek bez stylů, vypnuté animace):
-   bez nich by všechny tři ležely přes sebe a splynuly v jeden chumel. Na webu je přebije animace. */
-const STOJI = [['translate(3 0) scale(.75 .7)', 0.95], ['translate(-1 -17) scale(.95 .9)', 0.7], ['translate(-5 -38) scale(1.1 1)', 0.35]];
-const kour = (x, zpozdeni, p) => `<g fill="${p.para}">${[[-12, 0], [2, 1.3], [14, 2.5]].map(([dx, t], i) => `<g transform="translate(${x + dx} ${Math.round(SEDAK - 35 * HRNEK)}) scale(${PARA})"><use href="#kdl-dym" class="kdl-para" transform="${STOJI[i][0]}" opacity="${STOJI[i][1]}" style="animation-delay:-${+(t + zpozdeni).toFixed(1)}s"/></g>`).join('')}</g>`;
+/* hrnky jsou schválně větší, než odpovídá lavičce: v patičce na telefonu mají pár desítek bodů a musí být poznat na první pohled */
+const HRNEK = 1.45, SEDAK = 356;
+/* Pára je schválně jen náznak: dva tenké proužky nad hrnkem, které se na chvilku mihnou a zmizí. Nezvětšovat, velká vypadá jako kouř z komína.
+   Do ztracena ji dělá přechod průhlednosti, barva je podle podkladu, proto má přechod vlastní jméno. transform a opacity u proužku platí,
+   jen když se nehýbe (záhlaví e-mailu, obrázek bez stylů, vypnuté animace), jinak je přebije animace v index.css. */
+const STOJI = [['translate(0 -2)', 0.5], ['translate(0 -9) scale(.9)', 0.35]];
+const mlha = (p) => `<linearGradient id="kdl-mlha-${p.para.slice(1)}" x1="0" y1="0" x2="0" y2="1">${[[0, 0], [0.35, 0.8], [0.7, 1], [1, 0]].map(([o, k]) => `<stop offset="${o}" stop-color="${p.para}" stop-opacity="${k}"/>`).join('')}</linearGradient>`;
+const kour = (x, zpozdeni, p) => `<g fill="url(#kdl-mlha-${p.para.slice(1)})">${[[-7, 0], [6, 3.1]].map(([dx, t], i) => `<g transform="translate(${x + dx} ${Math.round(SEDAK - 35 * HRNEK)}) scale(1.3)"><use href="#kdl-dym" class="kdl-para" transform="${STOJI[i][0]}" opacity="${STOJI[i][1]}" style="animation-delay:-${+(t + zpozdeni).toFixed(1)}s"/></g>`).join('')}</g>`;
 const hrnek = (x, strana, obrazek, p) => {
   const ucho = `<path d="M${x + 17 * strana} 330h${7 * strana}q${9 * strana} 0 ${9 * strana} 8.5t${-9 * strana} 8.5h${-8 * strana}" fill="none"`;
   return `<g transform="translate(${+(x * (1 - HRNEK)).toFixed(1)} ${+(SEDAK * (1 - HRNEK)).toFixed(1)}) scale(${HRNEK})">${p.obrys ? `${ucho} stroke="${p.obrys}" stroke-width="7.4"/>` : ''}${ucho} stroke="${p.hrnek}" stroke-width="5"/><path d="M${x - 20} 321h40v26q0 9-9 9h-22q-9 0-9-9z" fill="${p.hrnek}"${p.obrys ? ` stroke="${p.obrys}" stroke-width="1.6"` : ''}/><path d="M${x + 11} 321h9v26q0 9-9 9h-5q5-4 5-10z" fill="${p.stin}"/><ellipse cx="${x}" cy="321" rx="20" ry="3.6" fill="#7a4a30"/>${obrazek(x)}</g>`;
@@ -89,7 +91,7 @@ const PTAK = '<path d="M322 276v8M329 276v8" stroke="#5b4030" stroke-width="2"/>
 const CERVENKA = `<g class="kdl-ptak">${PTAK}</g>`;
 const MOTYL = '<g transform="translate(40 250)"><g class="kdl-motyl"><g fill="#fff" stroke="#c9687c" stroke-width="1.5"><path class="kdl-kridlo" d="M0 0c4-13 17-14 16-4s-10 8-16 4zM0 2c8 0 13 5 9 10s-9-3-9-10z"/><path class="kdl-kridlo kdl-kridlo--l" d="M0 0c-4-13-17-14-16-4s10 8 16 4zM0 2c-8 0-13 5-9 10s9-3 9-10z"/></g><path d="M0-4v13" stroke="#3a2420" stroke-width="2.4" stroke-linecap="round"/></g></g>';
 const lavicka = (o, p, hrnky) => `<ellipse cx="220" cy="438" rx="190" ry="11" fill="#3c2416" opacity=".22"/><path d="M78 286h14v150H78zM346 286h14v150h-14zM66 366h22v70H66zM350 366h22v70h-22z" fill="${KMEN}"/><g fill="${DREVO}"><rect x="52" y="284" width="334" height="20" rx="4"/><rect x="52" y="314" width="334" height="20" rx="4"/><rect x="40" y="356" width="358" height="18" rx="4"/></g><path d="M44 370h350M56 300h326M56 330h326" stroke="${KMEN}" stroke-width="3" opacity=".5"/>`
-  + (hrnky === 'logo' ? '' : (hrnky ? VECI[o] : '') + NA_LAVICCE(p)[o] + (hrnky ? kour(172, 0, p) + hrnek(172, 1, sTresnemi, p) + kour(262, 0.9, p) + hrnek(262, -1, seSrdcem, p) : '') + (o === 'zima' ? CERVENKA : ''));
+  + (hrnky === 'logo' ? '' : (hrnky ? VECI[o] : '') + NA_LAVICCE(p)[o] + (hrnky ? mlha(p) + kour(172, 0, p) + hrnek(172, 1, sTresnemi, p) + kour(262, 1.7, p) + hrnek(262, -1, seSrdcem, p) : '') + (o === 'zima' ? CERVENKA : ''));
 
 /* ---- co padá ---- */
 const pada = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -107,7 +109,7 @@ const TVARY = {
   'kdl-list': '<path id="kdl-list" d="M0 0C4-9 15-11 23-5C17 5 6 7 0 0Z"/>',
   'kdl-platek': '<path id="kdl-platek" d="M0 0C2-7 9-8 12-3C10 4 4 5 0 0Z"/>',
   'kdl-kvet': '<g id="kdl-kvet"><g fill="#fff3f4"><circle cy="-5.5" r="4.6"/><circle cx="5.2" cy="-1.7" r="4.6"/><circle cx="3.2" cy="4.5" r="4.6"/><circle cx="-3.2" cy="4.5" r="4.6"/><circle cx="-5.2" cy="-1.7" r="4.6"/></g><circle r="2.5" fill="#d9687f"/></g>',
-  'kdl-dym': '<path id="kdl-dym" d="M0 0C-9-10 7-17-1-30C-8-42 5-50 1-64C13-50 3-43 9-31C17-17-1-11 5 0Z"/>',
+  'kdl-dym': '<path id="kdl-dym" d="M0 0C-7-8 5-14-1-23C-6-31 4-36 1-45C7-36-1-31 4-23C10-14-2-8 0 0Z"/>',
 };
 const soubor = (telo, viewBox) => {
   const defs = Object.entries(TVARY).filter(([id]) => telo.includes(`#${id}"`)).map(([, d]) => d).join('');
